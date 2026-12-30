@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name tim-agen
           git config user.email tim-agen@users.noreply.github.com
-          git add riwayat.json $(ls riset.json rencana.json ilmu.json 2>/dev/null)
+          git add riwayat.json $(ls riset.json rencana.json ilmu.json serial.json 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -m "Catat video baru"
           git pull --rebase && git push

@@ -1,14 +1,15 @@
 name: Tim agen
 on:
   schedule:
-    - cron: '23 23 * * *'
+    - cron: '23 8 * * *'
+    - cron: '41 11 * * *'
     - cron: '8,28,48 0-15 * * *'
   workflow_dispatch:
     inputs:
       topik:
         description: Topik video (kosongkan untuk cari yang viral)
         required: false
-permissions: {contents: write}
+permissions: {contents: write, issues: write}
 concurrency: {group: tim-agen, cancel-in-progress: false}
 jobs:
   kerja:
@@ -18,17 +19,34 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+      GITHUB_TOKEN: ${{ github.token }}
       TOPIK: ${{ inputs.topik }}
-      MODE: ${{ github.event.schedule == '8,28,48 0-15 * * *' && 'perintah' || 'harian' }}
+      MODE: ${{ github.event.schedule == '8,28,48 0-15 * * *' && 'perintah' || github.event.schedule == '41 11 * * *' && 'cek' || 'harian' }}
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@24
-      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - run: node otomatis.mjs
-      - run: |
+      - if: env.MODE != 'cek'
+        run: npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@24
+      - if: env.MODE != 'cek'
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - if: env.MODE != 'cek'
+        run: node otomatis.mjs
+      - if: always() && env.MODE == 'harian'
+        run: node unggah.mjs
+      - if: env.MODE == 'cek'
+        run: node unggah.mjs cek
+      - if: always() && env.MODE != 'cek'
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: hasil/
+          if-no-files-found: ignore
+          retention-days: 14
+      - if: always()
+        run: |
           git config user.name tim-agen
           git config user.email tim-agen@users.noreply.github.com
-          git add riwayat.json $(ls riset.json 2>/dev/null)
+          git add riwayat.json $(ls riset.json rencana.json 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -m "Catat video baru"
           git pull --rebase && git push

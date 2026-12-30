@@ -15,7 +15,7 @@ async function panggil(isi,{json,cari,signal,tekun,geser,lama}){let kunci=baca(K
   const tidur=ms=>new Promise((ok,no)=>{const t=setTimeout(ok,ms);signal?.addEventListener('abort',()=>{clearTimeout(t);no({code:'cancelled'})},{once:true})});
   for(let putaran=0;putaran<2;putaran++){if(putaran)await tidur(self.jedaGemini??2e4);
   const urut=[...(geser?SEDANG:tekun?PINTAR:RINGAN)].sort((a,b)=>((rehat[a]||0)>Date.now())-((rehat[b]||0)>Date.now()));
-  for(const m of urut){let extra=true;for(let c=0;c<2;c++){let r,j;const ac=new AbortController,batal=()=>ac.abort(),jam=setTimeout(batal,BATAS_WAKTU[tekun||geser||lama?1:0]);signal?.addEventListener('abort',batal);
+  for(const m of urut){let extra=true;for(let c=0;c<2;c++){let r,j;const ac=new AbortController,batal=()=>ac.abort(),jam=setTimeout(batal,BATAS_WAKTU[tekun||lama?1:0]*(geser?1.6:1));signal?.addEventListener('abort',batal);
     try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-goog-api-key':kunci},body:JSON.stringify({contents:isi,generationConfig:{maxOutputTokens:60000,...(extra&&m=='gemini-helium'&&{thinkingConfig:{thinkingLevel:tekun?'xhigh':'low'}}),...(json&&!cari&&{responseMimeType:'application/json'})},...(cari&&{tools:[{google_search:{}}]})})});j=await r.json()}
     catch(e){if(signal?.aborted)throw{code:'cancelled'};if(!r||ac.signal.aborted){akhir=salah(ac.signal.aborted?'Gemini terlalu lama menjawab. Coba lagi.':'Tidak bisa menghubungi Gemini. Periksa koneksi internet.');rehat[m]=Date.now()+3e5;break}j={}}
     finally{clearTimeout(jam);signal?.removeEventListener('abort',batal)}

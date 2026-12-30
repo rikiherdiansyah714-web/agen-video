@@ -82,7 +82,7 @@ const Kantor=(()=>{
   let tampak=true,topikAkhir=[];
   function ukur(){const w=wadah.clientWidth,h=wadah.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();bangun()}
   function bangun(){if(!jalanLoop&&tampak&&!document.hidden&&wadah.clientWidth){jalanLoop=true;requestAnimationFrame(loop)}}
-  function loop(ms){if(!tampak||document.hidden||!wadah.clientWidth){jalanLoop=false;return}const t=ms/1000;if(ms-terakhir<30){requestAnimationFrame(loop);return}terakhir=ms;
+  function loop(ms){if(!tampak||document.hidden||!wadah.clientWidth){jalanLoop=false;return}const t=ms/1000;if(ms-terakhir<(self.sedangRender?500:30)){requestAnimationFrame(loop);return}terakhir=ms;
     sudut+=(tujuS-sudut)*.14;tinggi+=(tujuT-tinggi)*.14;const a=C.aspect,jr=a>1.9?12.9:a>1.5?14.4:14.4*Math.min(2.1,1.42/a),y=6.7+tinggi*12;C.position.set(Math.sin(sudut)*jr,y*(jr/12.9)**.6,Math.cos(sudut)*jr);C.lookAt(0,a>1.3?1.75:1.95,-.4);
     for(const q of Object.values(orangs)){const s=t+q.s0,kj=q.st=='jalan',sl=q.st=='selesai',gg=q.st=='gagal',baru=t-q.ubah<1.8&&q.ubah>0,P=q.p;let jl=0,di=0,arah=0;
       if(q.rute){const r=q.rute,e=(t-r.t0)*r.v;if(e<0){di=1;q.o.position.copy(r.a[0])}else if(e>=r.L){q.o.position.copy(r.a.at(-1));di=1;if(r.pulang){q.rute=null;di=0}else arah=r.hadap}else{let z=e,i=0;while(z>r.l[i]){z-=r.l[i];i++}const a=r.a[i],b=r.a[i+1];q.o.position.lerpVectors(a,b,z/(r.l[i]||1));q.o.position.y=lantaiY(q.o.position.z);arah=Math.atan2(b.x-a.x,b.z-a.z);jl=1;di=1}}else q.o.position.copy(q.kursi);

@@ -2,7 +2,7 @@
 const KARYAWAN=[ // urutan = urutan kerja
  {id:'tren',nama:'Dimas',jabatan:'Riset TikTok, FB',tugas:'Membaca Google Trends dan kabar viral TikTok serta Facebook di media, di Indonesia dan luar negeri, lengkap dengan sumbernya.',warna:'#43B36B',gaya:'rambut',alat:'globe',x:-6.6,z:-1.5},
  {id:'riset',nama:'Lulu',jabatan:'Riset YouTube',tugas:'Menonton Shorts yang sedang laju, lalu mencatat pola pembuka, irama, warna, dan grafis yang disukai orang. Yang dicatat caranya, bukan isinya.',warna:'#D9271F',gaya:'hijab',alat:'layar',x:-4.05,z:-1.5},
- {id:'akun',nama:'Maya',jabatan:'Pengelola akun',tugas:'Memantau tontonan tiap video di YouTube, TikTok, dan Facebook, menulis remark per akun, lalu meneruskan laporannya ke tim editor.',warna:'#3D5BD9',gaya:'panjang',alat:'grafik',x:-6.5,z:2.2},
+ {id:'akun',nama:'Maya',jabatan:'Marketing',tugas:'Memantau tontonan di YouTube, TikTok, dan Facebook, menulis remark, menyusun rencana 7 hari supaya views naik, dan memandu sampai channel bisa menghasilkan uang.',warna:'#3D5BD9',gaya:'panjang',alat:'grafik',x:-6.5,z:2.2},
  {id:'topik',nama:'Rini',jabatan:'Manajer',tugas:'Menimbang temuan Dimas, memilih satu topik, dan memberi arahan ke tim.',warna:'#E6332B',gaya:'panjang',alat:'papan',x:1.35,z:2.2},
  {id:'naskah',nama:'Bowo',jabatan:'Penulis naskah',tugas:'Menulis narasi, judul tiap adegan, caption, dan hashtag sesuai arahan Rini.',warna:'#F6A623',gaya:'kupluk',alat:'kertas',x:-1.35,z:-1.5},
  {id:'uji',nama:'Wati',jabatan:'Penonton uji',tugas:'Menonton seperti penonton asli, memberi nilai, dan menunjuk bagian yang bikin orang menggeser layar.',warna:'#F2643D',gaya:'panjang',alat:'popcorn',x:1.35,z:-1.5},

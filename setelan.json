@@ -83,5 +83,10 @@
       "https://www.cnnindonesia.com/teknologi/rss",
       "https://www.cnbcindonesia.com/tech/rss"
     ]
+  },
+  "unggah": {
+    "otomatis": true,
+    "jam": "18:00",
+    "nilai_minimal": 7
   }
 }

@@ -45,3 +45,11 @@ Setiap video disertai paket unggah untuk YouTube, TikTok, dan Facebook beserta s
 ## Pengelola akun
 
 Halaman **Akun** berisi grafik tayangan, remark per video per akun, dan laporan untuk tim editor. YouTube terisi otomatis setelah `kanal_saya` diisi di `setelan.json`. TikTok dan Facebook diisi dari tangkapan layar statistik atau diketik. Datanya disimpan di browser itu saja, jadi laporan otomatis di Telegram hanya memakai angka YouTube.
+
+## Monetisasi dan autopilot
+
+Halaman **Monetisasi** berisi kemajuan menuju syarat YouTube, rencana marketing 7 hari, dan langkah pencairan. Workflow **Tim agen** membuat satu video tiap hari sekitar 15.23 WIB. Tanpa Telegram, hasilnya ada di Artifacts pada halaman run di GitHub Actions selama 14 hari.
+
+### Unggah otomatis dan laporan email
+
+`unggah.mjs` memeriksa mutu video, lalu menjadwalkannya ke YouTube, TikTok, dan Facebook lewat Buffer. Isi secret `BUFFER_API_KEY`. Video ditahan bila nilainya di bawah `nilai_minimal`, tidak bersuara, atau menyentuh topik sensitif. Atur atau matikan di `setelan.json` bagian `unggah`. Laporan dikirim sebagai Issue yang menyebut pemilik repo, sehingga GitHub mengirimkannya ke email.

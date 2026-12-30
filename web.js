@@ -58,7 +58,7 @@ window.claude={use:async n=>({sample,db,downloads,user:{id:async()=>'saya'}})[n]
 document.getElementById('menuKunci').onclick=e=>{e.preventDefault();mintaKunci()};
 
 // ---------- pindah data ke alamat web lain; kunci API sengaja tidak ikut ----------
-const DATA=['proyek-video','cerita-lalu','pelajaran-tim2','contoh-cerita','riset-gaya','ciri-khas','akun-media'],ketData=t=>document.getElementById('ketData').textContent=t;
+const DATA=['proyek-video','cerita-lalu','pelajaran-tim2','contoh-cerita','riset-gaya','ciri-khas','akun-media','target-cuan'],ketData=t=>document.getElementById('ketData').textContent=t;
 document.getElementById('simpanData').onclick=()=>{const isi={};for(const k of DATA){const v=localStorage.getItem(k);if(v!=null)isi[k]=v}downloads.save({filename:'data-agen-video.json',data:new Blob([JSON.stringify({jenis:'agen-video',waktu:Date.now(),isi})],{type:'application/json'})});ketData('File data-agen-video.json tersimpan di folder unduhan.')};
 document.getElementById('ambilData').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.jenis!='agen-video'||!j.isi)throw 0;const a=DATA.filter(k=>typeof j.isi[k]=='string');if(!a.length)throw 0;for(const k of a)localStorage.setItem(k,j.isi[k]);ketData('Data masuk. Halaman dimuat ulang.');setTimeout(()=>location.reload(),900)}catch{ketData('File ini bukan data dari Agen Video Shorts, atau ruang simpan browser penuh.')}};
 // ---------- n8n ----------

@@ -97,7 +97,7 @@ async function risetVideo(sig){const n=nm('riset');try{await muatRiset();if(RISE
   catch(e){if(e?.code=='cancelled')throw e;set('riset','selesai','Belum bisa menonton sekarang ('+pesan(e)+') '+(RISET?'Hasil sebelumnya dipakai.':'Tim memakai aturan bawaan.'))}}
 // ciri khas channel: disimpan di browser, dipakai penulis, narator, dan penutup video
 const KHAS=['temaKhas','naratorKhas','penutupKhas','akun'],khas=()=>({tema:$('temaKhas').value.trim(),narator:$('naratorKhas').value,penutup:$('penutupKhas').value});
-try{const a=JSON.parse(localStorage.getItem('ciri-khas')||'{}');for(const i of KHAS)if(a[i]!=null)$(i).value=a[i]}catch{}
+try{const a=JSON.parse(localStorage.getItem('ciri-khas')||'{}');for(const i of KHAS)if(a[i]!=null&&(i!='akun'||a[i]))$(i).value=a[i]}catch{}
 for(const i of KHAS)$(i).addEventListener('change',()=>{try{localStorage.setItem('ciri-khas',JSON.stringify(Object.fromEntries(KHAS.map(i=>[i,$(i).value]))))}catch{}if(!ctl)video?kotor():pratinjauDiam()});
 // ---------- tim upload: paket per platform dan sampul ----------
 let paket=null;

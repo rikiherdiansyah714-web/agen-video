@@ -29,12 +29,14 @@ async function buat({topik,langsung}){
       if(!x.kerja)break;if(Date.now()-mulai>25*6e4)throw Error('Lebih dari 25 menit, dihentikan.')}
     await tg('editMessageText',{chat_id:CHAT,message_id:pesan.message_id,text:`Bidang: ${topik}\n\n${papan(x)}`.slice(0,4000)}).catch(()=>{});
     if(!x.jadi){const g=x.t.findIndex(q=>q.st=='gagal');throw Error(g>=0?`${nm(URUT[g][0])} berhenti: ${x.t[g].ket}`:'Video tidak selesai.')}
-    const d=await pg.evaluate(()=>({judul:__jadi.judul,caption:__jadi.caption(),besar:__jadi.blob.size,topik:[...document.querySelectorAll('.tren article')].map(a=>({pilih:a.className=='terpilih',judul:a.querySelector('b').textContent,url:a.querySelector('a')?.href||''}))}));
+    await new Promise(r=>setTimeout(r,15000)); // biarkan obrolan tim selesai
+    const d=await pg.evaluate(()=>({judul:__jadi.judul,caption:__jadi.caption(),besar:__jadi.blob.size,obrolan:[...document.querySelectorAll('#daftarObrolan li')].map(l=>l.querySelector('b').textContent.split(' ke ')[0]+': '+l.querySelector('p').textContent),topik:[...document.querySelectorAll('.tren article')].map(a=>({pilih:a.className=='terpilih',judul:a.querySelector('b').textContent,url:a.querySelector('a')?.href||''}))}));
     const bag=[],K=3e6;for(let i=0;i<d.besar;i+=K)bag.push(Buffer.from(await pg.evaluate(async(i,K)=>{const u=new Uint8Array(await __jadi.blob.slice(i,i+K).arrayBuffer());let s='';for(let j=0;j<u.length;j+=32768)s+=String.fromCharCode(...u.subarray(j,j+32768));return btoa(s)},i,K),'base64'));
     const dir=await mkdtemp(path.join(os.tmpdir(),'v-')),a=path.join(dir,'a.mp4'),b=path.join(dir,'b.mp4');await writeFile(a,Buffer.concat(bag));execFileSync('ffmpeg',['-y','-loglevel','error','-i',a,'-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',b]); // Chrome di server memakai suara Opus; diganti AAC supaya diterima semua aplikasi
     const nama=(d.judul.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)||'video')+'.mp4';
     await tg('sendVideo',{chat_id:CHAT,caption:d.judul.slice(0,1000),width:1080,height:1920,supports_streaming:true},{video:new File([await readFile(b)],nama,{type:'video/mp4'})});
     await kirim(d.caption||d.judul);
+    if(d.obrolan.length)await kirim('Obrolan tim\n\n'+d.obrolan.join('\n'));
     const lain=d.topik.map(q=>`${q.pilih?'👉':'•'} ${q.judul}${q.url?'\n   '+q.url:''}`).join('\n');
     await kirim(`Laporan ${nm('topik')}\nVideo: ${d.judul}\nWaktu kerja: ${Math.round((Date.now()-mulai)/6e4)||1} menit\n${lain?'\nTopik yang dipertimbangkan:\n'+lain:''}\n\nCek isi dan angkanya sebelum diunggah. Mau video lain? Balas: /buat topik Anda`);
     riwayat.push({waktu:new Date().toISOString().slice(0,10),judul:d.judul});await writeFile(path.join(akar,'riwayat.json'),JSON.stringify(riwayat.slice(-60),null,1)+'\n');return true}

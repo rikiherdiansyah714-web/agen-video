@@ -16,7 +16,7 @@ function gambarKunci(c,s,x,y,uk,u,g,wn,lama){if(u<-.02)return;c.save();c.transla
   else if(g=='naik')o.forEach((h,i)=>{const v=halus((u-i*.045)/.4);hf(h,0,uk*1.1*(1-v)-Math.min(1,u/Math.max(1,lama))*uk*.22*(i/n),0,1,v)});
   else if(g=='hantam'){const p=Math.min(1,u/.13),k=3.2-2.2*p*p,q=u>.13?Math.exp(-(u-.13)*9)*uk*.09:0;c.scale(k,k);semua(S(u*95)*q,S(u*113)*q*.7,0,1,Math.min(1,p*1.4))}
   else if(g=='pecah'){const v=Math.max(0,u-Math.min(.55,lama*.45));o.forEach((h,i)=>{const a=(i*2.39)%6.28,p=v*v;hf(h,Math.cos(a)*v*uk*1.3,S(a)*v*uk*.5+p*uk*3.2,(i%2?1:-1)*v*2.2,pantul(u/.22),clamp(1.25-v*.95))});if(v<=0&&u>.2){c.strokeStyle='rgba(12,8,24,.9)';c.lineWidth=5;c.beginPath();c.moveTo(-l*.1,-uk*.5);c.lineTo(l*.03,-uk*.12);c.lineTo(-l*.05,uk*.1);c.lineTo(l*.09,uk*.52);c.stroke()}}
-  else if(g=='ketik'){const m=Math.floor(u/.055);o.forEach((h,i)=>{if(i<=m)hf(h)});if(m<n+14&&(m<n||(u*3|0)%2)){const h=o[Math.min(m,n-1)];c.fillStyle=wn;c.fillRect(h.x-l/2+h.l/2+8,-uk*.46,uk*.07,uk*.92)}}
+  else if(g=='ketik'){if(!n)return c.restore();const m=Math.max(0,Math.floor(u/.055));o.forEach((h,i)=>{if(i<=m)hf(h)});if(m<n+14&&(m<n||(u*3|0)%2)){const h=o[Math.min(m,n-1)];c.fillStyle=wn;c.fillRect(h.x-l/2+h.l/2+8,-uk*.46,uk*.07,uk*.92)}}
   else if(g=='getar')o.forEach((h,i)=>hf(h,S(u*47+i*2.1)*uk*.035,Math.cos(u*53+i*1.7)*uk*.035,S(u*31+i)*.03,pantul(u/.2)));
   else if(g=='mengecil'){const p=halus(u/Math.max(.7,lama*.8)),k=1.12-.6*p;c.scale(k,k);semua(0,0,0,1,Math.min(1,u/.12)*(1-.25*p))}
   else if(g=='membesar'){const k=.55+.5*halus(u/.4)+Math.min(.12,u*.05);c.scale(k,k);semua(0,0,0,1,Math.min(1,u/.1))}

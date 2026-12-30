@@ -11,10 +11,10 @@ const salah=t=>Object.assign(new Error(t));
 const SEDANG=['gemini-4-hydrogen','gemini-3.8-flash','gemini-flash-latest','gemini-helium','gemini-3.5-flash-lite'],PINTAR=['gemini-helium','gemini-4-hydrogen','gemini-3.8-flash']; // cerita tidak pernah ditulis model kecil
 const RINGAN=['gemini-3.8-flash','gemini-flash-latest','gemini-3.5-flash-lite','gemini-4-hydrogen','gemini-helium'];
 const BATAS_WAKTU=self.batasGemini||[75e3,3e5],rehat={};
-async function panggil(isi,{json,cari,signal,tekun,geser,lama}){let kunci=baca(K,'');if(!kunci)kunci=await mintaKunci();if(!kunci)throw salah('Kunci API Gemini belum diisi. Buka menu Kunci API.');let akhir;
+async function panggil(isi,{json,cari,signal,tekun,geser,lama,santai}){let kunci=baca(K,'');if(!kunci)kunci=await mintaKunci();if(!kunci)throw salah('Kunci API Gemini belum diisi. Buka menu Kunci API.');let akhir;
   const tidur=ms=>new Promise((ok,no)=>{const t=setTimeout(ok,ms);signal?.addEventListener('abort',()=>{clearTimeout(t);no({code:'cancelled'})},{once:true})});
   for(let putaran=0;putaran<2;putaran++){if(putaran)await tidur(self.jedaGemini??2e4);
-  const urut=[...(geser?SEDANG:tekun?PINTAR:RINGAN)].sort((a,b)=>((rehat[a]||0)>Date.now())-((rehat[b]||0)>Date.now()));
+  const urut=[...(santai?['gemini-4-hydrogen','gemini-3.5-flash-lite','gemini-flash-latest']:geser?SEDANG:tekun?PINTAR:RINGAN)].sort((a,b)=>((rehat[a]||0)>Date.now())-((rehat[b]||0)>Date.now()));
   for(const m of urut){let extra=true;for(let c=0;c<2;c++){let r,j;const ac=new AbortController,batal=()=>ac.abort(),jam=setTimeout(batal,BATAS_WAKTU[tekun||lama?1:0]*(geser?1.6:1));signal?.addEventListener('abort',batal);
     try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-goog-api-key':kunci},body:JSON.stringify({contents:isi,generationConfig:{maxOutputTokens:60000,...(extra&&m=='gemini-helium'&&{thinkingConfig:{thinkingLevel:tekun?'xhigh':'low'}}),...(json&&!cari&&{responseMimeType:'application/json'})},...(cari&&{tools:[{google_search:{}}]})})});j=await r.json()}
     catch(e){if(signal?.aborted)throw{code:'cancelled'};if(!r||ac.signal.aborted){akhir=salah(ac.signal.aborted?'Gemini terlalu lama menjawab. Coba lagi.':'Tidak bisa menghubungi Gemini. Periksa koneksi internet.');rehat[m]=Date.now()+3e5;break}j={}}
@@ -30,13 +30,13 @@ function urai(t){const f=/```(?:json)?\s*([\s\S]*?)```/.exec(t);for(const s of [
 const inang=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return''}};
 const sample=async(x,o={})=>{const r=await panggil(keIsi(x),{signal:o.signal});o.onText?.({text:r.teks,delta:r.teks});return{text:r.teks,truncated:false}};
 sample.limits=async()=>({webSearch:{maxSearches:5}});
-sample.json=async(x,o={})=>{if(!o.webSearch)return urai((await panggil(keIsi(x),{json:true,signal:o.signal,tekun:o.tekun,geser:o.ringan})).teks);
+sample.json=async(x,o={})=>{if(!o.webSearch)return urai((await panggil(keIsi(x),{json:true,signal:o.signal,tekun:o.tekun,geser:o.ringan,santai:o.santai})).teks);
   const d=await dataTren();if(d){const boleh=new Set([...d.item.flatMap(i=>i.berita.map(b=>b.url)),...(d.sosial||[]).map(q=>q.url)]),t=x+`\n\nJANGAN mencari sendiri. Gunakan data Google Trends berikut (diambil ${new Date(d.waktu).toLocaleString('id-ID')}). "url" harus disalin persis dari data ini. Bila sebuah tren kurang pas dengan bidangnya, cari sudut yang menghubungkannya secara wajar, jangan dipaksakan.\n${JSON.stringify(d.item.map(i=>({negara:i.negara,tren:i.judul,pencarian:i.ramai,berita:i.berita})))}${d.sosial?.length?`\nYang sedang diberitakan media dari TikTok dan Facebook ("url" juga boleh dari sini, sebut platformnya di "alasan"):\n${JSON.stringify(d.sosial)}`:''}`;
     const j=urai((await panggil(keIsi(t),{json:true,signal:o.signal})).teks);if(Array.isArray(j))for(const q of j)if(!boleh.has(q.url))q.url='';return j}
   try{const r=await panggil(keIsi(x),{cari:true,signal:o.signal}),j=urai(r.teks);if(Array.isArray(j))for(const q of j){const h=inang(q.url),c=h&&r.sumber.find(s=>{const t=(s.title||'').toLowerCase().replace(/^www\./,'');return t&&(h.endsWith(t)||t.includes(h))});q.url=c?c.uri:''}return j}
   catch(e){if(e.message=='cari-429')throw salah('Pencarian Google tidak tersedia di kunci Gemini gratis. Jalankan dulu "Ambil data tren" di tab Actions GitHub, atau pilih Langsung pakai topik ini.');throw e}};
 // data riset dari tren.json, dan "menonton" video YouTube publik langsung oleh Gemini
-sample.riset=async()=>{const d=await dataTren();return{video:d?.video||[],sosial:d?.sosial||[],jam:d?.jam||[],dipantau:d?.dipantau||0,saya:d?.saya||[]}};
+sample.riset=async()=>{const d=await dataTren();return{video:d?.video||[],sosial:d?.sosial||[],jam:d?.jam||[],dipantau:d?.dipantau||0,saya:d?.saya||[],tren:(d?.item||[]).map(i=>`${i.negara}: ${i.judul} (${i.ramai})`)}};
 sample.nonton=async(ids,teks,o={})=>urai((await panggil([{role:'user',parts:[...ids.map(id=>({fileData:{fileUri:'https://www.youtube.com/watch?v='+id}})),{text:teks}]}],{json:true,signal:o.signal,lama:true})).teks);
 sample.lihat=async(data,teks,o={})=>urai((await panggil([{role:'user',parts:[{inlineData:{mimeType:'image/jpeg',data}},{text:teks}]}],{json:true,signal:o.signal})).teks);
 const D='proyek-video',isi=()=>baca(D,{}),dengar=new Set,kabari=()=>dengar.forEach(f=>f({docs:Object.entries(isi()).map(([id,d])=>({id,data:()=>d}))}));
@@ -58,7 +58,7 @@ window.claude={use:async n=>({sample,db,downloads,user:{id:async()=>'saya'}})[n]
 document.getElementById('menuKunci').onclick=e=>{e.preventDefault();mintaKunci()};
 
 // ---------- pindah data ke alamat web lain; kunci API sengaja tidak ikut ----------
-const DATA=['proyek-video','cerita-lalu','pelajaran-tim2','contoh-cerita','riset-gaya','ciri-khas','akun-media','target-cuan'],ketData=t=>document.getElementById('ketData').textContent=t;
+const DATA=['proyek-video','cerita-lalu','pelajaran-tim2','contoh-cerita','riset-gaya','ciri-khas','akun-media','target-cuan','ilmu-tim'],ketData=t=>document.getElementById('ketData').textContent=t;
 document.getElementById('simpanData').onclick=()=>{const isi={};for(const k of DATA){const v=localStorage.getItem(k);if(v!=null)isi[k]=v}downloads.save({filename:'data-agen-video.json',data:new Blob([JSON.stringify({jenis:'agen-video',waktu:Date.now(),isi})],{type:'application/json'})});ketData('File data-agen-video.json tersimpan di folder unduhan.')};
 document.getElementById('ambilData').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.jenis!='agen-video'||!j.isi)throw 0;const a=DATA.filter(k=>typeof j.isi[k]=='string');if(!a.length)throw 0;for(const k of a)localStorage.setItem(k,j.isi[k]);ketData('Data masuk. Halaman dimuat ulang.');setTimeout(()=>location.reload(),900)}catch{ketData('File ini bukan data dari Agen Video Shorts, atau ruang simpan browser penuh.')}};
 // ---------- n8n ----------

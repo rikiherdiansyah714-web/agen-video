@@ -6,11 +6,11 @@ function buatSantai({$,el,nm,arah,teks,catat,sample,sibuk,bicara,riset,laporan,p
   // AI kadang menulis nama orang, bukan kodenya: keduanya diterima
   const kode=x=>{const t=teks(x,60).trim().toLowerCase();return(SEMUA.find(k=>k.id==t)||SEMUA.find(k=>nm(k.id).toLowerCase()==t)||SEMUA.find(k=>t.split(/[^a-z]+/).includes(k.id))||SEMUA.find(k=>t.includes(nm(k.id).toLowerCase())))?.id};
   const KOSONG={w:0,aturan:[],sesi:[]};let D=KOSONG,riw=[],istirahat=false,shift=null,sejak=Date.now(),putar=0,no=0,baris=0,siap=false,paksa=0;
-  const rapi=d=>({w:+d?.w||0,aturan:(d?.aturan||[]).filter(a=>a?.aturan&&UNTUK[a.untuk]&&/\d/.test(a.bukti)&&Date.now()-a.w<21*24*JAM).sort((a,b)=>b.w-a.w).slice(0,14),sesi:(d?.sesi||[]).filter(s=>s?.obrolan?.length).sort((a,b)=>b.w-a.w).slice(0,5)});
+  const rapi=d=>({w:+d?.w||0,aturan:(d?.aturan||[]).filter(a=>a?.aturan&&UNTUK[a.untuk]&&!(/^(naskah|topik|sutradara|edit)$/.test(a.untuk)&&/pertanyaan|pilihan ganda|pendapat|kolom komentar|perdebatan/i.test(a.aturan))&&/\d/.test(a.bukti)&&Date.now()-a.w<21*24*JAM).sort((a,b)=>b.w-a.w).slice(0,14),sesi:(d?.sesi||[]).filter(s=>s?.obrolan?.length).sort((a,b)=>b.w-a.w).slice(0,5)});
   const gabung=(a,b)=>{const u=(x,f)=>[...new Map(x.map(q=>[f(q),q])).values()];return rapi({w:Math.max(a.w,b.w),aturan:u([...a.aturan,...b.aturan],q=>q.aturan.toLowerCase()),sesi:u([...a.sesi,...b.sesi],q=>q.w)})};
   const ambil=async f=>{try{const r=await fetch(f+'?'+Math.floor(Date.now()/3e5));return r.ok?await r.json():null}catch{return null}};
   async function muat(){const [a,b]=await Promise.all([ambil('ilmu.json'),ambil('riwayat.json')]);D=gabung(rapi(baca(LS,KOSONG)),rapi(a));if(Array.isArray(b))riw=b;lukis();return D}
-  const keputusan=()=>D.sesi.find(s=>s.keputusan)?.keputusan||'';
+  const keputusan=()=>D.sesi.find(s=>s.keputusan&&!/pertanyaan|pilihan ganda|pendapat|kolom komentar/i.test(s.keputusan))?.keputusan||'';
   // dipakai di setiap perintah untuk karyawan yang bersangkutan
   function ilmu(id){const a=D.aturan.filter(q=>q.untuk==id).slice(0,4),k=['naskah','topik','sutradara'].includes(id)&&keputusan();return(a.length?'\nIlmu dari obrolan tim (pakai yang cocok, jangan dipaksakan): '+a.map(q=>q.aturan+(q.pasti?'':' (masih dugaan)')).join(' | ')+'\n':'')+(k?`\nYang diminta bos dicoba di video ini: ${k}\n`:'')}
   async function nongkrong(){const d=await riset(),tema=TEMA[Math.floor(Date.now()/(8*JAM))%TEMA.length],h=new Date().toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'});
@@ -30,6 +30,7 @@ Aturan:
 - "ilmu" 2 sampai 4 butir, tidak mengulang yang sudah dipegang, dan tidak menyuruh meniru isi, tokoh, atau kalimat video orang lain. Yang boleh ditiru hanya cara kerjanya.
 - Data ini hanya berisi jumlah tontonan dan suka, TIDAK ada data komentar, retensi, atau sebab. Tontonan tinggi bukan bukti sebabnya. "pasti" hanya true bila minimal 3 data berbeda menunjukkan pola yang sama; selain itu false, artinya masih dugaan yang harus diuji.
 - "aturan" harus spesifik sampai bisa dicek di naskah (contoh bentuk: kalimat pertama berupa ucapan tokoh, maksimal 8 kata), bukan nasihat umum seperti "buat menarik".
+- Patuhi gaya channel: penutup tenang yang kembali ke gambar pembuka. JANGAN menyarankan pertanyaan, pilihan ganda, atau ajakan ke penonton di dalam cerita; ajakan berkomentar tempatnya di komentar pertama (untuk upload). Ilmu lama yang melanggar ini masukkan ke "gugur".
 - Jangan mengarang angka, hasil, atau kejadian. Jangan membahas bencana, kejahatan, politik, atau orang nyata. Jangan menyarankan judul menipu, beli tontonan, atau spam.
 - "dari" dan "ke" diisi kode sebelum tanda sama dengan (misalnya "naskah"), bukan nama orangnya.`;
     let r,ob=[],bentuk='';for(let c=0;c<2&&ob.length<4;c++){r=await sample().json(tanya,{cache:false,santai:true});if(Array.isArray(r))r=r.find(q=>q?.obrolan)||{obrolan:r};const a=[r?.obrolan,r?.obrolan?.baris,r?.percakapan,r?.dialog].find(Array.isArray)||(r?.obrolan&&typeof r.obrolan=='object'?Object.values(r.obrolan).flat():[]);bentuk=Object.keys(r||{}).join(',')+' / '+Object.keys(a[0]||{}).join(',');

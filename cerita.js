@@ -17,7 +17,7 @@ const ATURAN=lucu=>`CARA BERTUTUR
 - PENUTUP adalah bagian terpenting: kembali ke gambar, benda, atau kalimat dari pembuka, tapi sekarang artinya berubah. Tenang dan singkat. Dilarang menutup dengan nasihat, ajakan, pertanyaan ke penonton, atau kejadian baru.
 - Hindari garing: jangan ada perumpamaan ngawur ("mirip adonan bakwan"), nama konyol, tingkah berlebihan, atau lelucon yang ditempel. ${lucu?'Boleh lucu, asal lucunya muncul dari watak tokoh dan keadaan yang jujur, dan cerita tetap punya hati.':'Humor paling banyak satu, tipis, dari watak tokoh. Boleh tidak ada.'}
 - Bahasa Indonesia lisan yang hangat dan bersih. Kalimat 3 sampai 14 kata, satu kalimat satu butir, diakhiri tanda baca. Tanpa emoji.
-- Orisinal. Jangan meniru cerita, video, lagu, atau kutipan yang sudah ada. Tanpa merek, tokoh terkenal, atau orang nyata.
+- Orisinal. Jangan meniru cerita, video, lagu, atau kutipan yang sudah ada. Tanpa merek, tokoh terkenal, atau orang nyata. Tokoh dan kejadiannya karangan; jangan menulis seolah-olah ini kisah nyata seseorang di berita.
 - Tidak menjanjikan penghasilan. Angka fakta hanya dari "Data dari sumber", paling banyak satu. Angka kecil di dalam cerita (tiga bulan, dua piring) boleh.
 - Bila menyentuh agama: hangat dan hormat, tanpa mengutip atau mengarang ayat, hadis, doa, atau hukum.
 - "jeda":true pada 2 sampai 4 kalimat yang butuh hening sebelumnya, terutama titik balik dan kalimat terakhir.

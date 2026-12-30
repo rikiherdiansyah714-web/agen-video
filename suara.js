@@ -60,7 +60,7 @@ function campur(P,jenis,volMusik){const m=musik(jenis,P.durasi),N=m.length,fx=ne
 // ---------- render MP4 ----------
 async function renderMP4(P,suara,lapor,batal){
   if(!self.VideoEncoder||!self.AudioEncoder)throw Error('Browser ini belum bisa membuat MP4. Buka halaman ini di Chrome atau Edge versi terbaru.');
-  let vc;for(const codec of ['avc1.640028','avc1.4d0028','avc1.42e028']){const c={codec,width:W,height:H,bitrate:6e6,framerate:30,avc:{format:'avc'}};if((await VideoEncoder.isConfigSupported(c).catch(()=>({}))).supported){vc=c;break}}
+  let vc;for(const codec of ['avc1.640028','avc1.4d0028','avc1.42e028']){const c={codec,width:W,height:H,bitrate:self.batasLaju?.(P.durasi)||6e6,framerate:30,avc:{format:'avc'}};if((await VideoEncoder.isConfigSupported(c).catch(()=>({}))).supported){vc=c;break}}
   if(!vc)throw Error('Browser ini tidak punya encoder H.264. Coba Chrome atau Edge di komputer.');
   let ac,ak;for(const [codec,k] of [['mp4a.40.2','aac'],['opus','opus']]){const c={codec,sampleRate:OUT,numberOfChannels:1,bitrate:128e3};if((await AudioEncoder.isConfigSupported(c).catch(()=>({}))).supported){ac=c;ak=k;break}}
   if(!ac)throw Error('Browser ini tidak punya encoder suara.');

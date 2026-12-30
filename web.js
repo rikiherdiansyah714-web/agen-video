@@ -27,4 +27,16 @@ const db={collection:()=>({doc:id=>({set:async d=>{const a=isi();a[id]=d;const v
 const downloads={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=Object.assign(document.createElement('a'),{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);return{status:'saved'}}};
 window.claude={use:async n=>({sample,db,downloads,user:{id:async()=>'saya'}})[n]??null};
 document.getElementById('menuKunci').onclick=e=>{e.preventDefault();mintaKunci()};
+
+// ---------- n8n ----------
+const N='webhook-n8n',$=i=>document.getElementById(i),atur=()=>baca(N,{url:'',oto:false});let jadi=null,sibuk=false;const BATAS=15.5e6; // batas bawaan webhook n8n 16 MB
+self.batasLaju=d=>atur().url?Math.min(6e6,Math.max(1.2e6,(14e6*8)/d-128e3)):6e6;
+const tampil=()=>{$('kirimN8n').hidden=!(jadi&&atur().url)};
+async function kirim(){const u=atur().url;if(!jadi||!u||sibuk)return;const v=jadi,k=$('ketN8n');if(v.blob.size>BATAS){k.textContent='Video lebih dari 16 MB, batas bawaan n8n. Render ulang supaya ukurannya disesuaikan.';return}
+  sibuk=true;$('kirimN8n').disabled=true;k.textContent='Mengirim ke n8n';const f=new FormData;f.append('judul',v.judul.slice(0,100));f.append('caption',v.caption());f.append('dibuat',new Date().toISOString());f.append('video',v.blob,'video.mp4');
+  try{const r=await fetch(u,{method:'POST',body:f});if(!r.ok)throw r.status;k.textContent='Terkirim ke n8n.';v.catat('Terkirim ke n8n: '+v.judul)}
+  catch(e){k.textContent=e==404?'Webhook n8n tidak ditemukan. Pastikan workflow aktif dan yang dipakai Production URL.':e==413?'n8n menolak karena ukuran. Naikkan N8N_PAYLOAD_SIZE_MAX di server n8n.':typeof e=='number'?'n8n menjawab error '+e+'. Cek tab Executions di n8n.':'n8n tidak bisa dihubungi. Periksa URL-nya dan opsi Allowed Origins di node Webhook.';v.catat('Gagal kirim ke n8n: '+k.textContent)}
+  finally{sibuk=false;$('kirimN8n').disabled=false}}
+document.addEventListener('video-jadi',e=>{jadi=e.detail;$('ketN8n').textContent='';tampil();if(atur().url&&atur().oto)kirim()});document.addEventListener('video-batal',()=>{jadi=null;$('ketN8n').textContent='';tampil()});$('kirimN8n').onclick=kirim;
+$('menuN8n').onclick=e=>{e.preventDefault();const d=$('n8nDialog'),a=atur();$('n8nUrl').value=a.url;$('n8nOto').checked=a.oto;d.onclose=()=>{if(d.returnValue=='simpan')tulisLS(N,{url:/^https?:\/\//.test($('n8nUrl').value.trim())?$('n8nUrl').value.trim():'',oto:$('n8nOto').checked});else if(d.returnValue=='hapus')tulisLS(N,{url:'',oto:false});d.returnValue='';tampil()};d.showModal()};
 }

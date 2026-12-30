@@ -1,0 +1,87 @@
+{
+ "name": "Agen Video ke YouTube",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "agen-video",
+    "responseMode": "onReceived",
+    "options": {
+     "allowedOrigins": "https://rikiherdiansyah714-web.github.io"
+    }
+   },
+   "id": "a1",
+   "name": "Webhook",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ],
+   "webhookId": "agen-video"
+  },
+  {
+   "parameters": {
+    "jsCode": "// Merapikan kiriman web: satu file video + judul dan caption\nconst i=$input.first();const b=i.binary||{};const k=Object.keys(b)[0];\nif(!k)throw new Error('File video tidak ikut terkirim');\nconst d=i.json.body||{};\nreturn [{json:{judul:String(d.judul||'Video baru').slice(0,100),caption:String(d.caption||'')},binary:{video:{...b[k],mimeType:'video/mp4',fileName:'video.mp4'}}}];"
+   },
+   "id": "a2",
+   "name": "Rapikan",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    240,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "resource": "video",
+    "operation": "upload",
+    "title": "={{ $json.judul }}",
+    "regionCode": "ID",
+    "categoryId": "22",
+    "binaryProperty": "video",
+    "options": {
+     "description": "={{ $json.caption }}",
+     "privacyStatus": "private"
+    }
+   },
+   "id": "a3",
+   "name": "Unggah ke YouTube (Private)",
+   "type": "n8n-nodes-base.youTube",
+   "typeVersion": 1,
+   "position": [
+    480,
+    0
+   ]
+  }
+ ],
+ "connections": {
+  "Webhook": {
+   "main": [
+    [
+     {
+      "node": "Rapikan",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Rapikan": {
+   "main": [
+    [
+     {
+      "node": "Unggah ke YouTube (Private)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1"
+ }
+}

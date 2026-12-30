@@ -11,3 +11,8 @@ Kantor virtual berisi tujuh karyawan AI yang membuat video pendek vertikal. Semu
 ## Kunci API
 Buka webnya, pilih **Kunci API**, lalu tempel kunci Gemini dari https://aistudio.google.com/apikey.
 Kunci hanya disimpan di browser itu. Jangan menaruh kunci di dalam repo.
+
+## n8n
+1. Di n8n, impor `n8n-agen-video.json`, sambungkan akun YouTube di node terakhir, lalu aktifkan workflow.
+2. Salin **Production URL** dari node Webhook, tempel di menu **n8n** pada web ini.
+3. Video terkirim lewat tombol **Kirim ke n8n**, atau otomatis bila dicentang. Unggahan awalnya Private.

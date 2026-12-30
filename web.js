@@ -38,6 +38,7 @@ sample.json=async(x,o={})=>{if(!o.webSearch)return urai((await panggil(keIsi(x),
 // data riset dari tren.json, dan "menonton" video YouTube publik langsung oleh Gemini
 sample.riset=async()=>{const d=await dataTren();return{video:d?.video||[],sosial:d?.sosial||[],jam:d?.jam||[],dipantau:d?.dipantau||0,saya:d?.saya||[]}};
 sample.nonton=async(ids,teks,o={})=>urai((await panggil([{role:'user',parts:[...ids.map(id=>({fileData:{fileUri:'https://www.youtube.com/watch?v='+id}})),{text:teks}]}],{json:true,signal:o.signal,lama:true})).teks);
+sample.lihat=async(data,teks,o={})=>urai((await panggil([{role:'user',parts:[{inlineData:{mimeType:'image/jpeg',data}},{text:teks}]}],{json:true,signal:o.signal})).teks);
 const D='proyek-video',isi=()=>baca(D,{}),dengar=new Set,kabari=()=>dengar.forEach(f=>f({docs:Object.entries(isi()).map(([id,d])=>({id,data:()=>d}))}));
 const db={collection:()=>({doc:id=>({set:async d=>{const a=isi();a[id]=d;const v=Object.keys(a).filter(k=>k!='tim').sort();/* Ruang simpan browser dipakai bersama web lain di domain yang sama (mis. WMS), jadi dibatasi sekitar 1 MB. */while(JSON.stringify(a).length>5e5&&v.length>1)delete a[v.shift()];while(!tulisLS(D,a)&&v.length>1)delete a[v.shift()];kabari()},delete:async()=>{const a=isi();delete a[id];tulisLS(D,a);kabari()}}),onSnapshot:f=>{dengar.add(f);kabari()}})};
 // ---------- suara hidup dari Gemini: jatah gratisnya kecil, jadi seluruh naskah dibaca dalam satu permintaan dan hasilnya diingat ----------

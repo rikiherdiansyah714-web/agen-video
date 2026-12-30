@@ -1,6 +1,6 @@
 # Agen Video Shorts
 
-Kantor virtual berisi sebelas karyawan AI yang membuat video pendek vertikal. Semua berjalan di browser.
+Kantor virtual berisi dua belas karyawan AI yang membuat video pendek vertikal. Semua berjalan di browser.
 
 ## Memasang di GitHub Pages
 1. Unggah semua isi folder ini ke repo, termasuk folder `.github`.
@@ -41,3 +41,7 @@ Perintah di Telegram: `/buat`, `/buat topik Anda`, `/tren`, `/bantuan`. Topik ha
 ## Tim upload
 
 Setiap video disertai paket unggah untuk YouTube, TikTok, dan Facebook beserta sampulnya. Mengunggahnya tetap Anda yang menekan, atau lewat n8n untuk YouTube.
+
+## Pengelola akun
+
+Halaman **Akun** berisi grafik tayangan, remark per video per akun, dan laporan untuk tim editor. YouTube terisi otomatis setelah `kanal_saya` diisi di `setelan.json`. TikTok dan Facebook diisi dari tangkapan layar statistik atau diketik. Datanya disimpan di browser itu saja, jadi laporan otomatis di Telegram hanya memakai angka YouTube.

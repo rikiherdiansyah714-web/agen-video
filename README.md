@@ -56,3 +56,6 @@ Halaman **Monetisasi** berisi kemajuan menuju syarat YouTube, rencana marketing 
 
 ## Istirahat di teras
 Saat tidak ada tugas, tim pindah ke teras dan ngobrol. Isinya bukan hiasan: `santai.js` mengirim data tren, angka channel, dan kritik video lama ke Gemini, lalu menyimpan kesimpulannya sebagai ilmu yang dibaca lagi oleh tiap karyawan saat bekerja. Di server, mode `santai` berjalan tiga kali sehari (sekitar 05.13, 11.47, dan 20.52 WIB) dan menulis `ilmu.json`. CEO menutup obrolan dengan satu hal yang dicoba di video berikutnya; hasilnya dicatat di `riwayat.json` supaya bisa dibandingkan. Perintah lewat Telegram tidak lagi dicek berkala; tambahkan jadwal dengan `MODE: perintah` bila ingin memakainya lagi.
+
+## Serial
+`serial.js` menyimpan buku serial di `serial.json`: tokoh, penampilan, tempat, dan kejadian tiap episode. Tiap serial 5 sampai 8 episode, lalu tim memulai serial baru. Episode dicatat hanya bila videonya lolos dan dijadwalkan. Matikan dengan `"serial": false` di `setelan.json`.

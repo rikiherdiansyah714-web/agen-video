@@ -1,0 +1,31 @@
+// Buku serial: ingatan tim tentang tokoh, tempat, dan kejadian, supaya cerita bersambung tidak bertentangan dari episode ke episode.
+const Serial=(()=>{
+  const t=(x,n)=>String(x??'').replace(/\s+/g,' ').trim().slice(0,n),arr=x=>Array.isArray(x)?x:[];let B=null,muatan=null,calon=null;
+  const muat=()=>muatan??=(async()=>{try{const r=await fetch('serial.json?'+Math.floor(Date.now()/3e5));if(r.ok)B=await r.json()}catch{}return B})();
+  const rapiBuku=r=>{const tk=arr(r?.tokoh).slice(0,4).map(q=>({nama:t(q?.nama,14),siapa:t(q?.siapa,120),sifat:t(q?.sifat,120),luka:t(q?.luka,160),rupa:null})).filter(q=>q.nama);if(!t(r?.judul,60)||tk.length<2)throw{code:'invalid_json'};return{judul:t(r.judul,44),premis:t(r.premis,300),tempat:t(r.tempat,160),pertanyaan:t(r.pertanyaan,200),benda:t(r.benda,60),tokoh:tk,target:Math.max(5,Math.min(8,r.target|0||6)),episode:[]}};
+  const habis=b=>!b||b.episode.length>=b.target;
+  const ringkasBuku=b=>`Serial "${b.judul}". ${b.premis} Tempat tetap: ${b.tempat}. Benda tetap: ${b.benda}. Pertanyaan besar sepanjang serial: ${b.pertanyaan}
+Tokoh tetap: ${b.tokoh.map(q=>`${q.nama} (${q.siapa}; ${q.sifat}; luka: ${q.luka})`).join(' | ')}
+${b.episode.length?'Yang sudah terjadi, tidak boleh dibantah:\n'+b.episode.map(e=>`Ep ${e.no} "${e.judul}": ${e.ringkas} Menggantung di: ${e.gantung} Kalimat terakhirnya: "${e.akhir}"`).join('\n'):'Belum ada episode yang tayang.'}`;
+  function prompt({nama,x,ciri,lama,pelajaran}){const baru=habis(B),no=baru?1:B.episode.length+1,target=baru?6:B.target,akhir=!baru&&no==target;
+    return `Anda ${nama}, perancang cerita bersambung untuk video pendek vertikal. ${baru?'Rancang SERIAL BARU berisi 6 episode, lalu rencana episode 1.':`Rancang episode ${no} dari ${target}.`} Belum menulis naskah.
+${ciri?`Ciri khas channel: ${t(ciri,200)}`:''}
+${baru?`${B?.judul||arr(B?.arsip).length?'Serial yang sudah tamat, jangan mirip: '+[...arr(B?.arsip),B?.judul].filter(Boolean).join('; '):''}
+Syarat serial: satu tempat tetap yang sederhana, 2 sampai 4 tokoh orang biasa dengan nama panggilan pendek yang berbeda bunyinya, satu benda yang selalu muncul, dan satu pertanyaan besar yang membuat orang ingin tahu sampai akhir. Tidak ada tokoh nyata, keajaiban, mendadak kaya, sakit, kematian, kejahatan, atau bencana.`:ringkasBuku(B)}
+Yang sedang ramai hari ini: "${t(x?.judul,200)}". ${t(x?.inti||x?.alasan,240)} Pakai HANYA kebiasaan atau perasaan di baliknya sebagai pemicu kejadian kecil, dan hanya bila wajar. Cerita serial lebih penting daripada tren.
+${arr(lama).length?'Judul lama: '+lama.join('; '):''}
+${pelajaran||''}
+Syarat episode:
+- Berdiri sendiri: orang yang baru datang tetap mengerti siapa tokohnya dan apa masalahnya dalam 2 kalimat pertama, tanpa kata "sebelumnya".
+- Satu masalah kecil dibuka DAN dijawab di episode ini, sekaligus satu hal tentang pertanyaan besar maju selangkah.
+- ${akhir?'Ini episode TERAKHIR: jawab pertanyaan besar dengan tenang, tanpa menggantung dan tanpa kebetulan.':'Ditutup dengan satu temuan, kedatangan, atau ucapan yang membuat orang harus tahu lanjutannya. Lahir dari cerita, bukan jebakan yang nanti dibatalkan.'}
+- Tidak membantah episode sebelumnya. Orang berubah pelan-pelan.
+Balas hanya JSON: {${baru?'"serial":{"judul":"2 sampai 4 kata","premis":"2 kalimat","tempat":"","benda":"","pertanyaan":"","target":6,"tokoh":[{"nama":"","siapa":"umur, pekerjaan, hubungan dengan tokoh lain","sifat":"","luka":""}]},':''}"episode":{"siapa":"tokoh utama episode ini","ingin":"","luka":"","keputusan":"kecil dan masuk akal","harga":"","bukti":"kejadian yang terlihat","benda":"","arti_awal":"","arti_akhir":"","tren":""},"ringkas":"apa yang terjadi di episode ini, 2 kalimat","gantung":"${akhir?'kosongkan':'hal yang menggantung di akhir, 1 kalimat'}"}`}
+  function terima(r){const buku=habis(B)?{...rapiBuku(r?.serial),arsip:[...arr(B?.arsip),B?.judul].filter(Boolean).slice(-12)}:structuredClone(B);const no=buku.episode.length+1;calon={buku,no,ringkas:t(r?.ringkas,400),gantung:t(r?.gantung,240)};if(!calon.ringkas)throw{code:'invalid_json'};return calon}
+  // aturan tambahan untuk penulis, penonton uji, editor, dan sutradara
+  const untuk=siapa=>{if(!calon)return'';const{buku:b,no,ringkas,gantung}=calon,akhir=no==b.target,dasar=`\nCERITA BERSAMBUNG, episode ${no} dari ${b.target}. Bila bertentangan dengan aturan lain, bagian ini yang menang.\n${ringkasBuku(b)}\nRencana episode ini: ${ringkas}${gantung?' Menggantung di: '+gantung:''}\n`;
+    return dasar+{naskah:`- Pakai nama tokoh persis seperti di atas. Dua kalimat pertama membuat penonton baru mengerti siapa dan apa masalahnya.\n- Selesaikan masalah kecil episode ini. ${akhir?'Tutup seluruh serial dengan tenang.':'Lalu 1 sampai 2 kalimat terakhir membuka hal yang menggantung. Jangan menulis "bersambung" dan jangan mengajak subscribe.'}\n- Hubungan dengan tren boleh tipis, asal wajar.\n`,uji:`- Nilai "akhir" dari apakah masalah episode ini terjawab ${akhir?'dan serialnya tertutup baik':'dan apakah hal yang menggantung terasa lahir dari cerita'}. Nilai "tren" dari kewajaran, bukan ketebalan. Tandai sebagai masalah bila ada yang membantah episode lama atau penonton baru akan bingung.\n`,edit:'- Jangan mengubah nama, hubungan, atau kejadian yang sudah tercatat. Pertahankan hal yang menggantung di akhir.\n',sutradara:`- Tempat dan benda tetap serial harus terlihat. ${b.tokoh.filter(q=>q.rupa).length?'Penampilan tokoh sudah tetap: '+JSON.stringify(b.tokoh.filter(q=>q.rupa).map(q=>({nama:q.nama,...q.rupa}))):''}\n`}[siapa]};
+  // penampilan tokoh dikunci sejak pertama kali muncul
+  function kunciRupa(pemeran){if(!calon)return;for(const p of Object.values(pemeran||{})){const q=calon.buku.tokoh.find(z=>z.nama.toLowerCase()==t(p.nama,14).toLowerCase());if(!q)continue;if(q.rupa)Object.assign(p,q.rupa,{nama:p.nama});else{const{nama,...r}=p;q.rupa=r}}}
+  function selesai(D){if(!calon)return null;const{buku:b,no,ringkas,gantung}=calon,k=D.adegan.flatMap(a=>a.baris.map(l=>l.teks));return{...b,episode:[...b.episode,{no,judul:t(D.judul,110),ringkas,gantung,akhir:t(k.slice(-2).join(' '),240),w:Date.now()}]}}
+  return{muat,prompt,terima,untuk,kunciRupa,selesai,batal:()=>{calon=null},info:()=>calon&&{judul:calon.buku.judul,no:calon.no,target:calon.buku.target},buku:()=>B}})();

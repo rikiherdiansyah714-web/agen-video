@@ -67,7 +67,20 @@
       "https://www.cnbcindonesia.com/lifestyle/rss",
       "https://feed.liputan6.com/rss/hot",
       "https://www.suara.com/rss/lifestyle",
-      "https://mashable.com/feeds/rss/all"
+      "https://mashable.com/feeds/rss/all",
+      "https://www.antaranews.com/rss/top-news.xml",
+      "https://www.antaranews.com/rss/ekonomi-bisnis.xml",
+      "https://www.tubefilter.com/feed/",
+      "https://www.socialmediatoday.com/feeds/news/",
+      "https://blog.hootsuite.com/feed/",
+      "https://buffer.com/resources/rss/",
+      "https://techcrunch.com/tag/tiktok/feed/",
+      "https://techcrunch.com/tag/facebook/feed/",
+      "https://www.theverge.com/rss/index.xml",
+      "https://theweek.com/feeds/tag/tiktok",
+      "https://www.suara.com/rss/tekno",
+      "https://www.cnnindonesia.com/teknologi/rss",
+      "https://www.cnbcindonesia.com/tech/rss"
     ]
   }
 }

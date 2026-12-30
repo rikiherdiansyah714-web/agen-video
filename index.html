@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agen Video Shorts</title>
-<meta name="claude:search" content="Kantor virtual 3D berisi sembilan karyawan AI yang membuat video pendek vertikal berbahasa Indonesia: mencari yang viral di web, memilih topik, menulis naskah, menyunting, menggambar, mengisi suara, dan merender MP4. Orang memberi tugas, melihat tiap karyawan bekerja di mejanya, memberi arahan, menyunting adegan, dan mengunduh video. Tampilan kartun malam ungu, kuning, dan merah. Sebutan lain: virtual office agen AI, pembuat video otomatis, generator TikTok, Reels, dan Shorts.">
+<meta name="claude:search" content="Kantor virtual 3D berisi sebelas karyawan AI yang membuat video pendek vertikal berbahasa Indonesia: mencari yang viral di web, memilih topik, menulis naskah, menyunting, menggambar, mengisi suara, dan merender MP4. Orang memberi tugas, melihat tiap karyawan bekerja di mejanya, memberi arahan, menyunting adegan, dan mengunduh video. Tampilan kartun malam ungu, kuning, dan merah. Sebutan lain: virtual office agen AI, pembuat video otomatis, generator TikTok, Reels, dan Shorts.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Lilita+One&family=Outfit:wght@700&family=Anton&family=Instrument+Serif:ital@1&display=swap">
 <style>
 /* Kantor malam: ungu tua, kartu putih bergaris tinta, kuning lampu, merah untuk aksi. Satu palet untuk semua tema. */
@@ -58,9 +58,14 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <label class="khususLama">Gerakan<select id="energi"><option value="tenang">Tenang</option><option value="dinamis" selected>Dinamis</option><option value="heboh">Heboh</option></select></label>
 <label class="khususLama">Warna<select id="tema"><option value="ceria">Ceria</option><option value="malam">Malam</option><option value="pastel">Pastel</option></select></label>
 <label>Efek bunyi<select id="bunyi"><option value="ya">Dipakai</option><option value="tidak">Tidak dipakai</option></select></label>
-<label>Nama akun di video<input id="akun" maxlength="30" placeholder="mis. @tokosaya"></label>
 </div>
 </details>
+<details><summary>Ciri khas channel</summary><div class="dua">
+<label style="grid-column:1/-1">Selalu bercerita tentang<textarea id="temaKhas" rows="2" maxlength="200">Orang kecil yang tidak menyerah: pedagang, kurir, buruh, ibu rumah tangga, anak rantau</textarea></label>
+<label>Narator<select id="naratorKhas"><option value="pria">Selalu pria yang sama</option><option value="wanita">Selalu wanita yang sama</option><option value="">Berganti sesuai cerita</option></select></label>
+<label>Penutup video<select id="penutupKhas"><option value="lampu">Lampu kecil yang menyala</option><option value="">Tanpa penutup</option></select></label>
+<label>Nama akun di video<input id="akun" maxlength="30" placeholder="mis. @tokosaya"></label>
+</div></details>
 <details><summary>Ajari tim cara bercerita</summary><label>Contoh cerita yang Anda suka<textarea id="contohGaya" rows="6" maxlength="3500" placeholder="Tempel satu cerita yang gayanya Anda suka. Tim mempelajari irama dan cara menutupnya, bukan menyalin isinya."></textarea></label><p class="kecil">Hanya disimpan di browser ini.</p></details><div id="kotakRekam" hidden style="margin-top:12px"><label>File rekaman (MP3, WAV, atau M4A)<input type="file" id="rekam" accept="audio/*" style="display:block"></label><p class="kecil">Baca naskahnya berurutan dalam satu rekaman. Waktu teks mengikuti rekaman secara perkiraan.</p></div>
 <div class="baris" style="margin-top:16px"><button class="utama" id="jalan" type="submit">Mulai kerja</button><button type="button" id="henti" hidden>Hentikan</button><span class="kecil" id="ketJalan">Memakai kuota Gemini Anda.</span></div>
 </form>
@@ -87,12 +92,15 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <div id="adegan"></div><div class="baris" style="margin-top:14px"><button class="utama" id="render">Render ulang</button><button id="tambah">Tambah adegan</button></div></section>
 
 <section class="kartu"><div class="baris" style="justify-content:space-between"><h2>Caption</h2><button id="salinCap">Salin caption</button></div><textarea id="caption" rows="4" style="margin-top:12px" aria-label="Caption"></textarea></section>
+<style>#isiPaket{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;margin-top:14px}#isiPaket>div{display:grid;gap:8px;align-content:start}#isiPaket textarea{resize:vertical}.tombol{display:inline-flex;align-items:center;min-height:44px;border:2.5px solid var(--ink);border-radius:12px;background:var(--k);padding:6px 16px;font-weight:700;color:var(--ink);text-decoration:none}#sampul{width:150px;aspect-ratio:9/16;border:3px solid var(--ink);border-radius:14px;display:block}.sampulnya{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}#hasilRiset h3{font-size:18px;margin-top:12px}#hasilRiset ul{margin:4px 0 0;padding-left:20px}#hasilRiset a{color:#1D47B5}</style>
+<section class="kartu" id="kotakPaket" hidden><h2>Siap unggah</h2><p class="kecil">Unduh videonya, salin teksnya, lalu buka platformnya. Cek isi video sebelum diunggah.</p><div id="isiPaket"></div>
+<div class="sampulnya"><canvas id="sampul" width="1080" height="1920" role="img" aria-label="Sampul video"></canvas><div style="display:grid;gap:10px"><label>Tulisan sampul<input id="teksSampul" maxlength="34"></label><div><button id="unduhSampul">Unduh sampul</button></div><p id="komentarPaket" class="kecil"></p><p id="jamPaket" class="kecil"></p></div></div></section>
 
 </div></div></section>
 
 <section id="h-tim" hidden><h1>Tim</h1>
 <style>#daftarTim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}.orang{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px}.orang canvas{width:90px;height:90px;border-radius:14px;border:2.5px solid var(--ink)}h3{font:400 22px/1.1 "Lilita One",sans-serif;margin:0}.orang .st{font-weight:700;margin-top:6px}.orang.jalan{background:var(--h)}.orang.gagal .st{color:var(--m)}.orang .ket{overflow-wrap:anywhere}.orang button{margin-top:8px}</style>
-<div id="daftarTim"></div></section>
+<div id="daftarTim"></div><section class="kartu" id="kotakRiset" style="margin-top:18px" hidden><h2>Hasil riset video</h2><p id="ketRiset" class="kecil"></p><div id="hasilRiset"></div></section></section>
 
 <section id="h-proyek" hidden><h1>Proyek tersimpan</h1>
 <style>#simpanan{display:grid;gap:8px}#simpanan div{display:flex;gap:8px;align-items:center;border-top:2px solid #21172a22;padding-top:8px}#simpanan div:first-child{border:0}#simpanan span{flex:1;overflow-wrap:anywhere}</style>
@@ -107,7 +115,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
-<script src="gambar.js?v=1231m"></script><script src="modern.js?v=1231m"></script><script src="dunia.js?v=1231m"></script><script src="kata.js?v=1231m"></script><script src="cerita.js?v=1231m"></script><script src="suara.js?v=1231m"></script><script src="kantor.js?v=1231m"></script><dialog id="kunciDialog" aria-labelledby="kJudul"><form method="dialog"><h2 id="kJudul">Kunci API Gemini</h2><p>Buat gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, lalu tempel di sini. Kunci hanya disimpan di browser ini. Jangan dipakai di komputer umum.</p><label>Kunci API<input id="kunciIsi" type="password" autocomplete="off" spellcheck="false"></label><div class="baris" style="margin-top:16px"><button class="utama" value="simpan">Simpan</button><button value="hapus">Hapus kunci</button><button value="batal">Tutup</button></div></form></dialog>
+<script src="gambar.js?v=1231n"></script><script src="modern.js?v=1231n"></script><script src="dunia.js?v=1231n"></script><script src="kata.js?v=1231n"></script><script src="cerita.js?v=1231n"></script><script src="suara.js?v=1231n"></script><script src="kantor.js?v=1231n"></script><dialog id="kunciDialog" aria-labelledby="kJudul"><form method="dialog"><h2 id="kJudul">Kunci API Gemini</h2><p>Buat gratis di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, lalu tempel di sini. Kunci hanya disimpan di browser ini. Jangan dipakai di komputer umum.</p><label>Kunci API<input id="kunciIsi" type="password" autocomplete="off" spellcheck="false"></label><div class="baris" style="margin-top:16px"><button class="utama" value="simpan">Simpan</button><button value="hapus">Hapus kunci</button><button value="batal">Tutup</button></div></form></dialog>
 <dialog id="n8nDialog" aria-labelledby="nJudul"><form method="dialog"><h2 id="nJudul">Sambungkan ke n8n</h2><p>Video, judul, dan caption dikirim ke webhook n8n Anda. Dari sana n8n bisa mengunggahnya ke YouTube, Google Drive, Telegram, dan lainnya.</p><p class="kecil"><a href="n8n-agen-video.json" download>Unduh contoh workflow</a>, impor di n8n, sambungkan akun YouTube, aktifkan, lalu tempel Production URL dari node Webhook di sini.</p><label>Production URL webhook<input id="n8nUrl" type="url" placeholder="https://n8n-anda.com/webhook/agen-video" autocomplete="off"></label><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="n8nOto" type="checkbox" style="width:20px;min-height:20px;margin:0">Kirim otomatis setiap video selesai</label><div class="baris" style="margin-top:12px"><button class="utama" value="simpan">Simpan</button><button value="hapus" formnovalidate>Putuskan</button><button value="batal" formnovalidate>Tutup</button></div></form></dialog>
-<script src="web.js?v=1231m"></script><script src="app.js?v=1231m"></script>
+<script src="web.js?v=1231n"></script><script src="app.js?v=1231n"></script>
 </body></html>

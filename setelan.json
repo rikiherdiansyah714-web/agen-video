@@ -18,6 +18,7 @@
   "nama_akun": "",
   "nama_karyawan": {
     "tren": "HERU",
+    "riset": "Lulu",
     "topik": "RIKI",
     "naskah": "HENDRO",
     "uji": "Wati",
@@ -25,7 +26,48 @@
     "sutradara": "Bagas",
     "gambar": "PRABOWO",
     "suara": "RUDINI",
-    "video": "Agus"
+    "video": "Agus",
+    "upload": "Tono"
   },
-  "suara": "gemini"
+  "suara": "gemini",
+  "tema_channel": "Orang kecil yang tidak menyerah: pedagang, kurir, buruh, ibu rumah tangga, anak rantau",
+  "narator_channel": "pria",
+  "penutup_channel": "lampu",
+  "riset": {
+    "kanal_saya": "",
+    "kanal_dipantau": [
+      {
+        "id": "UC8w6piRQ3OrgvVCloAxwLJA",
+        "nama": "Noel Menjawab"
+      },
+      {
+        "id": "UC-Q2zQLxZ9r3eXpooKSsxCw",
+        "nama": "ceritanyagini"
+      },
+      {
+        "id": "UCYUYAKF7TmZgdEi4B0Wewfw",
+        "nama": "Doracimin"
+      },
+      {
+        "id": "UClSksNfcKCt4HaDLU_hK0Rg",
+        "nama": "Nirmala Project"
+      },
+      {
+        "id": "UCltQ0owNpq9wjnJSOFn4gWw",
+        "nama": "IDK Animator"
+      }
+    ],
+    "feed_media": [
+      "https://www.antaranews.com/rss/terkini.xml",
+      "https://www.antaranews.com/rss/lifestyle.xml",
+      "https://www.antaranews.com/rss/tekno.xml",
+      "https://www.antaranews.com/rss/hiburan.xml",
+      "https://www.antaranews.com/rss/humaniora.xml",
+      "https://www.cnnindonesia.com/gaya-hidup/rss",
+      "https://www.cnbcindonesia.com/lifestyle/rss",
+      "https://feed.liputan6.com/rss/hot",
+      "https://www.suara.com/rss/lifestyle",
+      "https://mashable.com/feeds/rss/all"
+    ]
+  }
 }

@@ -216,7 +216,7 @@ function sikap(a,u,s,bic){const g=Z(s*2)*.02;let L=[.05,.14,-.18],K=[.05,.14,-.1
 function pasang(q,a,u,s,bic,ikut=1){const p=sikap(a,u,s,bic),i0=sikap('diam',u,s),e=ikut?Math.min(1,.35+u/.2):1,k=e<1?pantul(e):1,c=(x,y)=>y+(x-y)*k;q.pg.position.y=.56+c(p.y,i0.y);q.pg.position.x=p.x;q.bd.rotation.set(c(p.cn,0),c(p.pt,0),0);q.kp.rotation.set(c(p.hx,0),c(p.hy,0),c(p.hz,0));[[q.lg[0],p.L,i0.L,-1],[q.lg[1],p.K,i0.K,1]].forEach(([l,v,w,f])=>{l.a.rotation.set(c(v[0],w[0]),0,f*c(v[1],w[1]));l.e.rotation.x=c(v[2],w[2])});q.kk[0].a.rotation.x=p.kl[0];q.kk[0].e.rotation.x=p.kl[1];q.kk[1].a.rotation.x=p.kr[0];q.kk[1].e.rotation.x=p.kr[1];q.pg.rotation.x=p.rb?-p.rb*1.45:0}
 
 // ---------- lensa: latar kabur, cahaya berpendar, dan warna film ----------
-let LN=null;function lensa(w,h){if(!LN){const u={tC:{value:null},tD:{value:null},px:{value:new T.Vector2},fk:{value:5},kt:{value:1},hg:{value:0}};const q=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
+let LN=null;function lensa(w,h){if(!LN){const u={tC:{value:null},tD:{value:null},px:{value:new T.Vector2},fk:{value:5},kt:{value:1},hg:{value:1.1}};const q=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
 #include <common>
 #include <packing>
 varying vec2 v;uniform sampler2D tC;uniform sampler2D tD;uniform vec2 px;uniform float fk,kt,hg;
@@ -224,13 +224,13 @@ float dl(vec2 p){return -perspectiveDepthToViewZ(texture2D(tD,p).x,.1,90.);}
 float cc(float d){return clamp((abs(1./fk-1./d)*fk-.13)*kt,0.,1.)*13.;}
 void main(){float d0=dl(v),c0=cc(d0);vec3 c=texture2D(tC,v).rgb;float tot=1.;vec3 gl=vec3(0.);
  for(int i=1;i<TAP;i++){float r=13.*sqrt(float(i)/float(TAP)),a=float(i)*2.39996;vec2 o=vec2(cos(a),sin(a)),p=v+o*r*px;vec3 s=min(texture2D(tC,p).rgb,vec3(6.));float d=dl(p),z=cc(d);if(d>d0)z=min(z,c0*2.);c+=mix(c/tot,s,smoothstep(r-1.,r+1.,z));tot+=1.;if(i-(i/2)*2==0){vec3 b=texture2D(tC,v+o*r*px*3.4).rgb;gl+=max(b-1.05,0.)*2.;}}
- c/=tot;c+=min(gl/float(TAP),vec3(1.5))*.8;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.1);c*=mix(vec3(1.),mix(vec3(.93,.97,1.1),vec3(1.06,1.01,.94),smoothstep(.05,.7,l)),.75);c*=1.12;
+ c/=tot;c+=min(gl/float(TAP),vec3(1.5))*.8;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,hg);c*=mix(vec3(1.),mix(vec3(.93,.97,1.1),vec3(1.06,1.01,.94),smoothstep(.05,.7,l)),.75);c*=1.12;
  gl_FragColor=vec4(c,1.);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
 }`.replaceAll('TAP',self.mutuRingan?'10':'15')}));q.frustumCulled=false;const s=new T.Scene;s.add(q);LN={u,s,k:new T.OrthographicCamera(-1,1,1,-1,0,1),rt:null}}
   if(!LN.rt||LN.rt.width!=w||LN.rt.height!=h){LN.rt?.dispose();LN.rt=new T.WebGLRenderTarget(w,h,{type:T.HalfFloatType,samples:self.mutuRingan?0:2,depthTexture:new T.DepthTexture(w,h,T.UnsignedIntType)});LN.u.tC.value=LN.rt.texture;LN.u.tD.value=LN.rt.depthTexture;LN.u.px.value.set(1.0*h/1920/w,1.0/1920)}return LN}
-function jepret(w,h,fokus,kuat){try{const l=lensa(w,h);l.u.fk.value=fokus;l.u.kt.value=kuat;R.setRenderTarget(l.rt);R.render(S,C);R.setRenderTarget(null);R.render(l.s,l.k)}catch(e){R.setRenderTarget(null);R.render(S,C)}}
+function jepret(w,h,fokus,kuat){try{const l=lensa(w,h);l.u.fk.value=fokus;l.u.kt.value=kuat;l.u.hg.value=self.jenuhVideo||1.1;R.setRenderTarget(l.rt);R.render(S,C);R.setRenderTarget(null);R.render(l.s,l.k)}catch(e){R.setRenderTarget(null);R.render(S,C)}}
 // debu saat berlari atau jatuh, dan butiran cahaya di udara
 let DB=null,BT=null;function udara(s,u,t){if(!DB){DB=[...Array(14)].map(()=>{const q=new T.Mesh(Bl(.16,10),new T.MeshStandardMaterial({color:'#EADCC4',transparent:true,opacity:.6,roughness:1}));q.visible=false;S.add(q);return q});const g=new T.BufferGeometry,r=acak('butir'),p=[];for(let i=0;i<46;i++)p.push((r()-.5)*6,r()*4,(r()-.6)*5);g.setAttribute('position',new T.Float32BufferAttribute(p,3));BT=new T.Points(g,new T.PointsMaterial({color:'#FFF3CF',size:.035,transparent:true,opacity:.6,depthWrite:false}));S.add(BT)}
   BT.position.set(Math.sin(t*.3)*.3,Math.sin(t*.5)*.15,0);BT.rotation.y=t*.03;BT.material.opacity=s.a.waktu=='hujan'?0:.55;const o=s.org.find(o=>/lari|kabur|motoran|dorong|jatuh/.test(o.aksi));DB.forEach((q,i)=>{if(!o||(o.aksi=='jatuh'&&(u<.4||u>1.5))){q.visible=false;return}const jt=o.aksi=='jatuh',p=jt?(u-.4)/1.1:(t*2.4+i/14)%1,f=o.hadap=='kiri'?1:-1,a=i*2.4;q.visible=true;q.position.set(o.px+(jt?Math.cos(a)*p*1.1:f*(.25+p*1.1)),.08+p*(jt?.3:.45),o.z+(jt?Math.sin(a)*p*.7:((i%5)-2)*.09));q.scale.setScalar(.45+p*1.5);q.material.opacity=.5*(1-p)})}
@@ -286,7 +286,7 @@ return{lukis:lukis3,kenal,PROP,siap,lepas:P=>{if(P?.d3){for(const s of P.d3.shot
 // ---------- satu frame gaya Cerita 3D: dunia 3D + teks, simbol komik, dan efek 2D ----------
 let bingkai3=null;
 function gambarCerita(c,P,t){const w=c.canvas.width,kecil=w<1000,rw=kecil?540:(self.lebar3D||1080),rh=Math.round(rw*16/9);let f=null;
-  c.setTransform(w/W,0,0,c.canvas.height/H,0,0);if(self.sedangRender&&kecil&&bingkai3){c.drawImage(bingkai3,0,0,W,H);return}f=Dunia.lukis(P,t,rw,rh);if(!f){c.fillStyle='#2C1F47';c.fillRect(0,0,W,H);tulis(c,'Perangkat ini belum bisa 3D',W/2,900,60,'#fff');return}
+  c.setTransform(w/W,0,0,c.canvas.height/H,0,0);if(self.sedangRender&&kecil&&bingkai3){c.drawImage(bingkai3,0,0,W,H);return}self.jenuhVideo={cerah:1.26,kontras:1.2,hangat:1.12,lembut:.96}[P.warna]||1.1;f=Dunia.lukis(P,t,rw,rh);if(!f){c.fillStyle='#2C1F47';c.fillRect(0,0,W,H);tulis(c,'Perangkat ini belum bisa 3D',W/2,900,60,'#fff');return}
   c.imageSmoothingQuality='high';c.drawImage(f.cv,0,0,W,H);bingkai3=f.cv;
   {const A=P.adegan,n=A[f.k+1],l=A[f.k-1],ds=n&&n.set!=f.a.set?n.t-t:9,ms=l&&l.set!=f.a.set?f.u:9,q=ds<.13?1-ds/.13:ms<.15?ms/.15-1:0;if(q){const j=Math.sign(q)*q*q*W*.9;for(let i=0;i<9;i++){c.globalAlpha=1/(i+1);const x=j*(.35+i*.085);c.drawImage(f.cv,x,0,W,H);c.drawImage(f.cv,x-Math.sign(j)*W,0,W,H)}c.globalAlpha=1}}const {a,u,ub}=f,G=P.gaya||{},hj=a.waktu=='hujan';
   if(P.nada&&P.nada!='lucu'){const q=clamp(t/P.durasi);c.fillStyle=`rgba(24,38,92,${.26*(1-q)})`;c.fillRect(0,0,W,H);c.fillStyle=`rgba(255,168,72,${.13*q})`;c.fillRect(0,0,W,H)} // warna bergerak dari dingin ke hangat
@@ -302,10 +302,21 @@ function gambarCerita(c,P,t){const w=c.canvas.width,kecil=w<1000,rw=kecil?540:(s
    if(e=='bangga'||e=='senang')for(let i=0;i<2;i++)tulis(c,'✦',x+(i?120:-125)*z,y+(i?-20:30)*z,(70+18*Math.sin(t*7+i*2))*z,KUNING,{tepi:7*z,skala:k})}
   if(a.efek=='kilat'&&u<.22){c.fillStyle=`rgba(255,255,255,${.9*(1-u/.22)})`;c.fillRect(0,0,W,H)}
   {const g=c.createRadialGradient(W/2,H*.46,H*.33,W/2,H*.5,H*.66);g.addColorStop(0,'rgba(10,5,25,0)');g.addColorStop(1,`rgba(10,5,25,${a.efek=='gelap'?.8:.34})`);c.fillStyle=g;c.fillRect(0,0,W,H);if(a.efek=='gelap'){c.fillStyle='rgba(8,5,25,.28)';c.fillRect(0,0,W,H)}}
+  if(self.tanpaKata)return;
   if(a.grafis&&gambarGrafis(c,a.grafis,u,t));else if(a.tulisan){const s=a.tulisan.toUpperCase(),q=pantul((u-.08)/.24);c.save();c.translate(W/2,290);c.rotate(-.035);c.scale(Math.max(q,.001),Math.max(q,.001));c.font='400 118px "Lilita One",sans-serif';const l=Math.min(900,c.measureText(s).width)+84;kotak(c,-l/2,-88,l,176,26);isi(c,f.k%2?KUNING:MERAH,11);pas(c,s,0,0,118,l-70,f.k%2?INK:'#fff');c.restore()}
   if(G.akun){c.globalAlpha=.85;pas(c,G.akun,W/2,150,38,600,'#fff',{font:'Baloo 2',bobot:700,tepi:6});c.globalAlpha=1}
   gambarKata(c,P,t);
+  if(P.penutup)gambarPenutup(c,P,t);
   c.fillStyle='rgba(255,255,255,.25)';c.fillRect(0,H-12,W,12);c.fillStyle=KUNING;c.fillRect(0,H-12,W*t/P.durasi,12)}
+// ---------- tanda khas channel: lampu kecil yang menyala setelah kalimat terakhir ----------
+const PENUTUP=2.3;
+function gambarPenutup(c,P,t){const u=t-(P.durasi-PENUTUP);if(u<0)return;const g=halus(u/.55),n=clamp((u-.75)/.12),k=n*(u<1.05&&u>.9?.55:1),x=W/2+Math.sin(u*2.1)*16*(1-u/PENUTUP),y=820;c.save();c.fillStyle=`rgba(14,9,26,${.985*g})`;c.fillRect(0,0,W,H);c.globalAlpha=g;
+  if(k>0){c.save();c.globalCompositeOperation='lighter';const r=c.createRadialGradient(x,y+30,20,x,y+30,560);r.addColorStop(0,`rgba(255,196,92,${.62*k})`);r.addColorStop(.35,`rgba(255,160,60,${.2*k})`);r.addColorStop(1,'rgba(255,140,40,0)');c.fillStyle=r;c.fillRect(0,0,W,H);c.restore()}
+  c.strokeStyle='#4A3B52';c.lineWidth=7;c.beginPath();c.moveTo(W/2,-10);c.quadraticCurveTo(W/2,y*.6,x,y-92);c.stroke();c.save();c.translate(x,y);c.rotate((x-W/2)*-.0012);
+  kotak(c,-34,-100,68,56,10);c.fillStyle='#6A5876';c.fill();c.strokeStyle='#4A3B52';c.lineWidth=5;for(const q of [-84,-68]){c.beginPath();c.moveTo(-34,q);c.lineTo(34,q+5);c.stroke()}
+  c.beginPath();c.moveTo(-30,-44);c.bezierCurveTo(-34,-14,-78,0,-78,46);c.arc(0,46,78,Math.PI,0,true);c.bezierCurveTo(78,0,34,-14,30,-44);c.closePath();c.fillStyle=k?`rgba(255,${214+26*k|0},${150+40*k|0},${.35+.6*k})`:'rgba(190,180,205,.28)';c.fill();c.strokeStyle=k?'#FFE7B0':'#8C7F9B';c.lineWidth=5;c.stroke();
+  c.strokeStyle=k?'#FFFBE8':'#8C7F9B';c.lineWidth=6;c.lineJoin='round';c.beginPath();c.moveTo(-20,-40);c.lineTo(-24,30);[[-12,8],[0,32],[12,8],[24,30]].forEach(q=>c.lineTo(...q));c.lineTo(20,-40);c.stroke();c.restore();
+  const nm=P.gaya?.akun;if(nm&&n){c.globalAlpha=clamp((u-.95)/.4);pas(c,nm,W/2,1120,74,820,'#FFEFCB',{font:'Baloo 2',bobot:700})}c.restore()}
 // ---------- grafis cerita: "meter: Kesabaran 100% > 3%" ----------
 const GRAFIS={saldo:'saldo: Dompet 500000 > 2000',meter:'meter: Kesabaran 100 > 3',jam:'jam: Sisa waktu 60 > 5',chat:'chat: Ibu: Kamu di mana?; Aku: Di rumah kok',banding:'banding: Rencana: untung besar | Nyatanya: utang warung',bintang:'bintang: Rasa masakan 1',kabar:'kabar: Warga heran, sandal hilang sebelah',centang:'centang: Beli bahan; Masak; Jangan panik x'};
 function bacaGrafis(s){const m=/^\s*(\w+)\s*:\s*(.+)$/.exec(s||'');if(!m)return null;const j=m[1].toLowerCase(),x=m[2].trim(),n=v=>parseFloat(String(v).replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));if(!(j in GRAFIS))return null;

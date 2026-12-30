@@ -1,14 +1,16 @@
 // Kantor 3D: tiap karyawan punya meja, tanda pekerjaan, dan reaksi sesuai status aslinya di app.js.
 const KARYAWAN=[ // urutan = urutan kerja
- {id:'tren',nama:'Dimas',jabatan:'Pemburu tren',tugas:'Mencari di web apa yang sedang viral, di Indonesia dan luar negeri, lengkap dengan sumbernya.',warna:'#43B36B',gaya:'rambut',alat:'globe',x:-6.3,z:-1.5},
- {id:'topik',nama:'Rini',jabatan:'Manajer',tugas:'Menimbang temuan Dimas, memilih satu topik, dan memberi arahan ke tim.',warna:'#E6332B',gaya:'panjang',alat:'papan',x:1.7,z:2.2},
- {id:'naskah',nama:'Bowo',jabatan:'Penulis naskah',tugas:'Menulis narasi, judul tiap adegan, caption, dan hashtag sesuai arahan Rini.',warna:'#F6A623',gaya:'kupluk',alat:'kertas',x:-3.15,z:-1.5},
- {id:'uji',nama:'Wati',jabatan:'Penonton uji',tugas:'Menonton seperti penonton asli, memberi nilai, dan menunjuk bagian yang bikin orang menggeser layar.',warna:'#F2643D',gaya:'panjang',alat:'popcorn',x:0,z:-1.5},
- {id:'edit',nama:'Rita',jabatan:'Editor',tugas:'Memeriksa naskah Bowo: pembuka, alur, bahasa, dan klaim yang tidak punya sumber.',warna:'#E85A8C',gaya:'hijab',alat:'buku',x:3.15,z:-1.5},
- {id:'sutradara',nama:'Bagas',jabatan:'Sutradara',tugas:'Mengubah cerita jadi adegan: tempat, tokoh, gerakan, kamera, dan lelucon gambarnya.',warna:'#33303F',gaya:'topi',alat:'klaket',x:-1.7,z:2.2},
- {id:'gambar',nama:'Sinta',jabatan:'Ilustrator',tugas:'Menggambar benda untuk tiap adegan.',warna:'#8A5BD6',gaya:'cepol',alat:'kanvas',x:6.3,z:-1.5},
- {id:'suara',nama:'Joko',jabatan:'Pengisi suara',tugas:'Membaca naskah jadi suara narator dan menyusun teks berjalan.',warna:'#19A08F',gaya:'headphone',alat:'mik',x:-4.95,z:2.2},
- {id:'video',nama:'Agus',jabatan:'Produser video',tugas:'Menggabungkan gambar, suara, musik, dan efek menjadi MP4.',warna:'#4A72E8',gaya:'topi',alat:'kamera',x:4.95,z:2.2}];
+ {id:'tren',nama:'Dimas',jabatan:'Periset tren',tugas:'Membaca Google Trends dan kabar viral TikTok serta Facebook di media, di Indonesia dan luar negeri, lengkap dengan sumbernya.',warna:'#43B36B',gaya:'rambut',alat:'globe',x:-6.6,z:-1.5},
+ {id:'riset',nama:'Lulu',jabatan:'Periset YouTube',tugas:'Menonton Shorts yang sedang laju, lalu mencatat pola pembuka, irama, warna, dan grafis yang disukai orang. Yang dicatat caranya, bukan isinya.',warna:'#D9271F',gaya:'hijab',alat:'layar',x:-4.05,z:-1.5},
+ {id:'topik',nama:'Rini',jabatan:'Manajer',tugas:'Menimbang temuan Dimas, memilih satu topik, dan memberi arahan ke tim.',warna:'#E6332B',gaya:'panjang',alat:'papan',x:0,z:2.2},
+ {id:'naskah',nama:'Bowo',jabatan:'Penulis naskah',tugas:'Menulis narasi, judul tiap adegan, caption, dan hashtag sesuai arahan Rini.',warna:'#F6A623',gaya:'kupluk',alat:'kertas',x:-1.35,z:-1.5},
+ {id:'uji',nama:'Wati',jabatan:'Penonton uji',tugas:'Menonton seperti penonton asli, memberi nilai, dan menunjuk bagian yang bikin orang menggeser layar.',warna:'#F2643D',gaya:'panjang',alat:'popcorn',x:1.35,z:-1.5},
+ {id:'edit',nama:'Rita',jabatan:'Editor',tugas:'Memeriksa naskah Bowo: pembuka, alur, bahasa, dan klaim yang tidak punya sumber.',warna:'#E85A8C',gaya:'hijab',alat:'buku',x:4.05,z:-1.5},
+ {id:'sutradara',nama:'Bagas',jabatan:'Sutradara',tugas:'Mengubah cerita jadi adegan: tempat, tokoh, gerakan, kamera, dan lelucon gambarnya.',warna:'#33303F',gaya:'topi',alat:'klaket',x:-2.75,z:2.2},
+ {id:'gambar',nama:'Sinta',jabatan:'Ilustrator',tugas:'Menggambar benda untuk tiap adegan.',warna:'#8A5BD6',gaya:'cepol',alat:'kanvas',x:6.6,z:-1.5},
+ {id:'suara',nama:'Joko',jabatan:'Pengisi suara',tugas:'Membaca naskah jadi suara narator dan menyusun teks berjalan.',warna:'#19A08F',gaya:'headphone',alat:'mik',x:-5.5,z:2.2},
+ {id:'video',nama:'Agus',jabatan:'Produser video',tugas:'Menggabungkan gambar, suara, musik, dan efek menjadi MP4.',warna:'#4A72E8',gaya:'topi',alat:'kamera',x:2.75,z:2.2},
+ {id:'upload',nama:'Tono',jabatan:'Tim upload',tugas:'Menyiapkan paket unggah untuk YouTube, TikTok, dan Facebook: judul, caption, hashtag, dan sampul.',warna:'#F2643D',gaya:'kupluk',alat:'roket',x:5.5,z:2.2}];
 const Kantor=(()=>{
   let R,S,C,orangs={},label,wadah,tv,tvCtx,tvTex,papanCv,papanTex,sudut=0,tinggi=0,tujuS=0,tujuT=0,jalanLoop=false,ambil,pilihCb,terakhir=0;const tenang=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const T=self.THREE;
@@ -47,7 +49,7 @@ const Kantor=(()=>{
       if(k.alat=='kertas')for(let i=0;i<5;i++)m(B(.38,.025,.5),i%2?'#fff':'#FFF3DC',[0,.02+i*.03,0],al).rotation.y=(i*37%7-3)*.05;
       if(k.alat=='buku')['#E6332B','#FFC52E','#5C8DF0'].forEach((c,i)=>m(B(.48,.09,.36),c,[0,.05+i*.095,0],al).rotation.y=i*.18-.15);
       if(k.alat=='kanvas'){const q=m(B(.56,.62,.04),'#fff',[.04,.36,-.05],al,.015);q.rotation.x=-.18;for(const [c,x,y] of [['#E6332B',-.1,.08],['#FFC52E',.1,.02],['#5C8DF0',0,-.13]])m(Sf(.09),c,[x,y,.02],q).scale.z=.3}
-      if(k.alat=='popcorn'){m(Cy(.17,.12,.32),'#E6332B',[0,.16,0],al,.012);for(let i=0;i<9;i++)m(Sf(.06),'#FFF3C4',[Math.cos(i*2.4)*.1,.34+(i%3)*.03,Math.sin(i*2.4)*.1],al)}if(k.alat=='klaket'){m(B(.5,.34,.05),'#23202F',[0,.2,0],al,.012);m(B(.5,.08,.05),'#fff',[0,.42,0],al,.012).rotation.z=.2;for(let i=0;i<3;i++)m(B(.07,.085,.055),'#23202F',[-.16+i*.16,.39+i*.033,0],al).rotation.z=.2}if(k.alat=='mik'){m(Cy(.14,.16,.04),'#21172A',[0,.02,0],al);m(Cy(.025,.025,.5),'#21172A',[0,.26,0],al);m(Kp(.09,.13),'#B9BDCB',[0,.58,0],al,.015)}
+      if(k.alat=='popcorn'){m(Cy(.17,.12,.32),'#E6332B',[0,.16,0],al,.012);for(let i=0;i<9;i++)m(Sf(.06),'#FFF3C4',[Math.cos(i*2.4)*.1,.34+(i%3)*.03,Math.sin(i*2.4)*.1],al)}if(k.alat=='klaket'){m(B(.5,.34,.05),'#23202F',[0,.2,0],al,.012);m(B(.5,.08,.05),'#fff',[0,.42,0],al,.012).rotation.z=.2;for(let i=0;i<3;i++)m(B(.07,.085,.055),'#23202F',[-.16+i*.16,.39+i*.033,0],al).rotation.z=.2}if(k.alat=='layar'){m(B(.56,.38,.05),'#21172A',[0,.3,0],al,.012);m(B(.5,.32,.02),'#D9271F',[0,.3,.025],al);const q=m(Cy(.075,.075,.03,3),'#fff',[0,.3,.04],al);q.rotation.set(Math.PI/2,Math.PI/6,0);m(Cy(.03,.12,.12),'#21172A',[0,.06,0],al)}if(k.alat=='roket'){m(Kp(.1,.26),'#fff',[0,.4,0],al,.012);m(new T.ConeGeometry(.1,.16,20),'#E6332B',[0,.7,0],al);for(const a of [0,2.1,4.2])m(B(.05,.18,.13),'#E6332B',[Math.cos(a)*.12,.2,Math.sin(a)*.12],al).rotation.y=-a;m(Cy(.05,.05,.03),'#5C8DF0',[0,.46,.09],al).rotation.x=Math.PI/2}if(k.alat=='mik'){m(Cy(.14,.16,.04),'#21172A',[0,.02,0],al);m(Cy(.025,.025,.5),'#21172A',[0,.26,0],al);m(Kp(.09,.13),'#B9BDCB',[0,.58,0],al,.015)}
       if(k.alat=='kamera'){m(B(.42,.3,.28),'#33304A',[0,.2,0],al,.015);m(Cy(.1,.12,.18),'#21172A',[0,.2,.22],al).rotation.x=Math.PI/2;for(const s of [-1,1])m(Cy(.11,.11,.07),'#5A5568',[s*.11,.45,0],al).rotation.x=Math.PI/2}
       // orang: proporsi manusia, sendi bahu-siku-pinggul-lutut, bisa duduk, berdiri, dan berjalan
       const kursi=new T.Vector3(k.x,k.z<0?.55:0,k.z-.62),o=new T.Group;o.position.copy(kursi);S.add(o);o.scale.setScalar(1.24);

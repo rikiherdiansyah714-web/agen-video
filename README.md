@@ -1,6 +1,6 @@
 # Agen Video Shorts
 
-Kantor virtual berisi tujuh karyawan AI yang membuat video pendek vertikal. Semua berjalan di browser.
+Kantor virtual berisi sebelas karyawan AI yang membuat video pendek vertikal. Semua berjalan di browser.
 
 ## Memasang di GitHub Pages
 1. Unggah semua isi folder ini ke repo, termasuk folder `.github`.
@@ -31,3 +31,13 @@ Perintah di Telegram: `/buat`, `/buat topik Anda`, `/tren`, `/bantuan`. Topik ha
 - `dunia.js`: tempat, tokoh, benda, dan kamera 3D. Semua dibuat dari kode, tanpa aset luar.
 - `cerita.js`: cara kerja penulis, penonton uji, editor, dan sutradara. Penulis wajib membuat beberapa premis orisinal, tidak meniru video lain, dan tidak mengulang cerita sebelumnya.
 - Suara hidup memakai Gemini TTS, satu permintaan per video. Bila jatah gratisnya habis, otomatis memakai suara bawaan.
+
+## Tim riset
+
+- `tren.mjs` berjalan tiap 6 jam dan mengisi `tren.json`: Google Trends, kabar TikTok dan Facebook dari RSS media, dan Shorts yang paling laju dari RSS resmi YouTube.
+- Periset YouTube menonton 5 Shorts teratas lewat Gemini sekali sehari dan mencatat polanya saja (pembuka, irama, warna, grafis). Isi video tidak disalin.
+- Kanal yang dipantau dan feed media diatur di `setelan.json` bagian `riset`. Isi `kanal_saya` dengan ID channel Anda (diawali UC) supaya tim belajar dari video Anda yang paling ditonton.
+
+## Tim upload
+
+Setiap video disertai paket unggah untuk YouTube, TikTok, dan Facebook beserta sampulnya. Mengunggahnya tetap Anda yang menekan, atau lewat n8n untuk YouTube.

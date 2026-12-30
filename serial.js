@@ -28,4 +28,4 @@ Balas hanya JSON: {${baru?'"serial":{"judul":"2 sampai 4 kata","premis":"2 kalim
   // penampilan tokoh dikunci sejak pertama kali muncul
   function kunciRupa(pemeran){if(!calon)return;for(const p of Object.values(pemeran||{})){const q=calon.buku.tokoh.find(z=>z.nama.toLowerCase()==t(p.nama,14).toLowerCase());if(!q)continue;if(q.rupa)Object.assign(p,q.rupa,{nama:p.nama});else{const{nama,...r}=p;q.rupa=r}}}
   function selesai(D){if(!calon)return null;const{buku:b,no,ringkas,gantung}=calon,k=D.adegan.flatMap(a=>a.baris.map(l=>l.teks));return{...b,episode:[...b.episode,{no,judul:t(D.judul,110),ringkas,gantung,akhir:t(k.slice(-2).join(' '),240),w:Date.now()}]}}
-  return{muat,prompt,terima,untuk,kunciRupa,selesai,batal:()=>{calon=null},info:()=>calon&&{judul:calon.buku.judul,no:calon.no,target:calon.buku.target},buku:()=>B}})();
+  return{muat,prompt,terima,untuk,kunciRupa,selesai,batal:()=>{calon=null},calon:()=>calon,pasang:x=>{calon=x},info:()=>calon&&{judul:calon.buku.judul,no:calon.no,target:calon.buku.target},buku:()=>B}})();

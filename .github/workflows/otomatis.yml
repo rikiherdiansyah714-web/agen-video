@@ -1,0 +1,34 @@
+name: Tim agen
+on:
+  schedule:
+    - cron: '23 23 * * *'
+    - cron: '8,28,48 0-15 * * *'
+  workflow_dispatch:
+    inputs:
+      topik:
+        description: Topik video (kosongkan untuk cari yang viral)
+        required: false
+permissions: {contents: write}
+concurrency: {group: tim-agen, cancel-in-progress: false}
+jobs:
+  kerja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TOPIK: ${{ inputs.topik }}
+      MODE: ${{ github.event.schedule == '8,28,48 0-15 * * *' && 'perintah' || 'harian' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@24
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: node otomatis.mjs
+      - run: |
+          git config user.name tim-agen
+          git config user.email tim-agen@users.noreply.github.com
+          git add riwayat.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Catat video baru"
+          git pull --rebase && git push

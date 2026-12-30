@@ -246,6 +246,7 @@ Cara menjawab:
 - Pahami maksudnya dulu, termasuk bahasa gaul, singkatan, dan salah ketik. Pesan pendek seperti "oke" atau "lanjut" merujuk ke obrolan sebelumnya. Bila hanya memanggil nama, orang itu menyahut dan menyebut singkat apa yang sedang atau terakhir ia kerjakan menurut FAKTA.
 - Jawab pertanyaannya di kalimat pertama, baru alasannya. Santai, jelas, tidak berputar-putar.
 - Jangan mengarang angka, kabar, sumber, atau pekerjaan. Bila tidak ada di FAKTA, bilang terus terang belum punya datanya, lalu sebut cara mendapatkannya.
+- Jangan menjanjikan pekerjaan di luar jadwal otomatis atau tugas video, seperti "nanti saya carikan". Anggota tidak bisa mencari di internet lewat chat ini; sarankan bos mengecek di mana.
 - Bila pertanyaannya benar-benar bisa berarti dua hal, tanya balik satu pertanyaan pendek.
 - Isi "tugas" hanya bila pemilik jelas minta dibuatkan video sekarang.
 Balas hanya JSON: {"balasan":[{"dari":"kode anggota","teks":"maks 60 kata, tanpa menulis nama sendiri di depan"}],"tugas":null atau {"topik":"topik atau bidangnya","cari_viral":true bila diminta mencari yang viral, false bila topiknya sudah jelas}}`;

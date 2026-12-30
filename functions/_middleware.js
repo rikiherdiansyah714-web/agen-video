@@ -1,0 +1,25 @@
+// Penjaga pintu di Cloudflare Pages: semua berkas hanya dikirim ke email Google yang diizinkan.
+// Pengaturan di Cloudflare (bukan rahasia): GOOGLE_CLIENT_ID dan EMAIL_DIIZINKAN (pisahkan dengan koma).
+// Tanda masuknya adalah token bertanda tangan Google sendiri, jadi tidak ada kata sandi atau kunci rahasia yang disimpan.
+const KUE='__Host-sesi',LAMA=7*86400;let kunci=null,ambil=0;
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),json=s=>JSON.parse(new TextDecoder().decode(b64(s)));
+async function kunciGoogle(kid){const kini=Date.now();if(!kunci||kini-ambil>36e5||(!kunci.some(k=>k.kid==kid)&&kini-ambil>6e4)){const r=await fetch('https://www.googleapis.com/oauth2/v3/certs');if(!r.ok)throw Error('certs');kunci=(await r.json()).keys;ambil=kini}return kunci.find(k=>k.kid==kid)}
+export async function periksa(token,env,baru){try{const [h,p,s,x]=String(token).split('.');if(!s||x!==undefined)return null;const kp=json(h),d=json(p),kini=Date.now()/1000;
+  if(kp.alg!='RS256'||d.aud!==env.GOOGLE_CLIENT_ID||!['accounts.google.com','https://accounts.google.com'].includes(d.iss)||d.email_verified!==true)return null;
+  if(baru?!(d.exp>kini):!(kini-d.iat<LAMA)||d.iat>kini+300)return null;
+  const jwk=await kunciGoogle(kp.kid);if(!jwk)return null;const k=await crypto.subtle.importKey('jwk',{kty:'RSA',n:jwk.n,e:jwk.e,alg:'RS256',ext:true},{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,b64(s),new TextEncoder().encode(h+'.'+p)))return null;
+  const email=String(d.email).toLowerCase();return{email,boleh:env.EMAIL_DIIZINKAN.toLowerCase().split(/[\s,;]+/).filter(Boolean).includes(email)}}catch{return null}}
+const aman={'cache-control':'no-store','x-frame-options':'DENY','referrer-policy':'strict-origin-when-cross-origin','x-robots-tag':'noindex'};
+const hal=(isi,status)=>new Response(`<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Masuk - Agen Video Shorts</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1B1230;color:#21172A;font:500 17px/1.5 system-ui,sans-serif}main{background:#fff;border:3px solid #21172A;border-radius:20px;padding:28px;width:min(380px,calc(100vw - 32px));box-sizing:border-box;display:grid;gap:14px;justify-items:center;text-align:center}h1{font-size:26px;line-height:1.15;margin:0}p{margin:0}#g{min-height:44px}#k{color:#B81C15;font-weight:600}</style></head><body><main>${isi}</main></body></html>`,{status,headers:{...aman,'content-type':'text/html; charset=utf-8'}});
+export async function onRequest(c){const {request:q,env}=c,u=new URL(q.url);
+  if(!env.GOOGLE_CLIENT_ID||!env.EMAIL_DIIZINKAN)return hal('<h1>Belum siap</h1><p>Pengaturan login belum diisi, jadi halaman ini dikunci.</p>',503);
+  if(u.pathname=='/masuk'&&q.method=='POST'){if(q.headers.get('origin')!=u.origin||!/^application\/json/.test(q.headers.get('content-type')||''))return new Response('Ditolak',{status:403,headers:aman});const t=(await q.json().catch(()=>({}))).token,o=await periksa(t,env,true);
+    if(!o)return Response.json({pesan:'Login tidak bisa diperiksa. Coba lagi.'},{status:401,headers:aman});if(!o.boleh)return Response.json({pesan:o.email+' belum diizinkan masuk.'},{status:403,headers:aman});
+    return Response.json({ok:true},{headers:{...aman,'set-cookie':`${KUE}=${t}; Path=/; Max-Age=${LAMA}; HttpOnly; Secure; SameSite=Lax`}})}
+  if(u.pathname=='/keluar')return new Response(null,{status:303,headers:{...aman,location:'/','set-cookie':`${KUE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`}});
+  const t=(q.headers.get('cookie')||'').split(/;\s*/).find(x=>x.startsWith(KUE+'='))?.slice(KUE.length+1),o=t&&await periksa(t,env,false);
+  if(o?.boleh){const r=await c.next(),h=new Headers(r.headers);h.set('cache-control','private, no-cache');h.set('x-robots-tag','noindex');h.set('x-frame-options','DENY');return new Response(r.body,{status:r.status,statusText:r.statusText,headers:h})}
+  if(q.method!='GET'||!/text\/html/.test(q.headers.get('accept')||''))return new Response('Harus masuk dulu',{status:401,headers:aman});
+  const id=JSON.stringify(env.GOOGLE_CLIENT_ID).replace(/</g,'\\u003c');
+  return hal(`<h1>Agen Video Shorts</h1><p>Masuk dengan akun Google yang sudah diizinkan.</p><div id="g"></div><p id="k" role="alert"></p><script src="https://accounts.google.com/gsi/client"></script><script>const k=document.getElementById('k');if(!window.google)k.textContent='Tombol Google gagal dimuat. Periksa internet, lalu muat ulang.';else{google.accounts.id.initialize({client_id:${id},callback:async r=>{k.textContent='';try{const a=await fetch('/masuk',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:r.credential})}),j=await a.json();if(a.ok)location.reload();else k.textContent=j.pesan}catch{k.textContent='Koneksi terputus. Coba lagi.'}}});google.accounts.id.renderButton(document.getElementById('g'),{theme:'filled_black',size:'large',text:'signin_with',locale:'id'})}</script>`,401)}

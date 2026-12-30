@@ -1,17 +1,26 @@
 // Versi web mandiri: menggantikan layanan Claude dengan Gemini (kunci milik pengguna) dan penyimpanan browser.
 {
 const K='kunci-gemini',baca=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},tulisLS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-const MODEL=['gemini-helium','gemini-4-hydrogen','gemini-3.8-flash','gemini-flash-latest','gemini-3.5-flash-lite'];let modelOk=null,trenCache;
+const MODEL=['gemini-helium','gemini-4-hydrogen','gemini-3.8-flash','gemini-flash-latest','gemini-3.5-flash-lite'];let trenCache;
 const dlg=()=>document.getElementById('kunciDialog');
-function mintaKunci(){return new Promise(ok=>{const d=dlg(),i=document.getElementById('kunciIsi');i.value=baca(K,'')||'';d.onclose=()=>{if(d.returnValue=='simpan'){const v=i.value.trim();tulisLS(K,v);modelOk=null;ok(v)}else if(d.returnValue=='hapus'){try{localStorage.removeItem(K)}catch{}ok('')}else ok(baca(K,''));d.returnValue=''};d.showModal()})}
+function mintaKunci(){return new Promise(ok=>{const d=dlg(),i=document.getElementById('kunciIsi');i.value=baca(K,'')||'';d.onclose=()=>{if(d.returnValue=='simpan'){const v=i.value.trim();tulisLS(K,v);ok(v)}else if(d.returnValue=='hapus'){try{localStorage.removeItem(K)}catch{}ok('')}else ok(baca(K,''));d.returnValue=''};d.showModal()})}
 async function dataTren(){if(trenCache!==undefined)return trenCache;try{const r=await fetch('tren.json?'+Math.floor(Date.now()/9e5));const j=await r.json();trenCache=j.item?.length&&Date.now()-j.waktu<4*864e5?j:null}catch{trenCache=null}return trenCache}
 const salah=t=>Object.assign(new Error(t));
+// Server Gemini gratis kadang penuh atau menggantung: tiap panggilan dibatasi waktunya, lalu pindah ke model berikutnya.
+const BATAS_WAKTU=self.batasGemini||[75e3,18e4],rehat={};
 async function panggil(isi,{json,cari,signal,tekun}){let kunci=baca(K,'');if(!kunci)kunci=await mintaKunci();if(!kunci)throw salah('Kunci API Gemini belum diisi. Buka menu Kunci API.');let akhir;
-  let extra=!!tekun;for(const m of modelOk?[modelOk,...MODEL.filter(x=>x!=modelOk)]:MODEL)for(let c=0;c<2;c++){let r;try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal,headers:{'content-type':'application/json','x-goog-api-key':kunci},body:JSON.stringify({contents:isi,generationConfig:{maxOutputTokens:60000,...(extra&&m=='gemini-helium'?{thinkingConfig:{thinkingLevel:'xhigh'}}:{}),...(json&&!cari?{responseMimeType:'application/json'}:{})},...(cari?{tools:[{google_search:{}}]}:{})})})}catch(e){if(signal?.aborted)throw{code:'cancelled'};akhir=salah('Jaringan terputus saat menghubungi Gemini. Coba lagi.');await new Promise(q=>setTimeout(q,1500));continue}
-    const j=await r.json().catch(()=>({}));if(r.ok){const k=j.candidates?.[0],teks=(k?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(!teks)throw salah(j.promptFeedback?.blockReason||k?.finishReason=='SAFETY'?'Gemini menolak topik ini. Ubah topiknya, lalu coba lagi.':'Gemini tidak memberi jawaban. Coba lagi.');modelOk=m;return{teks,sumber:(k.groundingMetadata?.groundingChunks||[]).map(x=>x.web).filter(Boolean)}}
+  const tidur=ms=>new Promise((ok,no)=>{const t=setTimeout(ok,ms);signal?.addEventListener('abort',()=>{clearTimeout(t);no({code:'cancelled'})},{once:true})});
+  for(let putaran=0;putaran<2;putaran++){if(putaran)await tidur(self.jedaGemini??2e4);
+  const urut=[...MODEL].sort((a,b)=>((rehat[a]||0)>Date.now())-((rehat[b]||0)>Date.now()));
+  for(const m of urut){let extra=true;for(let c=0;c<2;c++){let r,j;const ac=new AbortController,batal=()=>ac.abort(),jam=setTimeout(batal,BATAS_WAKTU[tekun?1:0]);signal?.addEventListener('abort',batal);
+    try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:'POST',signal:ac.signal,headers:{'content-type':'application/json','x-goog-api-key':kunci},body:JSON.stringify({contents:isi,generationConfig:{maxOutputTokens:60000,...(extra&&m=='gemini-helium'&&{thinkingConfig:{thinkingLevel:tekun?'xhigh':'low'}}),...(json&&!cari&&{responseMimeType:'application/json'})},...(cari&&{tools:[{google_search:{}}]})})});j=await r.json()}
+    catch(e){if(signal?.aborted)throw{code:'cancelled'};if(!r||ac.signal.aborted){akhir=salah(ac.signal.aborted?'Gemini terlalu lama menjawab. Coba lagi.':'Tidak bisa menghubungi Gemini. Periksa koneksi internet.');rehat[m]=Date.now()+3e5;break}j={}}
+    finally{clearTimeout(jam);signal?.removeEventListener('abort',batal)}
+    if(r.ok){const k=j.candidates?.[0],teks=(k?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');if(teks)return{teks,sumber:(k.groundingMetadata?.groundingChunks||[]).map(x=>x.web).filter(Boolean)};if(j.promptFeedback?.blockReason||k?.finishReason=='SAFETY')throw salah('Gemini menolak topik ini. Ubah topiknya, lalu coba lagi.');akhir=salah('Gemini tidak memberi jawaban. Coba lagi.');break}
     if(r.status==400&&/api key/i.test(j.error?.message||'')||r.status==401||r.status==403)throw salah('Kunci API Gemini ditolak. Periksa lagi di menu Kunci API.');
-    if(r.status==400&&extra){extra=false;c=-1;continue}
-    akhir=r.status==429?salah(cari?'cari-429':'Kuota Gemini sedang habis. Tunggu sebentar atau coba besok.'):salah('Gemini sedang bermasalah ('+r.status+'). Coba lagi.');if(r.status>=500&&!c){await new Promise(q=>setTimeout(q,2500));continue}break}
+    if(r.status==400&&extra&&m=='gemini-helium'){extra=false;c=-1;continue}
+    akhir=r.status==429?salah(cari?'cari-429':'Kuota Gemini sedang habis. Tunggu sebentar atau coba besok.'):salah('Gemini sedang bermasalah ('+r.status+'). Coba lagi.');if(r.status>=500&&!c){await tidur(2500);continue}rehat[m]=Date.now()+(r.status==404?864e5:12e4);break}}
+  if(cari)break}
   throw akhir}
 const keIsi=x=>typeof x=='string'?[{role:'user',parts:[{text:x}]}]:x.map(q=>({role:q.role=='assistant'?'model':'user',parts:[{text:q.content}]}));
 function urai(t){const f=/```(?:json)?\s*([\s\S]*?)```/.exec(t);for(const s of [t,f?.[1],t.slice(Math.min(...['{','['].map(c=>t.indexOf(c)).filter(i=>i>=0)),Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'))+1)])if(s)try{return JSON.parse(s)}catch{}throw salah('Jawaban Gemini tidak lengkap. Coba lagi, atau pilih durasi lebih pendek.')}

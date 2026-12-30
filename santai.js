@@ -13,7 +13,7 @@ function buatSantai({$,el,nm,arah,teks,catat,sample,sibuk,riset,laporan,pelajara
   function ilmu(id){const a=D.aturan.filter(q=>q.untuk==id).slice(0,4),k=['naskah','topik','sutradara'].includes(id)&&keputusan();return(a.length?'\nIlmu dari obrolan tim (pakai yang cocok, jangan dipaksakan): '+a.map(q=>q.aturan).join(' | ')+'\n':'')+(k?`\nYang diminta bos dicoba di video ini: ${k}\n`:'')}
   async function nongkrong(){const d=await riset(),tema=TEMA[Math.floor(Date.now()/(8*JAM))%TEMA.length],h=new Date().toLocaleString('id-ID',{dateStyle:'full',timeStyle:'short'});
     const data={video_ramai:(d.video||[]).slice(0,10).map(v=>({judul:v.judul,kanal:v.kanal,tonton:v.tonton,umur_jam:v.umur??v.jam})),pola_dari_menonton:d.pola||null,kabar_media_sosial:(d.sosial||[]).slice(0,8).map(q=>q.judul),tren:(d.tren||[]).slice(0,14),video_kita:(d.saya||[]).slice(0,10).map(v=>({judul:v.judul,tonton:v.tonton,suka:v.suka,hari:v.hari})),produksi_terakhir:riw.slice(-8).map(r=>({judul:r.judul,nilai_penonton_uji:r.nilai,kritik:r.catatan,yang_dicoba:r.coba}))};
-    const r=await sample().json(`Sekarang ${h}. Tim kecil pembuat cerita pendek vertikal di YouTube Shorts, TikTok, dan Facebook sedang istirahat di teras kantor: kopi, gorengan, ngobrol santai. Tapi sambil bercanda mereka benar-benar membedah data dan mengasah kemampuan.
+    const tanya=`Sekarang ${h}. Tim kecil pembuat cerita pendek vertikal di YouTube Shorts, TikTok, dan Facebook sedang istirahat di teras kantor: kopi, gorengan, ngobrol santai. Tapi sambil bercanda mereka benar-benar membedah data dan mengasah kemampuan.
 Orangnya, per meja: ${MEJA_TERAS.map((m,i)=>`meja ${i}: `+m.ids.map(id=>`${id}=${nm(id)} (${SEMUA.find(k=>k.id==id).jabatan})`).join(', ')).join(' | ')}.
 ${ciri()?`Ciri khas channel: ${ciri()}\n`:''}Bahan malam ini: "${tema}".
 DATA ASLI (satu-satunya sumber fakta dan angka): ${JSON.stringify(data)}
@@ -26,9 +26,14 @@ Balas hanya JSON:
 Aturan:
 - "obrolan" 14 sampai 18 baris, tersebar di ketiga meja, bahasa tongkrongan yang wajar (gue, lu, sih, dong). Ada yang iseng soal kopi atau gorengan, ada yang membantah, ada yang berubah pikiran. ${nm('ceo')} lebih banyak bertanya "buktinya apa", lalu menutup dengan keputusan. Tanpa emoji.
 - "ilmu" 2 sampai 4 butir, tidak mengulang yang sudah dipegang, dan tidak menyuruh meniru isi, tokoh, atau kalimat video orang lain. Yang boleh ditiru hanya cara kerjanya.
-- Jangan mengarang angka, hasil, atau kejadian. Jangan membahas bencana, kejahatan, politik, atau orang nyata. Jangan menyarankan judul menipu, beli tontonan, atau spam.`,{cache:false,santai:true});
-    const ada=id=>SEMUA.some(k=>k.id==id),ob=(Array.isArray(r?.obrolan)?r.obrolan:[]).filter(o=>ada(o?.dari)&&o.teks).slice(0,20).map(o=>{const m=MEJA_TERAS.find(q=>q.ids.includes(o.dari));return{d:o.dari,k:m.ids.includes(o.ke)&&o.ke!=o.dari?o.ke:m.ids.find(q=>q!=o.dari),t:teks(o.teks,170)}});if(ob.length<4)throw Error('Obrolan tim tidak lengkap.');
-    const w=Date.now(),baru=(Array.isArray(r.ilmu)?r.ilmu:[]).filter(q=>UNTUK[q?.untuk]&&teks(q.aturan).trim()&&teks(q.bukti).trim()).slice(0,4).map(q=>({w,untuk:q.untuk,aturan:teks(q.aturan,220),bukti:teks(q.bukti,200)})),gugur=new Set((Array.isArray(r.gugur)?r.gugur:[]).map(Number));
+- Jangan mengarang angka, hasil, atau kejadian. Jangan membahas bencana, kejahatan, politik, atau orang nyata. Jangan menyarankan judul menipu, beli tontonan, atau spam.
+- "dari" dan "ke" diisi kode sebelum tanda sama dengan (misalnya "naskah"), bukan nama orangnya.`;
+    // AI kadang menulis nama orang, bukan kodenya: keduanya diterima
+    const kode=x=>{const t=teks(x,60).trim().toLowerCase();return(SEMUA.find(k=>k.id==t)||SEMUA.find(k=>nm(k.id).toLowerCase()==t)||SEMUA.find(k=>t.split(/[^a-z]+/).includes(k.id))||SEMUA.find(k=>t.includes(nm(k.id).toLowerCase())))?.id};
+    let r,ob=[],bentuk='';for(let c=0;c<2&&ob.length<4;c++){r=await sample().json(tanya,{cache:false,santai:true});if(Array.isArray(r))r=r.find(q=>q?.obrolan)||{obrolan:r};const a=[r?.obrolan,r?.obrolan?.baris,r?.percakapan,r?.dialog].find(Array.isArray)||(r?.obrolan&&typeof r.obrolan=='object'?Object.values(r.obrolan).flat():[]);bentuk=Object.keys(r||{}).join(',')+' / '+Object.keys(a[0]||{}).join(',');
+      ob=a.map(o=>({d:kode(o?.dari??o?.id??o?.siapa),k:kode(o?.ke),t:teks(o?.teks??o?.kalimat??o?.text,170).trim()})).filter(o=>o.d&&o.t).slice(0,20).map(o=>{const m=MEJA_TERAS.find(q=>q.ids.includes(o.d));return{...o,k:m.ids.includes(o.k)&&o.k!=o.d?o.k:m.ids.find(q=>q!=o.d)}})}
+    if(ob.length<4)throw Error('Obrolan tim tidak lengkap. Bentuk jawaban: '+bentuk.slice(0,120));
+    const w=Date.now(),baru=(Array.isArray(r.ilmu)?r.ilmu:[]).map(q=>({...q,untuk:kode(q?.untuk)})).filter(q=>UNTUK[q.untuk]&&teks(q.aturan).trim()&&teks(q.bukti).trim()).slice(0,4).map(q=>({w,untuk:q.untuk,aturan:teks(q.aturan,220),bukti:teks(q.bukti,200)})),gugur=new Set((Array.isArray(r.gugur)?r.gugur:[]).map(Number));
     D=gabung({w,aturan:baru,sesi:[{w,tema,ringkas:teks(r.ringkas,240),keputusan:teks(r.keputusan,260),obrolan:ob}]},{...D,aturan:D.aturan.filter((_,i)=>!gugur.has(i))});simpan(LS,D);no=0;baris=0;lukis();catat('ceo','Obrolan teras: '+(D.sesi[0].ringkas||tema)+(baru.length?` ${baru.length} ilmu baru.`:''));return D}
 
   // ---------- tampilan ----------

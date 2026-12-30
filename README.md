@@ -25,3 +25,9 @@ Workflow **Tim agen** membuat satu video setiap hari sekitar pukul 06.23 WIB dan
 4. Jalankan Run workflow sekali lagi untuk video pertama.
 
 Perintah di Telegram: `/buat`, `/buat topik Anda`, `/tren`, `/bantuan`. Topik harian, gaya, durasi, dan nama karyawan diatur di `setelan.json`.
+
+## Gaya Cerita 3D
+
+- `dunia.js`: tempat, tokoh, benda, dan kamera 3D. Semua dibuat dari kode, tanpa aset luar.
+- `cerita.js`: cara kerja penulis, penonton uji, editor, dan sutradara. Penulis wajib membuat beberapa premis orisinal, tidak meniru video lain, dan tidak mengulang cerita sebelumnya.
+- Suara hidup memakai Gemini TTS, satu permintaan per video. Bila jatah gratisnya habis, otomatis memakai suara bawaan.

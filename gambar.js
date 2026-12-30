@@ -102,7 +102,7 @@ function transisi(c,k,q,wn){ // q: -1..1, layar tertutup penuh saat q=0
 function meja(c){for(const x of [600,960]){c.beginPath();c.rect(x,MEJA+30,34,LANTAI-MEJA-20);isi(c,'#9A5B2C',8)}kotak(c,550,MEJA,490,40,12);isi(c,'#C87B3C',9)}
 
 // proyek P: {pembawa, adegan:[{atas,bawah,latar,pose,efek,t,img}], baris:[{sc,t,e,w}], durasi, env}
-function gambar(c,P,t){if(P.gaya?.gaya=='modern')return gambarModern(c,P,t);
+function gambar(c,P,t){if(P.gaya?.gaya=='cerita'&&!Dunia.gagal)return gambarCerita(c,P,t);if(P.gaya?.gaya=='modern')return gambarModern(c,P,t);
   const A=P.adegan;let k=0;A.forEach((a,i)=>{if(a.t<=t)k=i});const a=A[k],u=t-a.t,G=P.gaya||{},wr=TEMA[G.tema]||TEMA.ceria,wn=wr[k%wr.length],heboh=G.energi=='heboh',tenang=G.energi=='tenang';
   c.setTransform(c.canvas.width/W,0,0,c.canvas.height/H,0,0);let l=null;for(const b of P.baris)if(b.t-.08<=t)l=b;
   c.fillStyle=wn;c.fillRect(0,0,W,H);c.save();

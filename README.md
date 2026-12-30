@@ -16,3 +16,12 @@ Kunci hanya disimpan di browser itu. Jangan menaruh kunci di dalam repo.
 1. Di n8n, impor `n8n-agen-video.json`, sambungkan akun YouTube di node terakhir, lalu aktifkan workflow.
 2. Salin **Production URL** dari node Webhook, tempel di menu **n8n** pada web ini.
 3. Video terkirim lewat tombol **Kirim ke n8n**, atau otomatis bila dicentang. Unggahan awalnya Private.
+
+## Tim otomatis dan laporan Telegram
+Workflow **Tim agen** membuat satu video setiap hari sekitar pukul 06.23 WIB dan mengirimnya ke Telegram, tanpa membuka web ini.
+1. Di Telegram, buka @BotFather, kirim `/newbot`, simpan token-nya.
+2. Di repo: Settings > Secrets and variables > Actions > New repository secret. Isi `TELEGRAM_BOT_TOKEN` dan `GEMINI_API_KEY`.
+3. Kirim pesan apa saja ke bot Anda, lalu Actions > Tim agen > Run workflow. Bot membalas dengan chat ID. Simpan sebagai secret `TELEGRAM_CHAT_ID`.
+4. Jalankan Run workflow sekali lagi untuk video pertama.
+
+Perintah di Telegram: `/buat`, `/buat topik Anda`, `/tren`, `/bantuan`. Topik harian, gaya, durasi, dan nama karyawan diatur di `setelan.json`.

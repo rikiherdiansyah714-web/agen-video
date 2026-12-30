@@ -12,11 +12,11 @@ on:
         description: Topik video (kosongkan untuk cari yang viral)
         required: false
       mode:
-        description: harian = buat video, santai = riset sambil nongkrong
+        description: harian = buat video, santai = riset sambil nongkrong, sambungan = cek Buffer dan email
         required: false
         default: harian
         type: choice
-        options: [harian, santai]
+        options: [harian, santai, sambungan]
 permissions: {contents: write, issues: write}
 concurrency: {group: tim-agen, cancel-in-progress: false}
 jobs:
@@ -33,17 +33,17 @@ jobs:
       MODE: ${{ github.event.schedule == '41 11 * * *' && 'cek' || contains(fromJSON('["13 22 * * *","47 4 * * *","52 13 * * *"]'), github.event.schedule) && 'santai' || inputs.mode || 'harian' }}
     steps:
       - uses: actions/checkout@v4
-      - if: env.MODE != 'cek'
+      - if: env.MODE != 'cek' && env.MODE != 'sambungan'
         run: npm install --no-save --no-package-lock --no-audit --no-fund puppeteer-core@24
-      - if: env.MODE != 'cek'
+      - if: env.MODE != 'cek' && env.MODE != 'sambungan'
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - if: env.MODE != 'cek'
+      - if: env.MODE != 'cek' && env.MODE != 'sambungan'
         run: node otomatis.mjs
       - if: always() && env.MODE == 'harian'
         run: node unggah.mjs
-      - if: env.MODE == 'cek'
-        run: node unggah.mjs cek
-      - if: always() && env.MODE != 'cek'
+      - if: env.MODE == 'cek' || env.MODE == 'sambungan'
+        run: node unggah.mjs ${{ env.MODE }}
+      - if: always() && env.MODE != 'cek' && env.MODE != 'sambungan'
         uses: actions/upload-artifact@v4
         with:
           name: video

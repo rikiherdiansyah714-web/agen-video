@@ -3,12 +3,20 @@ on:
   schedule:
     - cron: '23 8 * * *'
     - cron: '41 11 * * *'
-    - cron: '8,28,48 0-15 * * *'
+    - cron: '13 22 * * *'
+    - cron: '47 4 * * *'
+    - cron: '52 13 * * *'
   workflow_dispatch:
     inputs:
       topik:
         description: Topik video (kosongkan untuk cari yang viral)
         required: false
+      mode:
+        description: harian = buat video, santai = riset sambil nongkrong
+        required: false
+        default: harian
+        type: choice
+        options: [harian, santai]
 permissions: {contents: write, issues: write}
 concurrency: {group: tim-agen, cancel-in-progress: false}
 jobs:
@@ -22,7 +30,7 @@ jobs:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
       TOPIK: ${{ inputs.topik }}
-      MODE: ${{ github.event.schedule == '8,28,48 0-15 * * *' && 'perintah' || github.event.schedule == '41 11 * * *' && 'cek' || 'harian' }}
+      MODE: ${{ github.event.schedule == '41 11 * * *' && 'cek' || contains(fromJSON('["13 22 * * *","47 4 * * *","52 13 * * *"]'), github.event.schedule) && 'santai' || inputs.mode || 'harian' }}
     steps:
       - uses: actions/checkout@v4
       - if: env.MODE != 'cek'
@@ -46,7 +54,7 @@ jobs:
         run: |
           git config user.name tim-agen
           git config user.email tim-agen@users.noreply.github.com
-          git add riwayat.json $(ls riset.json rencana.json 2>/dev/null)
+          git add riwayat.json $(ls riset.json rencana.json ilmu.json 2>/dev/null)
           git diff --cached --quiet && exit 0
           git commit -m "Catat video baru"
           git pull --rebase && git push

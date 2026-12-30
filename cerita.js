@@ -15,6 +15,7 @@ const ATURAN=(k,o)=>`ATURAN CERITA
 - Kalimat lisan 3 sampai 10 kata, satu kalimat satu butir, diakhiri tanda baca. Variasikan panjangnya. Tanpa emoji.
 - Kebanyakan dibawakan narator. Dialog tokoh 3 sampai 7 butir, pendek dan kocak, maks 8 kata.
 - Angka, hasil penjualan, dan klaim sebagai FAKTA hanya boleh bila ada di "Data dari sumber". Angka kejadian fiktif milik tokoh boleh, asal wajar dan tidak menjanjikan penghasilan.
+- Bila topiknya agama: hangat dan hormat. Lucunya dari tingkah manusia, bukan dari ibadah, kitab, atau ajarannya. Jangan mengutip atau mengarang ayat, hadis, doa, atau hukum; cukup nilai umum seperti jujur, sabar, dan rajin. Jangan menggambarkan nabi.
 - "lafal" hanya untuk kalimat yang memuat kata asing: tulis ulang seluruh kalimat seperti dibaca orang Indonesia. Selain itu "".`;
 const SKEMA='{"judul":"maks 60 huruf, bikin penasaran, tidak menipu","caption":"1-2 kalimat","hashtag":["#..."],"tokoh":[{"id":"A","nama":"nama panggilan","peran":"","sifat":""}],"cerita":[{"siapa":"narator","teks":"","lafal":""},{"siapa":"A","teks":"","lafal":""}]}';
 const panjang=d=>Math.round(d*2.35);
@@ -97,7 +98,7 @@ function bacaAdegan(r,c){const pel={};c.tokoh.forEach((q,i)=>{const p=r?.pemeran
   for(const a of out){if(a.orang.some(o=>o.aksi=='papan')&&!a.papan)a.orang.forEach(o=>{if(o.aksi=='papan')o.aksi='diam'});for(const b of a.baris)if(b.siapa&&!a.orang.some(o=>o.id==b.siapa)&&a.orang.length<3)a.orang.push({id:b.siapa,aksi:'bicara',rasa:'datar',pegang:'',posisi:'',hadap:''})}
   // tiga kamera sama berturut-turut dipecah
   for(let i=2;i<out.length;i++)if(out[i].kamera==out[i-1].kamera&&out[i].kamera==out[i-2].kamera)out[i].kamera=out[i].kamera=='sedang'?'miring':'sedang';
-  return{pemeran:pel,musik:r.musik in MUSIK3?r.musik:'lucu',narator:{jenis:/wanita|perempuan/.test(r.narator?.jenis)?'wanita':'pria',gaya:t(r.narator?.gaya,70)},adegan:out.map(a=>({atas:'',bawah:'',latar:{dapur:'dapur',kamar:'kamar',warung:'toko',pasar:'toko',kantor:'kantor',gudang:'toko'}[a.set]||'jalan',pose:'jelaskan',stiker:'',grafik:'',panel:'',isi:'',benda:'',svg:null,...a})),dialog:r.dialog}}
+  return{pemeran:pel,musik:r.musik in MUSIK3?r.musik:'lucu',narator:{jenis:/wanita|perempuan/.test(r.narator?.jenis)?'wanita':'pria',gaya:t(r.narator?.gaya,70)},adegan:out.map(a=>({atas:'',bawah:'',latar:{dapur:'dapur',kamar:'kamar',warung:'toko',pasar:'toko',kelas:'kantor',mushola:'kamar',kantor:'kantor',gudang:'toko'}[a.set]||'jalan',pose:'jelaskan',stiker:'',grafik:'',panel:'',isi:'',benda:'',svg:null,...a})),dialog:r.dialog}}
 // nama benda yang belum punya model 3D, untuk digambar ilustrator
 const bendaBaru=D=>[...new Set(D.adegan.flatMap(a=>[...(a.props||[]).map(p=>p.nama),...(a.orang||[]).map(o=>o.pegang)]))].filter(n=>n&&!Dunia.kenal(n)).slice(0,6);
 const CONTOH={gaya:'cerita',judul:'Diskon yang Terlalu Berhasil',caption:'Ucup bikin diskon supaya warungnya ramai. Warungnya memang ramai. Dompetnya yang sepi. Kalau kamu jadi Ucup, diskonnya dihitung dari mana dulu?\n\n#ceritausaha #jualan #umkm #diskon',musik:'lucu',narator:{jenis:'pria',gaya:'cepat, jenaka, seperti teman bercerita'},benda:{},

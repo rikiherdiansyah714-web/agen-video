@@ -28,4 +28,5 @@ const per={},video=semua.filter(q=>(per[q.kanal]=(per[q.kanal]||0)+1)<=3).slice(
 // jam unggah yang paling sering dipakai video terlaris (WIB)
 const jm={};for(const q of semua.slice(0,20)){const j=(new Date(q.terbit).getUTCHours()+7)%24;jm[j]=(jm[j]||0)+1}const jam=Object.entries(jm).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([j,n])=>({jam:+j,video:n}));
 let saya=[];if(/^UC[\w-]{20,}$/.test(S.riset?.kanal_saya||''))try{saya=(await kanal(S.riset.kanal_saya)).map(({judul,tonton,hari})=>({judul,tonton,hari}))}catch(e){console.error('kanal sendiri',e.message)}
-await writeFile('tren.json',JSON.stringify({waktu:Date.now(),item,sosial:sosial.slice(0,30),video,jam,dipantau:Math.min(20,semua.length),saya}));console.log(item.length,'tren,',sosial.length,'kabar media sosial,',video.length,'video acuan');
+const ps={},terpilih=sosial.filter(q=>(ps[q.sumber]=(ps[q.sumber]||0)+1)<=5).slice(0,30); // paling banyak lima per media
+await writeFile('tren.json',JSON.stringify({waktu:Date.now(),item,sosial:terpilih,video,jam,dipantau:Math.min(20,semua.length),saya}));console.log(item.length,'tren,',sosial.length,'kabar media sosial,',video.length,'video acuan');

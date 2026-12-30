@@ -16,6 +16,7 @@ const ATURAN=(k,o)=>`ATURAN CERITA
 - Kebanyakan dibawakan narator. Dialog tokoh 3 sampai 7 butir, pendek dan kocak, maks 8 kata.
 - Angka, hasil penjualan, dan klaim sebagai FAKTA hanya boleh bila ada di "Data dari sumber". Angka kejadian fiktif milik tokoh boleh, asal wajar dan tidak menjanjikan penghasilan.
 - Bila topiknya agama: hangat dan hormat. Lucunya dari tingkah manusia, bukan dari ibadah, kitab, atau ajarannya. Jangan mengutip atau mengarang ayat, hadis, doa, atau hukum; cukup nilai umum seperti jujur, sabar, dan rajin. Jangan menggambarkan nabi.
+- Angka dari sumber paling banyak satu, dan hanya bila menaikkan cerita. Cerita tidak boleh terdengar seperti berita.
 - "lafal" hanya untuk kalimat yang memuat kata asing: tulis ulang seluruh kalimat seperti dibaca orang Indonesia. Selain itu "".`;
 const SKEMA='{"judul":"maks 60 huruf, bikin penasaran, tidak menipu","caption":"1-2 kalimat","hashtag":["#..."],"tokoh":[{"id":"A","nama":"nama panggilan","peran":"","sifat":""}],"cerita":[{"siapa":"narator","teks":"","lafal":""},{"siapa":"A","teks":"","lafal":""}]}';
 const panjang=d=>Math.round(d*2.35);
@@ -69,7 +70,8 @@ ATURAN GAMBAR
 - Ganti ukuran dan arah kamera hampir tiap adegan, dan jangan memakai kamera yang sama tiga kali berturut-turut. Mulai dengan gambar paling mencolok.
 - Pakai 3 sampai 6 tempat, atau lebih bila ceritanya berpindah. Waktu berubah sesuai cerita. Kalimat tentang mimpi, rencana, atau hitungan boleh memakai tempat "awan".
 - Penampilan tokoh dirancang khas dan saling berbeda bentuk, bukan cuma beda warna baju.
-- Jumlah benda dipakai untuk melucu: 1 pesanan, lalu 30 kardus.
+- Bersih dan mudah dibaca: tiap adegan punya SATU kejadian. Props 0 sampai 2 macam saja, hanya yang penting untuk kejadian itu, dan banyak adegan sebaiknya tanpa props. Jangan ada yang menutupi tokoh.
+- Jumlah benda dipakai untuk melucu di 1 atau 2 adegan puncak: 1 pesanan, lalu 30 kardus. Selain itu jumlahnya 1 sampai 3.
 
 PILIHAN (pakai kata persis seperti ini)
 set: ${Object.keys(SET).join(', ')}

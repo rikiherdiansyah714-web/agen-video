@@ -72,16 +72,18 @@ ${aturPanjang(durasi,c.cerita.map(b=>b.teks).join(' ').split(/\s+/).length)}
 
 ${ATURAN()}
 ${arahan}Balas hanya JSON: {"catatan":["maks 3 perubahan terpenting, 1 kalimat singkat"],${SKEMA.slice(1,-1)}${dialog}}${aturDialog}`;
-function promptSutradara({nama,c,durasi,arahan,dialog,aturDialog}){const n=c.cerita.length;return `Anda ${nama}, sutradara animasi 3D vertikal. Ubah naskah ini menjadi daftar adegan. Penonton harus paham ceritanya walau suaranya dimatikan.
+// cerita panjang disutradarai per babak; babak berikutnya memakai pemeran yang sudah ditetapkan
+const babak=c=>{const n=c.cerita.length,k=Math.ceil(n/26),l=Math.ceil(n/k);return[...Array(k)].map((_,i)=>[i*l+1,Math.min(n,(i+1)*l)])};
+function promptSutradara({nama,c,arahan,dialog,aturDialog,dari=1,sampai=c.cerita.length,pemeran,terakhir}){return `Anda ${nama}, sutradara animasi 3D vertikal. Ubah naskah ini menjadi daftar adegan. Penonton harus paham ceritanya walau suaranya dimatikan.
 Judul: ${c.judul}
 Tokoh: ${JSON.stringify(c.tokoh)}
 Naskah bernomor:
 ${naskahTeks(c)}
 
 ATURAN GAMBAR
-- Satu adegan untuk 1 kalimat. Dua kalimat boleh satu adegan hanya bila keduanya sangat pendek dan kejadiannya sama. Semua nomor 1 sampai ${n} harus terpakai, berurutan, masing-masing sekali.
+- Satu adegan untuk 1 kalimat. Dua kalimat boleh satu adegan hanya bila keduanya sangat pendek dan kejadiannya sama. Semua nomor ${dari} sampai ${sampai} harus terpakai, berurutan, masing-masing sekali.${sampai<c.cerita.length||dari>1?` Kerjakan HANYA nomor ${dari} sampai ${sampai}; sisanya hanya untuk konteks.`:''}${pemeran?`\n- Pemeran sudah tetap, salin apa adanya: ${JSON.stringify(pemeran)}. Adegan tepat sebelumnya: ${JSON.stringify(terakhir||{})}. Lanjutkan dengan mulus.`:''}
 - Tunjukkan kejadiannya, jangan tokoh berdiri bicara ke kamera. "bicara" hanya saat tokoh itu mengucapkan dialog. Gambar sebaiknya menambah lelucon yang tidak diucapkan, misalnya narator bilang "tenang", gambarnya panik.
-- Ganti ukuran dan arah kamera hampir tiap adegan, dan jangan memakai kamera yang sama tiga kali berturut-turut. Adegan 1 harus gambar paling janggal di seluruh video, dengan "tulisan" pendek yang memancing penasaran tanpa membocorkan jawabannya.
+- Ganti ukuran dan arah kamera hampir tiap adegan, dan jangan memakai kamera yang sama tiga kali berturut-turut. ${dari>1?'(Aturan ini untuk pembuka, sudah dikerjakan.) ':''}Adegan 1 harus gambar paling janggal di seluruh video, dengan "tulisan" pendek yang memancing penasaran tanpa membocorkan jawabannya.
 - Punchline digambarkan lewat reaksi: wajah dekat, orang lain yang diam menatap, atau benda yang salah tempat. Kalimat bertanda [JEDA] didahului hening, jadi adegan sebelumnya harus enak ditahan sebentar.
 - Pakai 3 sampai 6 tempat, atau lebih bila ceritanya panjang atau berpindah. Waktu berubah sesuai cerita. Kalimat tentang mimpi, rencana, atau hitungan boleh memakai tempat "awan".
 - Penampilan tokoh dirancang khas dan saling berbeda bentuk, bukan cuma beda warna baju.
@@ -134,4 +136,4 @@ const CONTOH={gaya:'cerita',judul:'Diskon yang Terlalu Berhasil',caption:'Ucup b
  {set:'dapur',waktu:'malam',kamera:'miring',gerak:'maju',orang:[{id:'A',aksi:'mikir',rasa:'licik'}],props:[{nama:'nota',jumlah:3,di:'meja',gerak:'terbang'}],tulisan:'',efek:'tidak',bunyi:'pop',baris:[{teks:'Besoknya dia hitung modal dulu, baru diskon.'}]},
  {set:'warung',waktu:'pagi',kamera:'sedang',gerak:'maju',orang:[{id:'A',aksi:'papan',rasa:'bangga',posisi:'kiri'},{id:'B',aksi:'mikir',rasa:'marah',posisi:'kanan'}],props:[],papan:'Beli 2 hemat dikit',tulisan:'',efek:'tidak',bunyi:'tidak',baris:[{siapa:'B',teks:'Lho, diskon separuhnya mana?'}]},
  {set:'jalan',waktu:'sore',kamera:'lebar',gerak:'geser',orang:[{id:'A',aksi:'kabur',rasa:'panik',hadap:'kanan'},{id:'B',aksi:'lari',rasa:'marah',hadap:'kanan',posisi:'kiri'}],props:[],tulisan:'',efek:'getar',bunyi:'boing',baris:[{teks:'Menurutmu, Ucup harus jawab apa?'}]}]};
-return{promptIde,bacaIde,BENTUK,BUNYI,promptTulis,bacaCerita,promptUji,bacaUji,promptEdit,promptSutradara,bacaAdegan,bendaBaru,CONTOH,kata:c=>c.cerita.map(b=>b.teks).join(' ').split(/\s+/).length}})();
+return{babak,promptIde,bacaIde,BENTUK,BUNYI,promptTulis,bacaCerita,promptUji,bacaUji,promptEdit,promptSutradara,bacaAdegan,bendaBaru,CONTOH,kata:c=>c.cerita.map(b=>b.teks).join(' ').split(/\s+/).length}})();

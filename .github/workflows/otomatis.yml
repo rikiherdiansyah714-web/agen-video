@@ -12,11 +12,11 @@ on:
         description: Topik video (kosongkan untuk cari yang viral)
         required: false
       mode:
-        description: harian = buat video, santai = riset sambil nongkrong, sambungan = cek Buffer dan email
+        description: harian = buat video, santai = riset sambil nongkrong, sambungan = cek Buffer dan email, latihan = buat video tanpa mengunggah
         required: false
         default: harian
         type: choice
-        options: [harian, santai, sambungan]
+        options: [harian, santai, sambungan, latihan]
 permissions: {contents: write, issues: write}
 concurrency: {group: tim-agen, cancel-in-progress: false}
 jobs:
@@ -43,6 +43,8 @@ jobs:
         run: node unggah.mjs
       - if: env.MODE == 'cek' || env.MODE == 'sambungan'
         run: node unggah.mjs ${{ env.MODE }}
+      - if: env.MODE == 'santai'
+        run: node unggah.mjs cek
       - if: always() && env.MODE != 'cek' && env.MODE != 'sambungan'
         uses: actions/upload-artifact@v4
         with:
@@ -50,7 +52,7 @@ jobs:
           path: hasil/
           if-no-files-found: ignore
           retention-days: 14
-      - if: always()
+      - if: always() && env.MODE != 'latihan'
         run: |
           git config user.name tim-agen
           git config user.email tim-agen@users.noreply.github.com

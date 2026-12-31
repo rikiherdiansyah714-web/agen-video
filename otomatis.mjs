@@ -70,5 +70,5 @@ const perlu=[...(cumaPerintah?['TELEGRAM_BOT_TOKEN']:['GEMINI_API_KEY'])].filter
 if(perlu.length){console.log('Belum diisi di GitHub Secrets: '+perlu.join(', ')+'. Dilewati.');process.exit(0)}
 // jadwal otomatis hanya bekerja bila video hari ini belum jadi. Riwayat dibaca dari GitHub yang terbaru, karena jadwal yang antre membawa salinan lama.
 if(E.GITHUB_EVENT_NAME=='schedule'&&(E.MODE||'harian')=='harian'){let r=riwayat;try{execFileSync('git',['fetch','-q','origin','main'],{cwd:akar});r=JSON.parse(execFileSync('git',['show','FETCH_HEAD:riwayat.json'],{cwd:akar}).toString())}catch(e){console.log('Riwayat terbaru tidak terbaca, memakai salinan lokal.')}
-  if(r.at(-1)?.waktu==new Date(Date.now()+7*36e5).toISOString().slice(0,10)){await writeFile(path.join(akar,'.lewati'),'');console.log('Video hari ini sudah ada. Dilewati.');process.exit(0)}}
+  const kini=new Date(Date.now()+7*36e5).toISOString().slice(0,10);if(r.slice(-5).some(q=>(q.tayang||q.waktu)==kini)){await writeFile(path.join(akar,'.lewati'),'');console.log('Video hari ini sudah ada. Dilewati.');process.exit(0)}}
 try{if(cumaPerintah)await perintah();else if(E.MODE=='santai')await nongkrong();else await buat({topik:(E.TOPIK||'').trim().slice(0,200),langsung:!!(E.TOPIK||'').trim()});console.log('Selesai')}catch(e){console.error(aman(e.message));process.exit(1)}

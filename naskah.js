@@ -1,7 +1,7 @@
 // Naskah siap pakai: serial "Bau Bawang". Tiap baris satu adegan: [tempat waktu kamera, pemeran, kalimat, tambahan].
 // Pemeran "A sedih" = id, aksi atau rasa. Kalimat "B> teks | kata kunci | gerak | p" = penutur, kata yang bergerak, p = kata memenuhi layar.
 const Naskah=(()=>{
-const ORANG={A:{nama:'Muhi',jenis:'pria',rambut:'pendek',baju:'celemek',warna:'#2F4E86',kulit:2,badan:'sedang',umur:'muda',gambar:'penjual'},B:{nama:'Dedi',jenis:'pria',rambut:'belah',baju:'kemeja',warna:'#5C8DF0',kulit:1,badan:'sedang',umur:'muda',gambar:'perantau'},C:{nama:'Ibu',jenis:'wanita',rambut:'cepol',baju:'daster',warna:'#6B7FC4',kulit:1,badan:'sedang',umur:'tua',gambar:'nenek'},R:{nama:'Bu Ratna',jenis:'wanita',rambut:'hijab',baju:'kemeja',warna:'#8E5BA6',kulit:1,badan:'sedang',umur:'muda',gambar:'ibu'},S:{nama:'Adik',jenis:'pria',rambut:'pendek',baju:'kemeja',warna:'#F4F1EA',kulit:1,badan:'sedang',umur:'anak',gambar:'anak'},W:{nama:'Pembeli',jenis:'wanita',rambut:'panjang',baju:'kemeja',warna:'#E8D9B5',kulit:1,badan:'sedang',umur:'muda',gambar:'gadis'}};
+const ORANG={A:{nama:'Muhi',jenis:'pria',rambut:'cepak',baju:'celemek',warna:'#27406F',celemek:'#7A4E2E',handuk:true,brewok:true,kulit:2,badan:'sedang',umur:'muda',gambar:'penjual'},B:{nama:'Dedi',jenis:'pria',rambut:'belah',baju:'kemeja',warna:'#5C8DF0',kulit:1,badan:'sedang',umur:'muda',gambar:'perantau'},C:{nama:'Ibu',jenis:'wanita',rambut:'cepol',baju:'daster',warna:'#6B7FC4',kulit:1,badan:'sedang',umur:'tua',gambar:'nenek'},R:{nama:'Bu Ratna',jenis:'wanita',rambut:'hijab',baju:'kemeja',warna:'#8E5BA6',kulit:1,badan:'sedang',umur:'muda',gambar:'ibu'},S:{nama:'Adik',jenis:'pria',rambut:'pendek',baju:'kemeja',warna:'#F4F1EA',kulit:1,badan:'sedang',umur:'anak',gambar:'anak'},W:{nama:'Pembeli',jenis:'wanita',rambut:'panjang',baju:'kemeja',warna:'#E8D9B5',kulit:1,badan:'sedang',umur:'muda',gambar:'gadis'}};
 const G='gerobak';
 const PART=[
 {judul:'Cuma Aku yang Disuruh Cuci Tangan',bagian:'Cuci Tangan Dulu',caption:'Satu meja ketawa. Aku ikut ketawa, biar cepat selesai.',isi:[
@@ -96,6 +96,40 @@ const FILM=[{part:0,judul:'Cuma Aku yang Disuruh Cuci Tangan',berkas:'film-bb1-'
 function buatFilm(n){const p=FILM[n],ORG={A:{...ORANG.A},B:{...ORANG.B},C:{...ORANG.C},D:{nama:'Pak Satpam',jenis:'pria',rambut:'topi',baju:'kemeja',warna:'#7FA8D8',kulit:2,badan:'sedang',umur:'tua',gambar:'kakek'}};
   const adegan=p.isi.map(([g,fokusFilm,gerakFilm,kal],i)=>({film:p.berkas+String(g).padStart(2,'0')+'.webp',fokusFilm,gerakFilm,nomor:i,set:'halaman',waktu:'malam',kamera:'sedang',gerak:'diam',orang:[],props:[],papan:'',tulisan:i?'':'REUNI SMA',grafis:'',efek:'tidak',bunyi:'tidak',atas:'',bawah:'',latar:'jalan',pose:'jelaskan',stiker:'',grafik:'',panel:'',isi:'',benda:'',svg:null,baris:kal.map(baca)}));
   return{gaya:'cerita',nada:'haru',judul:p.judul,caption:`${PART[p.part].caption}\n\nBau Bawang, part ${p.part+1} dari ${PART.length}. Cerita rekaan, gambar dibuat dengan AI.\n\n#ceritapendek #pedagangkakilima #ibu #jualan`,pemeran:ORG,musik:'haru',narator:{jenis:'pria',gaya:'pelan, jujur, banyak jeda, seperti bercerita ke teman'},benda:{},adegan}}
+// ---------- versi 3D panjang: ceritanya sama dengan versi film, tokohnya bergerak di dunia 3D ----------
+// [tempat waktu kamera gerakKamera, "id aksi rasa posisi hadap+benda; ...", kalimat, tambahan]
+const TIGA=[{part:0,judul:'Cuma Aku yang Disuruh Cuci Tangan',isi:[
+['aula malam lebar maju','B tunjuk senang kiri; A diam datar kanan; E diam senang jauh',['Di reuni SMA, cuma aku yang disuruh | cuma aku | mengecil'],{tulisan:'REUNI SMA'}],
+['aula malam dekat maju','A diam kaget',['cuci tangan dulu sebelum salaman. | cuci tangan dulu | hantam | p']],
+['aula malam sedang geser','B bicara senang kiri; A diam datar kanan',['Yang nyuruh Dedi, dulu teman sebangkuku. | teman sebangkuku | pudar','B> Bau bawang, Hi. | Bau bawang | getar']],
+['aula malam lebar mundur','E senang senang kiri; F nari senang tengah; B lambai senang kanan',['Satu meja ketawa. | Satu meja | membesar']],
+['aula malam dekat maju','A diam sedih',['Aku ikut ketawa, biar cepat selesai. | cepat selesai | tutup']],
+['toilet malam sedang maju','A cuci sedih',['Di toilet, aku cuci tangan tiga kali. | tiga kali | ulang | p'],{props:'wastafel depan'}],
+['toilet malam dekat maju','A mikir bingung',['Sabunnya wangi melati. Hasilnya, bawang rasa melati. | bawang rasa melati | balik']],
+['toilet malam sedang maju','A diam capek',['Di kaca, aku lihat kemejaku. | kemejaku | diam','Kemeja paling bagus yang aku punya. Kupinjam dari sepupu. | Kupinjam | balik'],{props:'wastafel depan'}],
+['aula malam lebar maju','B lambai senang kiri; E senang senang tengah; F lambai senang kanan',['Waktu balik, mereka sudah siap foto bareng. | foto bareng | susun']],
+['aula malam sedang maju','B bicara senang kiri; A diam datar kanan',['B> Hi, tolong fotoin, ya. | tolong fotoin | hantam']],
+['aula malam belakang mundur','A hp sedih',['Kufoto tiga kali. Bagus semua. Aku nggak ada di satu pun. | nggak ada | pudar | p']],
+['jalan malam lebar geser','G dorong senang tengah kanan+gerobak',['Namaku Muhi. Aku jualan pentol kriwil keliling. | pentol kriwil | susun']],
+['jalan malam sedang geser','A dorong sedih tengah kanan+gerobak',['Malam itu aku pulang duluan. | pulang duluan | pudar','Alasanku, gerobak nggak ada yang jaga. Padahal nggak ada juga yang mau ngambil. | mau ngambil | coret']],
+['jalan malam detail maju','A diam sedih kiri',['Pentolnya masih sisa delapan puluh tusuk. | delapan puluh | membesar','Dingin. Sama kayak yang jualan. | Dingin | diam | p'],{props:'pentol meja'}],
+['jalan malam sedang maju','D lambai senang kiri; A diam datar kanan',['Di ujung gang, Pak Satpam manggil. Beli dua ribu. | dua ribu | ketik'],{props:'gerobak belakang'}],
+['jalan malam sedang maju','D salam senang kiri kanan; A diam bingung kanan kiri',['Habis bayar, dia ngulurin tangan. Ngajak salaman. | salaman | buka','Aku bilang, tanganku bau, Pak. | bau | getar'],{props:'gerobak belakang'}],
+['jalan malam dekat maju','D bicara senang',['D> Lah, tangan saya bau rokok. | bau rokok | naik']],
+['jalan malam sedang zoom','D salam senang kiri kanan; A salam senang kanan kiri',['D> Impas. | Impas | balik | p'],{props:'gerobak belakang'}],
+['halaman malam lebar maju','C lambai senang kiri; A jalan capek kanan kiri',['Di rumah, Ibu belum tidur. | belum tidur | detak'],{props:'gerobak belakang'}],
+['halaman malam dekat maju','C bicara senang',['C> Rame reuninya? | Rame | naik']],
+['halaman malam dekat maju','A diam sedih',['Rame, Bu, kataku. Itu nggak bohong. Yang ketawa banyak. | Yang ketawa banyak | jatuh']],
+['kamar malam sedang maju','C salam datar kiri kanan; A salam sedih kanan kiri',['Ibu pegang tanganku. | pegang tanganku | detak','Aku mau narik, tapi pegangannya lebih kuat. | lebih kuat | stabilo']],
+['kamar malam sedang zoom','C cium datar kiri kanan; A salam sedih kanan kiri',['Lalu diciumnya. Lama. | Lama | diam | p']],
+['kamar malam dekat maju','C bicara senang',['C> Bau Bapak. | Bau Bapak | buka | p','C> Waktu masih jualan. | masih jualan | pudar']],
+['kamar malam sedang geser','A diam sedih tengah kanan',['Dua belas tahun aku nyari-nyari bau itu di lemari, di jaket lamanya. | dua belas tahun | ulang']],
+['kamar malam dekat maju','A diam senang',['Ternyata ada di tanganku sendiri. | tanganku sendiri | balik | p']],
+['dapur pagi sedang mundur','G cuci datar tengah',['Subuhnya, aku ngupas bawang lagi. | ngupas bawang | susun'],{props:'bawang meja'}],
+['dapur pagi dekat maju','G diam bangga',['Nggak pakai sarung tangan. | Nggak pakai | coret']]]}];
+function buatTiga(n){const p=TIGA[n],L={kacamata:false,kumis:false,badan:'sedang'},ORG={A:{...L,nama:'Muhi',jenis:'pria',rambut:'cepak',baju:'kemeja',warna:'#E9D9B4',kulit:2,umur:'muda',brewok:true},G:{...L,nama:'Muhi',jenis:'pria',rambut:'cepak',baju:'celemek',warna:'#27406F',celemek:'#7A4E2E',handuk:true,kulit:2,umur:'muda',brewok:true},B:{...L,nama:'Dedi',jenis:'pria',rambut:'belah',baju:'kemeja',warna:'#3F6FB8',kulit:1,umur:'muda'},C:{...L,nama:'Ibu',jenis:'wanita',rambut:'cepol',baju:'daster',warna:'#A8543F',kulit:2,umur:'tua'},D:{...L,nama:'Pak Satpam',jenis:'pria',rambut:'topi',baju:'kemeja',warna:'#2B3A5E',kulit:2,badan:'gemuk',umur:'tua',kumis:true},E:{...L,nama:'Teman',jenis:'wanita',rambut:'panjang',baju:'daster',warna:'#E85A8C',kulit:1,umur:'muda'},F:{...L,nama:'Teman 2',jenis:'pria',rambut:'jabrik',baju:'jaket',warna:'#43B36B',kulit:1,badan:'gemuk',umur:'muda'}};
+  const adegan=p.isi.map(([tp,org,kal,x={}])=>{const [set,waktu,kamera,gerak]=tp.split(' ');return{set,waktu,kamera,gerak,orang:org.split(';').map(s=>{const [q,pegang='']=s.trim().split('+'),[id,aksi,rasa,posisi='',hadap='']=q.split(' ');return{id,aksi,rasa,posisi,hadap,pegang}}),props:x.props?[(([nama,di])=>({nama,jumlah:1,di,gerak:'diam'}))(x.props.split(' '))]:[],papan:'',tulisan:x.tulisan||'',grafis:'',efek:'tidak',bunyi:'tidak',atas:'',bawah:'',latar:'jalan',pose:'jelaskan',stiker:'',grafik:'',panel:'',isi:'',benda:'',svg:null,baris:kal.map(baca)}});
+  return{gaya:'cerita',tokoh:'3d',nada:'haru',judul:p.judul,caption:`${PART[p.part].caption}\n\nBau Bawang, part ${p.part+1} dari ${PART.length}. Cerita rekaan.\n\n#ceritapendek #pedagangkakilima #ibu #jualan`,pemeran:ORG,musik:'haru',narator:{jenis:'pria',gaya:'pelan, jujur, banyak jeda, seperti bercerita ke teman'},benda:{},adegan}}
 function baca(k){let [t,fokus='',gerak='',m]=k.split('|').map(s=>s.trim()),s=/^([A-D])> /.exec(t);if(s)t=t.slice(3);return{teks:t,...(s&&{siapa:s[1]}),kata:{mode:m=='p'?'penuh':'adegan',fokus,gerak}}}
 // aksi "R" dan seterusnya dipetakan ke id A sampai D yang dikenal mesin cerita
 function buat(i){const p=PART[i],ids=[...new Set(p.isi.flatMap(q=>q[1].split(';').map(s=>s.trim()[0])))].sort((a,b)=>'ACBRSW'.indexOf(a)-'ACBRSW'.indexOf(b)),idk=Object.fromEntries(ids.map((x,n)=>[x,'ABCD'[n]]));if(ids.length>4)throw Error('Pemeran lebih dari empat di part '+(i+1));
@@ -105,4 +139,4 @@ function buat(i){const p=PART[i],ids=[...new Set(p.isi.flatMap(q=>q[1].split(';'
 const teks=i=>PART[i].isi.flatMap(q=>q[2].map(k=>k.split('|')[0].trim().replace(/^[A-Z]> (.*)$/,'"$1"'))).join(' ');
 // dibaca penulis sebagai contoh cara bertutur bila pemilik belum mengisi contohnya sendiri; bergantian tiap hari
 const contoh=()=>{const h=Math.floor(Date.now()/864e5);return[h%6,(h+3)%6].map(i=>teks(i)).join('\n\n')};
-return{film:FILM.map(p=>`Part ${p.part+1} versi film`),buatFilm,judul:'Bau Bawang',daftar:PART.map(p=>p.bagian),buat,teks,contoh}})();
+return{tiga:TIGA.map(p=>`Part ${p.part+1} versi 3D panjang`),buatTiga,film:FILM.map(p=>`Part ${p.part+1} versi film`),buatFilm,judul:'Bau Bawang',daftar:PART.map(p=>p.bagian),buat,teks,contoh}})();

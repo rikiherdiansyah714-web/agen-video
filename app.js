@@ -271,8 +271,8 @@ const HAL=['kantor','studio','akun','cuan','tim','proyek','log'];function buka(h
 addEventListener('hashchange',()=>buka(location.hash.slice(1)));document.querySelectorAll('nav a[href^="#"]:not(#menuKunci,#menuN8n)').forEach(a=>a.onclick=e=>{e.preventDefault();buka(a.hash.slice(1))});$('keStudio').onclick=()=>buka('studio');
 
 // ---------- naskah siap pakai ----------
-{const muatNaskah=(j,f,utama)=>{const b=el('button',{type:'button',textContent:j,className:utama?'utama':''});b.onclick=()=>{if(ctl)return;D=f();$('gayavideo').value='cerita';$('gayatokoh').value='gambar';idSimpan=null;pos=0;lanjutKe=null;status={};tren=[];topik=Naskah.judul;lukisTahap();lukisNaskah();kotor();simpan();buka('studio')};return b};
-$('naskahSiap').replaceChildren(...Naskah.film.map((j,i)=>muatNaskah(j,()=>Naskah.buatFilm(i),true)),...Naskah.daftar.map((j,i)=>muatNaskah(`Part ${i+1}: ${j}`,()=>Naskah.buat(i))))}
+{const muatNaskah=(j,f,utama)=>{const b=el('button',{type:'button',textContent:j,className:utama?'utama':''});b.onclick=()=>{if(ctl)return;D=f();$('gayavideo').value='cerita';$('gayatokoh').value=D.tokoh||'gambar';idSimpan=null;pos=0;lanjutKe=null;status={};tren=[];topik=Naskah.judul;lukisTahap();lukisNaskah();kotor();simpan();buka('studio')};return b};
+$('naskahSiap').replaceChildren(...Naskah.tiga.map((j,i)=>muatNaskah(j,()=>Naskah.buatTiga(i),true)),...Naskah.film.map((j,i)=>muatNaskah(j,()=>Naskah.buatFilm(i))),...Naskah.daftar.map((j,i)=>muatNaskah(`Part ${i+1}: ${j}`,()=>Naskah.buat(i))))}
 
 // ---------- mulai ----------
 const ISIAN=['wilayah','gayavideo','gayatokoh','visual','energi','tema','bunyi','akun','topik','cara','durasi','gaya','tokoh','suara','musik'];

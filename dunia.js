@@ -295,10 +295,22 @@ return{lukis:lukis3,kenal,PROP,siap,lepas:P=>{if(P?.d3){for(const s of P.d3.shot
 
 // ---------- satu frame gaya Cerita 3D: dunia 3D + teks, simbol komik, dan efek 2D ----------
 let bingkai3=null;
+// ---------- gaya film: gambar realistis satu layar penuh dengan gerak kamera, butiran film, dan cahaya bernapas ----------
+let KF=null;
+function lukisFilm(P,t,w,h){let k=0;P.adegan.forEach((a,i)=>{if(a.t<=t)k=i});const a=P.adegan[k];if(!a.filmImg)return null;KF??=document.createElement('canvas');if(KF.width!=w||KF.height!=h){KF.width=w;KF.height=h}const c=KF.getContext('2d'),u=t-a.t,akhir=P.adegan[k+1]?.t??P.durasi,p=clamp(u/Math.max(.5,akhir-a.t)),lb=P.baris.filter(b=>b.sc==k);let br=null,ib=0;lb.forEach((b,i)=>{if(b.t-.06<=t){br=b;ib=i}});const ub=br?Math.max(0,t-br.t+.06):u;
+  const gb=(q,u,p,ib,al)=>{const im=q.filmImg,g=q.gerakFilm||['maju','mundur','kiri','kanan'][q.nomor%4],[fx,fy]=q.fokusFilm||[.5,.42];let z=1.08,x=.5,y=.5;const e=halus(p);if(g=='maju')z=1.06+.2*e;if(g=='mundur')z=1.26-.18*e;if(g=='kiri'){z=1.18;x=.68-.36*e}if(g=='kanan'){z=1.18;x=.32+.36*e}
+    if(ib%2)z*=1.26; // kalimat berikutnya mendapat potongan lebih dekat, seperti ganti lensa
+    const cx=ib%2?fx:mixF(.5,fx,(z-1)*2)+(x-.5)*.16,cy=ib%2?fy:mixF(.5,fy,(z-1)*2),s=Math.max(w/im.width,h/im.height)*z,dw=im.width*s,dh=im.height*s,gx=Math.sin(t*1.1)*w*.0035+Math.sin(t*2.7)*w*.0016,gy=Math.sin(t*1.5+1)*w*.004;
+    c.globalAlpha=al;c.drawImage(im,Math.min(0,Math.max(w-dw,w/2-cx*dw+gx)),Math.min(0,Math.max(h-dh,h/2-cy*dh+gy)),dw,dh);c.globalAlpha=1};
+  c.imageSmoothingQuality='high';gb(a,u,p,ib,1);const l=P.adegan[k-1];if(l?.filmImg&&u<.35)gb(l,0,1,0,1-u/.35);
+  c.fillStyle=`rgba(255,180,90,${.025+.02*Math.sin(t*3.1)+.012*Math.sin(t*7.7)})`;c.fillRect(0,0,w,h);c.fillStyle='rgba(0,0,0,.05)';for(let i=0;i<70;i++){const x=(Math.sin((i+1)*12.9898+(t*24|0)*78.233)*43758.5453)%1,y=(Math.sin((i+1)*39.346+(t*24|0)*11.135)*24634.6345)%1;c.fillStyle=i%2?'rgba(255,255,255,.07)':'rgba(0,0,0,.09)';c.fillRect(Math.abs(x)*w,Math.abs(y)*h,2,2)}
+  {const g=c.createLinearGradient(0,h*.52,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=g;c.fillRect(0,h*.52,w,h*.48)}
+  return{cv:KF,k,u,ub,a,br,org:[],film:true}}
+const mixF=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
 function gambarCerita(c,P,t){const w=c.canvas.width,kecil=w<1000,rw=kecil?540:(self.lebar3D||1080),rh=Math.round(rw*16/9);let f=null;
-  c.setTransform(w/W,0,0,c.canvas.height/H,0,0);if(self.sedangRender&&kecil&&bingkai3){c.drawImage(bingkai3,0,0,W,H);return}self.jenuhVideo={cerah:1.26,kontras:1.2,hangat:1.12,lembut:.96}[P.warna]||1.1;f=Dunia.lukis(P,t,rw,rh);if(!f){c.fillStyle='#2C1F47';c.fillRect(0,0,W,H);tulis(c,'Perangkat ini belum bisa 3D',W/2,900,60,'#fff');return}
+  c.setTransform(w/W,0,0,c.canvas.height/H,0,0);if(self.sedangRender&&kecil&&bingkai3){c.drawImage(bingkai3,0,0,W,H);return}self.jenuhVideo={cerah:1.26,kontras:1.2,hangat:1.12,lembut:.96}[P.warna]||1.1;f=lukisFilm(P,t,rw,rh)||Dunia.lukis(P,t,rw,rh);if(!f){c.fillStyle='#2C1F47';c.fillRect(0,0,W,H);tulis(c,'Perangkat ini belum bisa 3D',W/2,900,60,'#fff');return}
   c.imageSmoothingQuality='high';c.drawImage(f.cv,0,0,W,H);bingkai3=f.cv;
-  {const A=P.adegan,n=A[f.k+1],l=A[f.k-1],ds=n&&n.set!=f.a.set?n.t-t:9,ms=l&&l.set!=f.a.set?f.u:9,q=ds<.13?1-ds/.13:ms<.15?ms/.15-1:0;if(q){const j=Math.sign(q)*q*q*W*.9;for(let i=0;i<9;i++){c.globalAlpha=1/(i+1);const x=j*(.35+i*.085);c.drawImage(f.cv,x,0,W,H);c.drawImage(f.cv,x-Math.sign(j)*W,0,W,H)}c.globalAlpha=1}}const {a,u,ub}=f,G=P.gaya||{},hj=a.waktu=='hujan';
+  {const A=P.adegan,n=A[f.k+1],l=A[f.k-1],ds=!f.film&&n&&n.set!=f.a.set?n.t-t:9,ms=!f.film&&l&&l.set!=f.a.set?f.u:9,q=ds<.13?1-ds/.13:ms<.15?ms/.15-1:0;if(q){const j=Math.sign(q)*q*q*W*.9;for(let i=0;i<9;i++){c.globalAlpha=1/(i+1);const x=j*(.35+i*.085);c.drawImage(f.cv,x,0,W,H);c.drawImage(f.cv,x-Math.sign(j)*W,0,W,H)}c.globalAlpha=1}}const {a,u,ub}=f,G=P.gaya||{},hj=a.waktu=='hujan';
   if(P.nada&&P.nada!='lucu'){const q=clamp(t/P.durasi);c.fillStyle=`rgba(24,38,92,${.26*(1-q)})`;c.fillRect(0,0,W,H);c.fillStyle=`rgba(255,168,72,${.13*q})`;c.fillRect(0,0,W,H)} // warna bergerak dari dingin ke hangat
   if(a.efek=='kenangan'){c.save();c.globalCompositeOperation='color';c.fillStyle='rgba(176,132,72,.7)';c.fillRect(0,0,W,H);c.restore()}
   if(hj){c.strokeStyle='rgba(225,238,255,.5)';c.lineWidth=3;c.beginPath();for(let i=0;i<110;i++){const x=(i*197+t*260)%1240-80,y=(i*331+t*(2300+i%5*180))%2050-60;c.moveTo(x,y);c.lineTo(x-14,y+62)}c.stroke()}

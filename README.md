@@ -45,6 +45,10 @@ Perintah di Telegram: `/buat`, `/buat topik Anda`, `/tren`, `/bantuan`. Topik ha
 
 `naskah.js` berisi serial "Bau Bawang" (6 part) lengkap dengan adegan. Buka lewat halaman **Proyek**. Dua part bergantian tiap hari juga menjadi contoh cara bertutur bagi penulis, bila kotak "Ajari tim cara bercerita" kosong.
 
+### Versi film
+
+Adegan yang punya `film` memakai gambar realistis satu layar penuh (`film-*.webp`, orang rekaan, dibuat di Gemini) dengan gerak kamera, menggantikan dunia 3D. Naskahnya ada di `FILM` dalam `naskah.js`.
+
 ## Tim riset
 
 - `tren.mjs` berjalan tiap 6 jam dan mengisi `tren.json`: Google Trends, kabar TikTok dan Facebook dari RSS media, dan Shorts yang paling laju dari RSS resmi YouTube.

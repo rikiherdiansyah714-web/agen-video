@@ -1,0 +1,7 @@
+// Membacakan bacakan.json dengan suara hidup Gemini, untuk video promo. Dijalankan oleh workflow "Rekam suara promo".
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const kunci=process.env.GEMINI_API_KEY,{gaya,suara,baris}=JSON.parse(await readFile('bacakan.json','utf8')),MODEL=['gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts','gemini-3.1-flash-tts-preview'];if(!kunci)throw Error('Kunci Gemini belum ada.');await mkdir('keluar',{recursive:true});let n=0;
+for(const s of suara.slice(0,3)){for(const m of MODEL){const r=await fetch('https://generativelanguage.googleapis.com/v1beta/interactions',{method:'POST',signal:AbortSignal.timeout(24e4),headers:{'content-type':'application/json','x-goog-api-key':kunci},body:JSON.stringify({model:m,input:[{type:'user_input',content:[{type:'text',text:baris.join('\n'),annotations:[{type:'speech_metadata',style:gaya}]}]}],response_format:{type:'audio'},generation_config:{speech_config:[{voice:s}]}})}).catch(e=>({ok:false,status:e.name}));
+  if(!r.ok){console.log(s,m,'ditolak',r.status);continue}const d=(await r.json()).steps?.flatMap(x=>x.content||[]).find(x=>x.data&&/audio/.test(x.mime_type||x.type));if(!d){console.log(s,m,'tanpa suara');continue}
+  const b=Buffer.from(d.data,'base64'),riff=b.subarray(0,4).toString()=='RIFF';await writeFile(`keluar/${s}.${riff?'wav':'pcm'}`,b);console.log(s,m,b.length,d.mime_type||'');n++;break}}
+if(!n)throw Error('Tidak ada suara yang jadi.');

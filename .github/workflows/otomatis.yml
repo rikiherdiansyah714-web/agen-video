@@ -13,11 +13,11 @@ on:
         description: Topik video (kosongkan untuk cari yang viral)
         required: false
       mode:
-        description: harian = buat video, santai = riset sambil nongkrong, sambungan = cek Buffer dan email, latihan = buat video tanpa mengunggah
+        description: harian = buat video, santai = riset sambil nongkrong, sambungan = cek Buffer dan email, latihan = buat video tanpa mengunggah, render = render proyek di render.txt tanpa mengunggah
         required: false
         default: harian
         type: choice
-        options: [harian, santai, sambungan, latihan]
+        options: [harian, santai, sambungan, latihan, render]
 permissions: {contents: write, issues: write}
 concurrency: {group: tim-agen, cancel-in-progress: false}
 jobs:
@@ -57,7 +57,7 @@ jobs:
           path: hasil/
           if-no-files-found: ignore
           retention-days: 14
-      - if: always() && env.MODE != 'latihan'
+      - if: always() && env.MODE != 'latihan' && env.MODE != 'render'
         run: |
           git config user.name tim-agen
           git config user.email tim-agen@users.noreply.github.com

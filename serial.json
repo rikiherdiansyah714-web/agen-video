@@ -1,0 +1,98 @@
+{
+ "judul": "Bau Bawang",
+ "premis": "Muhi, pedagang pentol kriwil keliling, diremehkan karena tangannya bau bawang. Selangkah demi selangkah ia membangun usahanya tanpa membalas siapa pun.",
+ "tempat": "gang kampung tempat Muhi mangkal, dan dapur kecil rumahnya bersama Ibu",
+ "pertanyaan": "Apakah Muhi bisa dihargai tanpa harus menyembunyikan tangannya?",
+ "benda": "gerobak pentol",
+ "tokoh": [
+  {
+   "nama": "Muhi",
+   "siapa": "32 tahun, pedagang pentol kriwil keliling, pencerita (aku)",
+   "sifat": "pendiam, lucu dalam hati, keras kepala soal kejujuran",
+   "luka": "terbiasa ikut tertawa saat direndahkan",
+   "rupa": {
+    "kacamata": false,
+    "kumis": false,
+    "badan": "sedang",
+    "jenis": "pria",
+    "rambut": "cepak",
+    "baju": "celemek",
+    "warna": "#27406F",
+    "celemek": "#7A4E2E",
+    "handuk": true,
+    "brewok": true,
+    "kulit": 2,
+    "umur": "muda"
+   }
+  },
+  {
+   "nama": "Ibu",
+   "siapa": "64 tahun, ibu Muhi, istri almarhum pedagang keliling",
+   "sifat": "hangat, jahil, tidak pernah menasihati panjang",
+   "luka": "rindu suaminya, tetapi jarang mengatakannya",
+   "rupa": {
+    "kacamata": false,
+    "kumis": false,
+    "badan": "sedang",
+    "jenis": "wanita",
+    "rambut": "cepol",
+    "baju": "daster",
+    "warna": "#A8543F",
+    "kulit": 2,
+    "umur": "tua"
+   }
+  },
+  {
+   "nama": "Dedi",
+   "siapa": "32 tahun, teman sebangku Muhi saat SMA, pegawai kantor",
+   "sifat": "ramai, suka pamer, sebenarnya takut dianggap gagal",
+   "luka": "merasa harga dirinya hanya dari jabatan",
+   "rupa": {
+    "kacamata": false,
+    "kumis": false,
+    "badan": "sedang",
+    "jenis": "pria",
+    "rambut": "belah",
+    "baju": "kemeja",
+    "warna": "#3F6FB8",
+    "kulit": 1,
+    "umur": "muda"
+   }
+  },
+  {
+   "nama": "Bu Ratna",
+   "siapa": "45 tahun, pelanggan pertama yang memesan banyak",
+   "sifat": "irit bicara, teliti, adil",
+   "luka": "pernah ditipu pedagang",
+   "rupa": {
+    "kacamata": false,
+    "kumis": false,
+    "badan": "sedang",
+    "jenis": "wanita",
+    "rambut": "hijab",
+    "baju": "kemeja",
+    "warna": "#8E5BA6",
+    "kulit": 1,
+    "umur": "muda"
+   }
+  }
+ ],
+ "target": 6,
+ "episode": [],
+ "arsip": [],
+ "siap": [
+  {
+   "naskah": 0,
+   "ringkas": "Di reuni SMA, Dedi menyuruh Muhi cuci tangan sebelum salaman karena bau bawang. Pak Satpam menyalaminya tanpa ragu, dan Ibu mencium tangannya karena baunya seperti tangan Bapak.",
+   "gantung": "Muhi mengupas bawang lagi tanpa sarung tangan, tetapi pentolnya masih sisa delapan puluh tusuk."
+  }
+ ],
+ "panduan": [
+  "Di reuni SMA, cuma aku yang disuruh cuci tangan dulu sebelum salaman. Yang nyuruh Dedi, dulu teman sebangkuku. \"Bau bawang, Hi.\" Satu meja ketawa. Aku ikut ketawa, biar cepat selesai. Di toilet, aku cuci tangan tiga kali. Sabunnya wangi melati. Hasilnya, bawang rasa melati. Namaku Muhi. Aku jualan pentol kriwil keliling. Malam itu aku pulang duluan. Alasanku, gerobak nggak ada yang jaga. Padahal, nggak ada juga yang mau ngambil. Di rumah, Ibu pegang tanganku, lalu diciumnya. Lama. \"Bau Bapak.\" \"Waktu masih jualan.\" Aku nggak jadi cuci tangan yang keempat.",
+  "Sebelum orang ngetawain tanganku, mereka ngetawain pentolku. Hari pertama jualan, ada yang nanya, \"Mas, ini pentol apa rambut?\" Gilinganku bekas, pisaunya tumpul. Pentol yang harusnya bulat, keluarnya keriting. Mau beli pisau baru, uangnya sudah jadi tepung. Aku bawa seratus tusuk. Laku sebelas. Dua di antaranya dibeli Ibu, nyamar jadi pelanggan. Nyamarnya cuma pakai masker. Sisanya kami makan malam itu. Besoknya juga. Besoknya lagi juga. Hari keempat, Ibu gigit bagian yang keriting. \"Hi, yang keriting ini malah garing.\" Malam itu, aku berhenti nyari cara supaya pentolku bulat. Paginya, di gerobak kutulis besar-besar, Pentol Kriwil.",
+  "Aku pernah diusir tiga kali dalam satu pagi. Depan sekolah, katanya ganggu jalan. Depan ruko, ganggu pelanggan. Depan pos ronda, ganggu yang tidur. Akhirnya aku mangkal di ujung gang, dekat tempat sampah. Nggak ada yang ngusir. Nggak ada yang beli juga. Sorenya hujan. Seorang anak SD neduh di bawah payung gerobakku. Uangnya dua ribu, basah. Kukasih tiga tusuk. Dia ngunyah, mikir, lalu bilang, \"Enak, Bang. Tapi sambalnya kayak marah.\" Aku ketawa. Lalu kutulis di buku kecil, sambal, kurangi. Itu hari paling sepi sejak aku jualan. Tapi baru hari itu, ada yang ngasih tahu aku harus ngapain. Besoknya dia datang lagi. Bawa enam temannya.",
+  "Pesanan besar pertamaku, berakhir dengan aku ngembaliin semua uangnya. Bu Ratna pesan seratus tusuk buat arisan. Dua ratus ribu, dibayar di depan. Aku bangun jam dua pagi saking senangnya. Saking senangnya juga, sambal kututup waktu masih panas. Siangnya asam. Aku baru sadar waktu sudah di depan pagarnya. Pilihannya dua. Diam, atau rugi. Uangnya tinggal seratus empat puluh. Sisanya kupinjam dari Ibu. Kukembalikan utuh. Pentolnya kutinggal, sambalnya kubawa pulang. Bu Ratna cuma bilang, \"Oh. Ya sudah.\" Sepanjang jalan aku mikir, jujur kok rasanya kayak kalah. Di buku kecil kutulis, sambal, tunggu dingin.",
+  "Tiga bulan kemudian, Bu Ratna nelepon. Pesan tiga ratus tusuk, buat acara kantornya. Aku datang lewat pintu belakang, pakai kemeja satu-satunya. Di ruangan itu ada Dedi. \"Lho, Muhi?\" \"Ini teman saya. Tukang pentol.\" Beberapa orang senyum. Aku kenal senyum itu. Aku diam, lanjut nata mangkok. Lalu Bu Ratna berdiri. \"Oh, kalian kenal? Ini yang saya ceritain.\" \"Yang ngembaliin uang saya, padahal saya belum sempat nyicip.\" Ruangan jadi sepi. Dedi lihat mangkoknya, lalu lihat tanganku. Tiga ratus tusuk habis empat puluh menit. Tujuh orang minta nomorku. Yang ketujuh, Dedi. Mintanya pelan sekali.",
+  "Dua tahun setelah reuni itu, Dedi berdiri di depan dapurku. Tangannya hitam, habis benerin rantai motor. Dapurku kecil. Tiga gerobak, empat orang kerja. Belum kaya. Tapi Ibu sudah nggak perlu nyamar jadi pembeli. Dedi bilang, kantornya ngurangin orang. Dia nanya, apa di sini butuh yang ngurus pesanan. Aku sudah lama nyiapin jawaban buat hari seperti ini. Kalimatnya bagus-bagus. Kulatih sambil nusuk pentol. Nggak ada satu pun yang keluar. Dedi ngulurin tangan, lalu buru-buru ditarik lagi. \"Bentar, Hi. Kotor. Aku cuci tangan dulu.\" Kutarik tangannya, kusalami. \"Nggak usah.\" \"Di sini semua tangan bau kerjaan.\""
+ ]
+}

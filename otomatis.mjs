@@ -68,4 +68,6 @@ async function perintah(){const u=await tg('getUpdates',{timeout:0,allowed_updat
 const cumaPerintah=E.MODE=='perintah'||(E.TELEGRAM_BOT_TOKEN&&!CHAT); // tanpa chat ID: bot membalas pesan dengan chat ID pengirim
 const perlu=[...(cumaPerintah?['TELEGRAM_BOT_TOKEN']:['GEMINI_API_KEY'])].filter(k=>!E[k]);
 if(perlu.length){console.log('Belum diisi di GitHub Secrets: '+perlu.join(', ')+'. Dilewati.');process.exit(0)}
+// jadwal cadangan 17.11 WIB: hanya bekerja bila video hari ini belum jadi
+if(E.ULANG&&riwayat.at(-1)?.waktu==new Date(Date.now()+7*36e5).toISOString().slice(0,10)){await writeFile(path.join(akar,'.lewati'),'');console.log('Video hari ini sudah ada. Dilewati.');process.exit(0)}
 try{if(cumaPerintah)await perintah();else if(E.MODE=='santai')await nongkrong();else await buat({topik:(E.TOPIK||'').trim().slice(0,200),langsung:!!(E.TOPIK||'').trim()});console.log('Selesai')}catch(e){console.error(aman(e.message));process.exit(1)}

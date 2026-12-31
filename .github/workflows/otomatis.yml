@@ -2,6 +2,7 @@ name: Tim agen
 on:
   schedule:
     - cron: '23 8 * * *'
+    - cron: '11 10 * * *'
     - cron: '41 11 * * *'
     - cron: '13 22 * * *'
     - cron: '47 4 * * *'
@@ -33,6 +34,7 @@ jobs:
       BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
       GITHUB_TOKEN: ${{ github.token }}
       TOPIK: ${{ inputs.topik }}
+      ULANG: ${{ github.event.schedule == '11 10 * * *' && '1' || '' }}
       MODE: ${{ github.event.schedule == '41 11 * * *' && 'cek' || contains(fromJSON('["13 22 * * *","47 4 * * *","52 13 * * *"]'), github.event.schedule) && 'santai' || inputs.mode || 'harian' }}
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +45,7 @@ jobs:
       - if: env.MODE != 'cek' && env.MODE != 'sambungan'
         run: node otomatis.mjs
       - if: always() && env.MODE == 'harian'
-        run: node unggah.mjs
+        run: test -f .lewati || node unggah.mjs
       - if: env.MODE == 'cek' || env.MODE == 'sambungan'
         run: node unggah.mjs ${{ env.MODE }}
       - if: env.MODE == 'santai'

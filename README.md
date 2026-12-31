@@ -12,6 +12,11 @@ Kantor virtual berisi dua belas karyawan AI yang membuat video pendek vertikal. 
 Buka webnya, pilih **Kunci API**, lalu tempel kunci Gemini dari https://aistudio.google.com/apikey.
 Kunci hanya disimpan di browser itu. Jangan menaruh kunci di dalam repo.
 
+## Otak cadangan
+Bila semua model Gemini habis kuota, `cadangan.mjs` meneruskan tugas teks ke Groq dan Cloudflare Workers AI. Cerita hanya ditulis GPT-OSS 120B, tidak pernah model kecil.
+- Cloudflare Pages: Settings > Bindings > Add > Workers AI dengan nama `AI`, dan secret `GROQ_API_KEY`. Lalu deploy ulang.
+- GitHub Secrets: `GROQ_API_KEY`, serta `CLOUDFLARE_ACCOUNT_ID` dan `CLOUDFLARE_API_TOKEN` (izin Workers AI saja).
+
 ## n8n
 1. Di n8n, impor `n8n-agen-video.json`, sambungkan akun YouTube di node terakhir, lalu aktifkan workflow.
 2. Salin **Production URL** dari node Webhook, tempel di menu **n8n** pada web ini.

@@ -11,6 +11,10 @@ const salah=t=>Object.assign(new Error(t));
 const SEDANG=['gemini-4-hydrogen','gemini-3.8-flash','gemini-flash-latest','gemini-helium','gemini-3.5-flash-lite'],PINTAR=['gemini-helium','gemini-4-hydrogen','gemini-3.8-flash']; // cerita tidak pernah ditulis model kecil
 const RINGAN=['gemini-3.8-flash','gemini-flash-latest','gemini-3.5-flash-lite','gemini-4-hydrogen','gemini-helium'];
 const BATAS_WAKTU=self.batasGemini||[75e3,3e5],rehat={};
+// Saat Gemini habis kuota, minta /cadangan (Groq lalu Cloudflare). Hanya untuk teks; menonton video, membaca gambar, dan mencari tetap Gemini.
+async function cadangan(isi,{json,berat,signal}){if(isi.some(q=>q.parts.some(p=>typeof p.text!='string')))return null;
+  try{const r=await fetch('cadangan',{method:'POST',signal,headers:{'content-type':'application/json'},body:JSON.stringify({json:!!json,berat:!!berat,pesan:isi.map(q=>({role:q.role=='model'?'assistant':'user',content:q.parts.map(p=>p.text).join('\n')}))})});const j=await r.json();if(!r.ok||!j.teks){if(j.gagal)console.warn('Otak cadangan gagal: '+j.gagal.join('; '));return null}self.otakCadangan=[...(self.otakCadangan||[]),j.model];console.info('Dijawab otak cadangan: '+j.model);return{teks:j.teks,sumber:[]}}
+  catch(e){if(signal?.aborted)throw{code:'cancelled'};return null}}
 async function panggil(isi,{json,cari,signal,tekun,geser,lama,santai,obrol}){let kunci=baca(K,'');if(!kunci)kunci=await mintaKunci();if(!kunci)throw salah('Kunci API Gemini belum diisi. Buka menu Kunci API.');let akhir;
   const tidur=ms=>new Promise((ok,no)=>{const t=setTimeout(ok,ms);signal?.addEventListener('abort',()=>{clearTimeout(t);no({code:'cancelled'})},{once:true})});
   for(let putaran=0;putaran<2;putaran++){if(putaran)await tidur(self.jedaGemini??2e4);
@@ -23,7 +27,9 @@ async function panggil(isi,{json,cari,signal,tekun,geser,lama,santai,obrol}){let
     if(r.status==400&&/api key/i.test(j.error?.message||'')||r.status==401||r.status==403)throw salah('Kunci API Gemini ditolak. Periksa lagi di menu Kunci API.');
     if(r.status==400&&extra&&m=='gemini-helium'){extra=false;c=-1;continue}
     akhir=r.status==429?salah(cari?'cari-429':'Kuota gratis Gemini sedang habis. Coba lagi nanti; jatah harian terisi lagi sekitar jam 3 sore WIB.'):salah('Gemini sedang bermasalah ('+r.status+'). Coba lagi.');if(r.status>=500&&!c){await tidur(2500);continue}rehat[m]=Date.now()+(r.status==404?864e5:r.status==429&&/per day/i.test(JSON.stringify(j.error||''))?36e5:12e4);break}}
-  if(cari)break}
+  if(cari)break;
+  // tugas ringan langsung ke cadangan; cerita mencoba Gemini sekali lagi dulu demi mutu
+  if(putaran||!tekun){const q=await cadangan(isi,{json,berat:tekun,signal});if(q)return q}}
   throw akhir}
 const keIsi=x=>typeof x=='string'?[{role:'user',parts:[{text:x}]}]:x.map(q=>({role:q.role=='assistant'?'model':'user',parts:[{text:q.content}]}));
 function urai(t){const f=/```(?:json)?\s*([\s\S]*?)```/.exec(t);for(const s of [t,f?.[1],t.slice(Math.min(...['{','['].map(c=>t.indexOf(c)).filter(i=>i>=0)),Math.max(t.lastIndexOf('}'),t.lastIndexOf(']'))+1)])if(s)try{return JSON.parse(s)}catch{}throw salah('Jawaban Gemini tidak lengkap. Coba lagi, atau pilih durasi lebih pendek.')}

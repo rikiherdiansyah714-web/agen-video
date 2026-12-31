@@ -37,6 +37,10 @@ Perintah di Telegram: `/buat`, `/buat topik Anda`, `/tren`, `/bantuan`. Topik ha
 - `cerita.js`: cara kerja penulis, penonton uji, editor, dan sutradara. Penulis wajib membuat beberapa premis orisinal, tidak meniru video lain, dan tidak mengulang cerita sebelumnya.
 - Suara hidup memakai Gemini TTS, satu permintaan per video. Bila jatah gratisnya habis, otomatis memakai suara bawaan.
 
+## Pemeran bergambar
+
+`pemeran.js` memuat delapan tokoh tetap (penjual, kurir, perantau, ibu, gadis, anak, kakek, nenek). Gambarnya dibuat di Gemini, disimpan di `pemeran-*.webp`, dan tampil di dalam dunia 3D yang sama. Pilih di web lewat **Tokoh cerita**, atau untuk autopilot isi `"gaya_tokoh"` di `setelan.json` dengan `"gambar"` atau `"3d"`.
+
 ## Tim riset
 
 - `tren.mjs` berjalan tiap 6 jam dan mengisi `tren.json`: Google Trends, kabar TikTok dan Facebook dari RSS media, dan Shorts yang paling laju dari RSS resmi YouTube.

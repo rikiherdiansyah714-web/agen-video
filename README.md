@@ -41,6 +41,10 @@ Perintah di Telegram: `/buat`, `/buat topik Anda`, `/tren`, `/bantuan`. Topik ha
 
 `pemeran.js` memuat delapan tokoh tetap (penjual, kurir, perantau, ibu, gadis, anak, kakek, nenek). Gambarnya dibuat di Gemini, disimpan di `pemeran-*.webp`, dan tampil di dalam dunia 3D yang sama. Pilih di web lewat **Tokoh cerita**, atau untuk autopilot isi `"gaya_tokoh"` di `setelan.json` dengan `"gambar"` atau `"3d"`.
 
+## Naskah siap pakai
+
+`naskah.js` berisi serial "Bau Bawang" (6 part) lengkap dengan adegan. Buka lewat halaman **Proyek**. Dua part bergantian tiap hari juga menjadi contoh cara bertutur bagi penulis, bila kotak "Ajari tim cara bercerita" kosong.
+
 ## Tim riset
 
 - `tren.mjs` berjalan tiap 6 jam dan mengisi `tren.json`: Google Trends, kabar TikTok dan Facebook dari RSS media, dan Shorts yang paling laju dari RSS resmi YouTube.

@@ -266,7 +266,7 @@ Balas hanya JSON: {"balasan":[{"dari":"kode anggota","teks":"maks 60 kata, tanpa
     const g=teks(r?.tugas?.topik,200).trim();if(g&&!ctl){$('topik').value=g;$(r.tugas.cari_viral?'s-tren':'s-langsung').checked=true;$('form').requestSubmit()}$('ketObrolan').textContent=''}
   catch(e){$('ketObrolan').textContent=pesan(e)+' Pesan Anda ada di kotak, tinggal kirim lagi.';i.value=t}finally{i.disabled=false;$('kirimObrolan').disabled=false;i.focus({preventScroll:true})}};
 // ---------- pengelola akun ----------
-const Akun=buatAkun({$,el,nm,arah,set,catat,ngobrol,teks,pesan,DIALOG,ATURDIALOG,sample:()=>{if(!sample)throw Error('Kunci Gemini belum siap.');return sample},riset:async()=>({...(await sample?.riset?.()||{}),pola:RISET})});
+const Akun=buatAkun({$,el,nm,arah,set,catat,ngobrol,teks,pesan,DIALOG,ATURDIALOG,sample:()=>{if(!sample)throw Error('Kunci Gemini belum siap.');return sample},riset:async()=>({...(await (sample?.riset||self.risetWeb)?.()||{}),pola:RISET})});
 const Cuan=buatCuan({$,el,nm,arah,teks,pesan,catat,ngobrol,DIALOG,ATURDIALOG,khas,akun:Akun,sample:()=>{if(!sample)throw Error('Kunci Gemini belum siap.');return sample},riset:async()=>({...(await sample?.riset?.()||{}),pola:RISET})}),laporanAkun=Akun.teksLaporan;Akun.teksLaporan=()=>laporanAkun()+Cuan.teksHari();
 // ---------- teras ----------
 self.Teras=buatSantai({$,el,nm,arah,teks,catat,sample:()=>{if(!sample)throw Error('Kunci Gemini belum siap.');return sample},sibuk:()=>!!ctl||kerjaBicara,bicara:()=>sedang,riset:async()=>({...(await sample?.riset?.()||{}),pola:RISET?.pola}),laporan:()=>laporanAkun(),pelajaran:teksPelajaran,ciri:()=>khas().tema,tulis:o=>tulisObrolan(o)});

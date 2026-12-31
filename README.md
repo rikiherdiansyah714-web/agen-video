@@ -69,7 +69,7 @@ Halaman **Monetisasi** berisi kemajuan menuju syarat YouTube, rencana marketing 
 
 ### Unggah otomatis dan laporan email
 
-`unggah.mjs` memeriksa mutu video, lalu menjadwalkannya ke YouTube, TikTok, dan Facebook lewat Buffer. Isi secret `BUFFER_API_KEY`. Video ditahan bila nilainya di bawah `nilai_minimal`, tidak bersuara, atau menyentuh topik sensitif. Atur atau matikan di `setelan.json` bagian `unggah`. Laporan dikirim sebagai Issue yang menyebut pemilik repo, sehingga GitHub mengirimkannya ke email.
+`unggah.mjs` memeriksa mutu video, lalu menjadwalkannya ke YouTube, TikTok, dan Facebook lewat Buffer. Isi secret `BUFFER_API_KEY`. Video ditahan bila nilainya di bawah `nilai_minimal`, tidak bersuara, atau menyentuh topik sensitif. Atur atau matikan di `setelan.json` bagian `unggah`. `cara.youtube` berisi `notifikasi` (Buffer mengingatkan lewat HP, Anda yang menerbitkan) atau `otomatis` (butuh paket Buffer yang mengizinkannya). Laporan dikirim sebagai Issue yang menyebut pemilik repo, sehingga GitHub mengirimkannya ke email.
 
 ## Istirahat di teras
 Saat tidak ada tugas, tim pindah ke teras dan ngobrol. Isinya bukan hiasan: `santai.js` mengirim data tren, angka channel, dan kritik video lama ke Gemini, lalu menyimpan kesimpulannya sebagai ilmu yang dibaca lagi oleh tiap karyawan saat bekerja. Di server, mode `santai` berjalan tiga kali sehari (sekitar 05.13, 11.47, dan 20.52 WIB) dan menulis `ilmu.json`. CEO menutup obrolan dengan satu hal yang dicoba di video berikutnya; hasilnya dicatat di `riwayat.json` supaya bisa dibandingkan. Perintah lewat Telegram tidak lagi dicek berkala; tambahkan jadwal dengan `MODE: perintah` bila ingin memakainya lagi.

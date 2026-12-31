@@ -94,6 +94,9 @@
   "unggah": {
     "otomatis": true,
     "jam": "18:00",
-    "nilai_minimal": 7
+    "nilai_minimal": 7,
+    "cara": {
+      "youtube": "notifikasi"
+    }
   }
 }

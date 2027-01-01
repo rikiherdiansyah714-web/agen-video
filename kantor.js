@@ -1,16 +1,16 @@
 // Kantor 3D: tiap karyawan punya meja, tanda pekerjaan, dan reaksi sesuai status aslinya di app.js.
 const KARYAWAN=[ // urutan = urutan kerja
- {id:'tren',nama:'Dimas',jabatan:'Riset TikTok, FB',tugas:'Membaca Google Trends dan kabar viral TikTok serta Facebook di media, di Indonesia dan luar negeri, lengkap dengan sumbernya.',warna:'#43B36B',gaya:'rambut',alat:'globe',x:-6.6,z:-1.5},
- {id:'riset',nama:'Lulu',jabatan:'Riset YouTube',tugas:'Menonton Shorts yang sedang laju, lalu mencatat pola pembuka, irama, warna, dan grafis yang disukai orang. Yang dicatat caranya, bukan isinya.',warna:'#D9271F',gaya:'hijab',alat:'layar',x:-4.05,z:-1.5},
+ {id:'tren',nama:'Dimas',jabatan:'Pencari ide action',tugas:'Membaca yang sedang ramai, lalu merancang project cerita baru untuk Bara: satu misi besar, lima episode, lima musuh yang belum pernah ada.',warna:'#43B36B',gaya:'rambut',alat:'globe',x:-6.6,z:-1.5},
+ {id:'riset',nama:'Lulu',jabatan:'Riset YouTube',tugas:'Menonton Shorts yang sedang laju, lalu mencatat cara pembuka, irama, dan akhirnya menahan penonton. Yang dicatat caranya, bukan isinya.',warna:'#D9271F',gaya:'hijab',alat:'layar',x:-4.05,z:-1.5},
  {id:'akun',nama:'Maya',jabatan:'Marketing',tugas:'Memantau tontonan di YouTube, TikTok, dan Facebook, menulis remark, menyusun rencana 7 hari supaya views naik, dan memandu sampai channel bisa menghasilkan uang.',warna:'#3D5BD9',gaya:'panjang',alat:'grafik',x:-6.5,z:2.2},
- {id:'topik',nama:'Rini',jabatan:'Manajer',tugas:'Menimbang temuan Dimas, memilih satu topik, dan memberi arahan ke tim.',warna:'#E6332B',gaya:'panjang',alat:'papan',x:1.35,z:2.2},
- {id:'naskah',nama:'Bowo',jabatan:'Penulis naskah',tugas:'Menulis narasi, judul tiap adegan, caption, dan hashtag sesuai arahan Rini.',warna:'#F6A623',gaya:'kupluk',alat:'kertas',x:-1.35,z:-1.5},
- {id:'uji',nama:'Wati',jabatan:'Penonton uji',tugas:'Menonton seperti penonton asli, memberi nilai, dan menunjuk bagian yang bikin orang menggeser layar.',warna:'#F2643D',gaya:'panjang',alat:'popcorn',x:1.35,z:-1.5},
- {id:'edit',nama:'Rita',jabatan:'Editor',tugas:'Memeriksa naskah Bowo: pembuka, alur, bahasa, dan klaim yang tidak punya sumber.',warna:'#E85A8C',gaya:'hijab',alat:'buku',x:4.05,z:-1.5},
- {id:'sutradara',nama:'Bagas',jabatan:'Sutradara',tugas:'Mengubah cerita jadi adegan: tempat, tokoh, gerakan, kamera, dan lelucon gambarnya.',warna:'#33303F',gaya:'topi',alat:'klaket',x:-1.35,z:2.2},
- {id:'gambar',nama:'Sinta',jabatan:'Ilustrator',tugas:'Menggambar benda untuk tiap adegan.',warna:'#8A5BD6',gaya:'cepol',alat:'kanvas',x:6.6,z:-1.5},
- {id:'suara',nama:'Joko',jabatan:'Pengisi suara',tugas:'Membaca naskah jadi suara narator dan menyusun teks berjalan.',warna:'#19A08F',gaya:'headphone',alat:'mik',x:-3.95,z:2.2},
- {id:'video',nama:'Agus',jabatan:'Produser video',tugas:'Menggabungkan gambar, suara, musik, dan efek menjadi MP4.',warna:'#4A72E8',gaya:'topi',alat:'kamera',x:3.98,z:2.2},
+ {id:'topik',nama:'Rini',jabatan:'Manajer',tugas:'Menjaga aturan Cerita Bara: Bara selalu aktor utama, selalu action, dan musuh tiap episode wajib baru.',warna:'#E6332B',gaya:'panjang',alat:'papan',x:1.35,z:2.2},
+ {id:'naskah',nama:'Bowo',jabatan:'Penulis cerita Bara',tugas:'Menulis ucapan, kelucuan, kejutan, dan kelemahan musuh yang masuk akal.',warna:'#F6A623',gaya:'kupluk',alat:'kertas',x:-1.35,z:-1.5},
+ {id:'uji',nama:'Wati',jabatan:'Penonton uji',tugas:'Menonton seperti anak muda yang gampang bosan, menilai pembuka, musuh, laga, kelemahan, rasa, dan akhirnya.',warna:'#F2643D',gaya:'panjang',alat:'popcorn',x:1.35,z:-1.5},
+ {id:'edit',nama:'Rita',jabatan:'Editor',tugas:'Memperbaiki bagian yang dikeluhkan Wati sampai nilainya naik.',warna:'#E85A8C',gaya:'hijab',alat:'buku',x:4.05,z:-1.5},
+ {id:'sutradara',nama:'Bagas',jabatan:'Koreografer laga',tugas:'Menyusun pertarungan: pukulan, tangkisan, duel di udara, jurus, dan saat Bara kewalahan.',warna:'#33303F',gaya:'topi',alat:'klaket',x:-1.35,z:2.2},
+ {id:'gambar',nama:'Sinta',jabatan:'Perancang musuh',tugas:'Merancang bentuk 3D musuh baru: badan, kepala, mata, tanduk, senjata, warna, dan auranya. Tidak boleh mirip musuh lama.',warna:'#8A5BD6',gaya:'cepol',alat:'kanvas',x:6.6,z:-1.5},
+ {id:'suara',nama:'Joko',jabatan:'Pengisi suara',tugas:'Merekam suara khas Bara yang tidak pernah berubah, suara musuh, musik, dan bunyi pukulan.',warna:'#19A08F',gaya:'headphone',alat:'mik',x:-3.95,z:2.2},
+ {id:'video',nama:'Agus',jabatan:'Animator action',tugas:'Merender film 3D Full HD dengan kamera laga, kilat, dan watermark Cerita Bara.',warna:'#4A72E8',gaya:'topi',alat:'kamera',x:3.98,z:2.2},
  {id:'upload',nama:'Tono',jabatan:'Tim upload',tugas:'Menyiapkan paket unggah untuk YouTube, TikTok, dan Facebook: judul, caption, hashtag, dan sampul.',warna:'#F2643D',gaya:'kupluk',alat:'roket',x:6.5,z:2.2}];
 // Bos tidak masuk urutan kerja: ia membuka shift, memimpin obrolan di teras, dan memutuskan apa yang dicoba berikutnya.
 const BOS={id:'ceo',nama:'Pak Surya',jabatan:'CEO',tugas:'Memimpin tim. Mendengarkan obrolan di teras, lalu memutuskan satu hal yang dicoba di video berikutnya. Keputusannya dibaca seluruh tim saat bekerja.',warna:'#22335C',gaya:'rambut',rambut:'#8F8C96',alat:'piala',x:5.32,z:-3.55,y:1.45},SEMUA=[...KARYAWAN,BOS];

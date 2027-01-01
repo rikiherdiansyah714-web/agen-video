@@ -1,26 +1,143 @@
 {
- "gaya": "pengisi suara anime aksi Indonesia, penuh akting dan emosi. Bagian awal tegang dan berbisik, bagian tarung nekat dan jenaka, kalimat Jurus Obeng Petir diteriakkan sekuat tenaga seperti jagoan anime, panggilan Dina cemas, bagian akhir pelan, bingung, dan sedih. Beri jeda jelas di antara tiap baris",
- "suara": [
-  "Fenrir",
-  "Leda",
-  "Sulafat"
- ],
- "baris": [
-  "Satu kampung mati lampu. Yang masih nyala cuma dadaku.",
-  "Namaku Bara. Tukang servis lampu.",
-  "Kak, ibuku itu siapa, ya? Aku lupa.",
-  "Gawat. Ini bukan mati lampu biasa.",
-  "Ini Kaum Padam. Mereka makan cahaya. Kalau cahaya habis, mereka makan ingatan.",
-  "Satu. Dua. Tiga.",
-  "Satu-satu, ya. Jangan rebutan!",
-  "Aduh. Kubilang kan satu-satu!",
-  "Bohlamku ada lima. Satu jurus, satu bohlam mati.",
-  "Jurus Obeng Petir!",
-  "Dina! Dina, kamu di mana, Nak?",
-  "Ibu! Itu ibuku!",
-  "Dia ingat lagi. Tapi satu bohlamku mati.",
-  "Kata Pak Jaya, tiap bohlam itu satu kenangan. Aku kira dia bercanda.",
-  "Sampai aku pulang, dan lihat foto ini di dinding.",
-  "Bapak yang gendong aku ini, siapa, ya?"
+ "bagian": [
+  {
+   "nama": "B2",
+   "suara": "Fenrir",
+   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Kenanganku tinggal empat. Malam ini, bisa jadi tiga.",
+    "Ada yang nyedot listrik satu pasar malam.",
+    "Raja Genset. Badannya besi, makannya setrum.",
+    "Jurus Obeng Petir!",
+    "Waduh. Dia malah makin besar!",
+    "Tunggu. Dia narik listrik dari kabel di punggungnya.",
+    "Kalau petir nggak mempan, pakai cara tukang servis.",
+    "Jurus Cabut Colokan!",
+    "Satu pasar nyala lagi. Satu kenangan pergi.",
+    "Kali ini, lagu yang dulu dinyanyiin Ibu."
+   ]
+  },
+  {
+   "nama": "B3",
+   "suara": "Fenrir",
+   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Bukan aku! Aku tukang servis!",
+    "Gila, dia cepat banget. Tapi matanya kosong.",
+    "Tunggu. Itu, benang?",
+    "Dalang Benang. Dia ngendaliin orang lewat bayangannya.",
+    "Ada cahaya, ada bayangan. Berarti, cahayanya harus mati.",
+    "Jurus Mati Lampu!",
+    "Di tempat gelap, kamu bukan siapa-siapa.",
+    "Tukang servis lampu. Salam kenal.",
+    "Bohlamku tinggal dua. Dan aku lupa, rumahku di mana."
+   ]
+  },
+  {
+   "nama": "B4",
+   "suara": "Fenrir",
+   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Bapak? Kenapa baru cerita sekarang?",
+    "Ratu Laron! Serangga raksasa, doyan bohlam.",
+    "Sial, dia terlalu cepat!",
+    "Oke. Kalau gitu, kejar ini!",
+    "Jurus Umpan Matahari!",
+    "Kena. Tapi bohlamku tinggal satu.",
+    "Kalau yang ini mati, aku lupa namaku sendiri."
+   ]
+  },
+  {
+   "nama": "B5",
+   "suara": "Fenrir",
+   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Satu bohlam. Satu kesempatan.",
+    "Mana bapakku?",
+    "Nggak apa-apa. Asal Bapak pulang.",
+    "Jurus terakhir. Seribu Bohlam!",
+    "Maaf. Bapak siapa, ya?",
+    "Bapak. Aku ingat.",
+    "Namaku Bara. Tukang servis lampu."
+   ]
+  },
+  {
+   "nama": "G",
+   "suara": "Algenib",
+   "gaya": "raja monster mesin yang besar, suara sangat berat dan kasar, tertawa sombong, berteriak lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Hahaha! Cahaya kalian, bahan bakarku!",
+    "Makasih. Aku kenyang!",
+    "Jangan! Jangan dicabut!"
+   ]
+  },
+  {
+   "nama": "S",
+   "suara": "Kore",
+   "gaya": "pendekar perempuan muda Indonesia, dingin, tajam, berani. Kalimat Aku kenapa diucapkan bingung dan lirih. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Jadi kamu, pencuri cahaya itu.",
+    "Kamu yang mencuri cahaya desaku!",
+    "Bohong! Jurus Payung Badai!",
+    "Aku kenapa? Kamu siapa?",
+    "Bara, awas!"
+   ]
+  },
+  {
+   "nama": "K",
+   "suara": "Charon",
+   "gaya": "dalang jahat yang licik, pelan, mengejek, lalu panik di baris terakhir. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Pintar. Sayang, bonekaku tidak pernah kalah.",
+    "Hei! Apa yang kamu lakukan?"
+   ]
+  },
+  {
+   "nama": "L",
+   "suara": "Despina",
+   "gaya": "ratu serangga jahat, mendesis, rakus, lalu menjerit kepanasan di baris terakhir. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Cahaya. Berikan cahayamu padaku!",
+    "Panas! Sayapku!"
+   ]
+  },
+  {
+   "nama": "J",
+   "suara": "Rasalgethi",
+   "gaya": "guru silat tua Indonesia, berat, bijak, lalu berteriak memberi perintah di dua baris terakhir. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Bara. Bapakmu dulu juga Penjaga Bohlam.",
+    "Karena dia masih hidup. Dia dikurung Juragan Padam.",
+    "Ingat, Bara! Laron selalu mengejar yang paling terang!",
+    "Sekarang! Kipas Geni!"
+   ]
+  },
+  {
+   "nama": "P",
+   "suara": "Algieba",
+   "gaya": "penjahat utama yang elegan, dingin, sombong, lalu berteriak putus asa di baris terakhir. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Selamat datang, Bara. Anak penjaga yang gagal.",
+    "Di sini. Semua kenangannya sudah kubeli.",
+    "Menyerahlah. Kalau bohlam itu mati, kamu bukan siapa-siapa.",
+    "Tidak! Cahayaku!"
+   ]
+  },
+  {
+   "nama": "F",
+   "suara": "Iapetus",
+   "gaya": "bapak yang lembut, menahan tangis, rindu anaknya. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Bara? Ini Bapak, Nak."
+   ]
+  },
+  {
+   "nama": "D",
+   "suara": "Leda",
+   "gaya": "anak perempuan kecil yang riang dan tulus, bersemangat. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Kak Bara! Ini lampuku. Dulu Kakak yang benerin."
+   ]
+  }
  ]
 }

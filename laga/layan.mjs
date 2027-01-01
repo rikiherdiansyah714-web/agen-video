@@ -1,0 +1,3 @@
+import http from 'node:http';import {readFile} from 'node:fs/promises';import path from 'node:path';import {existsSync} from 'node:fs';
+const J={'.html':'text/html','.js':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.woff2':'font/woff2'},L=import.meta.dirname,D=[L,path.join(L,'..')];
+export const layani=(port=0)=>new Promise(ok=>{const s=http.createServer(async(q,r)=>{const p=path.normalize(decodeURIComponent(new URL(q.url,'http://x').pathname)).replace(/^\/+/,'');for(const d of D)if(!p.startsWith('.')&&existsSync(path.join(d,p))){r.writeHead(200,{'content-type':J[path.extname(p)]||'application/octet-stream'});return r.end(await readFile(path.join(d,p)))}r.writeHead(404);r.end()}).listen(port,'127.0.0.1',()=>ok(s))});

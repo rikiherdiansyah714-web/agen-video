@@ -1,0 +1,27 @@
+// PENJAGA BOHLAM Part 4: Ratu Laron
+self.EP={bohlam:2,rim:'#FFB347',pemain:{B:'A',J:'C',L:'L'},
+ tempat:{warung:{buat:(g,A)=>A.ALAM.warung(g,A.acak('wr6'),true),bulan:'#FFC98A'},lapang:{buat:(g,A)=>A.ALAM.sawah(g,A.acak('sw5'),false),bulan:'#FFC98A',kabut:'#FFB347'}},
+ musik:{akar:130.8,tempo:172},kartu:{kalimat:'Kenangan Bara tinggal satu.',sisa:1,lanjut:'PART 5: BOHLAM TERAKHIR',ajak:'Langsung lanjut di channel ini'}};
+const sepak=(Z,k)=>{Z.Q.L.o.userData.kepak=k};
+self.AD=[
+ {j:'lebar',tempat:'warung',su:'dalam',k:[0],p:.15,q:.1,judul:['BAPAK BARA','TERNYATA MASIH HIDUP'],lampu:['#FFB85C',1.6,[.4,2.4,2.4]],p2:[{q:'J',x:.6,z:.1,ry:-.5,pose:[[0,{...POSE.berdiri,K:[-1.1,.2,-1]}],[1,{...POSE.berdiri,K:[-1.3,.2,-.7],hx:-.05}]],e:'datar'},{q:'B',x:-.6,z:.5,ry:.9,pose:'berdiri',ubah:{K:[-.3,.2,-.6],hx:.05},e:'datar'}],k0:[[-.5,1.3,4.6],[.05,1.35,.2]],k1:[[.1,1.35,3.9],[.1,1.4,.2]]},
+ {j:'potret',tempat:'warung',su:'dalam',k:[1],p:.05,q:.1,ry:.25,pose:[[0,{...POSE.berdiri,hx:-.15}],[1.2,{...POSE.siaga,K:[-.9,.3,-1.2]},'cepat']],e:u=>u<.9?'kaget':'marah',jauh:[2.8,2.3],lampu:['#FFB85C',1.6]},
+ {j:'potret',o:'J',tempat:'warung',su:'dalam',k:[2],p:.05,q:.15,nama:['PAK JAYA','Guru Bara'],wnama:'#1F6E55',ry:-.2,pose:{}.x||'berdiri',ubah:{K:[-1.1,.2,-1],hx:.08},e:'sedih',jauh:[3.4,2.9],sd:[-.2,.05],lampu:['#FFB85C',1.5]},
+ {j:'datang',o:'L',terbang:true,tempat:'lapang',su:'senja',k:[3],p:.85,q:.15,sorot:['#FFB347',6,[1,.7,2.6]],lampu:['#FFE0B0',3]},
+ {j:'lebar',tempat:'lapang',su:'senja',k:[4],p:.05,q:.1,nama:['RATU LARON','Pemburu cahaya'],wnama:'#B3541E',lampu:['#FFD9A8',4],p2:[{q:'L',x:.6,z:-.9,y:.9,ry:-.35,pose:'cakarA',e:'marah'},{q:'B',x:-.75,z:.9,ry:1,pose:'siaga',e:'kaget'}],k0:[[-1.3,.6,5.4],[.05,1.7,0]],k1:[[-.8,.8,4.9],[.05,1.75,0]],f:44,rl:.05},
+ {j:'terjang',x:'L',y:'B',kena:true,tempat:'lapang',su:'senja',p:0,q:1.25},
+ {j:'udara',x:'L',y:'B',sisi:-1,kena:true,tempat:'lapang',su:'senja',p:0,q:1.5,b1:'ZRAAT!',w:'#FFB347'},
+ {j:'lempar',y:'B',sisi:-1,tempat:'lapang',su:'senja',p:0,q:1.2},
+ {j:'potret',tempat:'lapang',su:'senja',k:[5],p:.05,q:.1,ry:-.3,pose:'tengkurap',ubah:{cn:.45,hx:-.35},e:'marah',lr:1,jauh:[3,2.5],lampu:['#FFB85C',1.6]},
+ {j:'potret',o:'J',tempat:'warung',su:'dalam',k:[6],p:.05,q:.1,ry:.1,pose:[[0,{...POSE.siaga,cn:.1}],[.9,{...POSE.siaga,K:[-1.6,.2,-.3],cn:.2},'cepat']],e:'marah',jauh:[3.4,2.7],gt:.008,lampu:['#FF8A3C',2.2]},
+ {j:'potret',tempat:'lapang',su:'senja',k:[7],p:.05,q:.1,ry:.15,pose:[[0,'siaga'],[1.1,{...POSE.siaga,K:[-2.2,.4,-.6],cn:-.05},'cepat']],e:'licik',jauh:[2.9,2.3],sd:[.25,.05],lampu:['#FFB85C',4]},
+ {j:'jurus',gaya:'matahari',tempat:'lapang',su:'senja',k:[8],p:.6,q:.55,wj:['#FFB347','#FFC928']},
+ {j:({u,d,t,Z,a})=>{const {Q,B}=Z,l=Q.L;Z.pentas(a,[l,Q.J]);const v=u/d,sx=Z.nilai([[0,-.45],[d,.62]],u),sy=2.5+.5*Math.sin(v*3.1);Z.SL[2].visible=Z.SL[1].visible=true;Z.SL[2].position.set(sx,sy,.3);Z.SL[2].scale.setScalar(1.1);Z.SL[1].position.set(sx,sy,.25);Z.SL[1].material.color.set('#FFB347');Z.SL[1].scale.setScalar(3+.3*Math.sin(t*30));Z.taruh(l,sx-.95,-.1,1.1,sy-1.75);l.o.rotation.z=-.3;Z.kenakan(l,{...POSE.cakarA,L:[-2,.3,-.2],K:[-2,.3,-.2],kl:[.6,.6],kr:[.8,.5]},t);Z.wajah(l,'marah',t);Z.taruh(Q.J,.95,.7,-.9);Z.kenakan(Q.J,Z.jalur([[0,'kumpul'],[d-.3,'kumpul'],[d,'ancangK','cepat']],u),t);Z.wajah(Q.J,'marah',t);Z.ekor();Z.LP.color.set('#FFC247');Z.LP.position.set(sx,sy,1.2);Z.LP.intensity=9;Z.kamera([Z.nilai([[0,-.6],[d,.5]],u),.7,6.1],[Z.nilai([[0,-.5],[d,.25]],u),1.75,0],45,-.05,0,t);self.lapis.kecepatan=.7},tempat:'lapang',su:'senja',p:0,q:1.5,efek:[[0,'sayap',1.4],[0,'desir',.6]]},
+ {j:'tembak',x:'J',y:'L',sisi:-1,kena:true,yy:.35,tempat:'lapang',su:'merah',k:[9],p:.05,q:.5,lebar:.45,b1:'WUUSH!',warna:['#FF6A1F','#FFB52E','#FFE98A']},
+ {j:'potret',o:'L',tempat:'lapang',su:'merah',k:[10],p:.05,q:.05,y:.3,pose:'kena',ubah:{cn:-.15},goyang:3,e:'panik',jauh:[4.2,3.6],dy:-.25,f:42,gt:.02,lagi:(u,d,t,Z)=>{const h=Z.kpl(Z.Q.L);Z.semburan(1,[h[0]-.8,.6,h[2]-.5],[h[0]+.2,h[1]+.9,h[2]-.3],.7,['#FF6A1F','#FFB52E','#FFE98A']);Z.LP.color.set('#FF7A1A');Z.LP.position.set(h[0]+.6,h[1],h[2]+1.5);Z.LP.intensity=7*(.8+.3*Math.sin(t*33))}},
+ {j:'sabit',x:'B',y:'L',sisi:1,tempat:'lapang',su:'senja',p:0,q:1.3,b1:'DUARR!',w1:'#FFC928'},
+ {j:({u,d,t,Z,a})=>{const {Q,B}=Z;a.su=u<.35?'senja':'nyala';Z.pentas(a,[Q.L,B]);Q.L.o.visible=u<.33;Z.taruh(Q.L,.5,-.6,-.2,1.2);Z.kenakan(Q.L,POSE.kena,t);Z.taruh(B,-.5,.7,Math.PI-.5);Z.kenakan(B,Z.jalur([[0,'siaga'],[1,{...POSE.berdiri,K:[-.3,.2,-.6],hx:-.2}]],u),t);Z.ekor();Z.KP[2].atur((u-.32)*.8,[.5,1,-.6],1.5,1);const gt=Z.pukulan(u,[[.32,[.5,2.3,.1],2.1,'BLAR!','#FFB347',[560,480],-.06]]);if(u>.35)Z.kumpulan((s,i)=>{const w=u-.35,z=i*2.4,r=.3+w*(.6+.8*((i*7)%11)/11);s.visible=i<46;s.position.set(.5+Math.cos(z+w)*r,2.2+w*(.5+((i*5)%9)/9)+Math.sin(z*2+w*3)*.3,-.5+Math.sin(z)*r*.6);s.scale.setScalar(.13+.05*Math.sin(t*20+i))});Z.LP.color.set('#FFC247');Z.LP.position.set(.5,2.2,1);Z.LP.intensity=10*Math.exp(-Math.max(0,u-.32)*2)+2;Z.kamera([-.2,.7,Z.nilai([[0,4.6],[d,5.2]],u)],[.05,1.75,0],44,.03,gt,t)},tempat:'lapang',su:'senja',p:0,q:1.5,efek:[[.3,'ledak',.9],[.5,'nyala',.7]]},
+ {j:'hilang',tempat:'lapang',su:'nyala',n:2,k:[11],p:.25,q:.2,saat:.22,lampu:['#FFB85C',3.5,[-2,2.4,2]],efek:[[.5,'padam',1]]},
+ {j:'potret',tempat:'lapang',su:'malam',n:1,k:[12],p:.2,q:.6,ry:.05,pose:{}.x||'berdiri',ubah:{K:[-.3,.2,-.6],hx:.05},e:u=>u<1.6?'sedih':'marah',jauh:[3,1.9],lampu:['#FFB85C',3]},
+ {j:'kartu',p:0,q:2},
+];

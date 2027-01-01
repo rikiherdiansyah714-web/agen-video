@@ -1,0 +1,21 @@
+name: Kirim film Bara
+# Mengirim film dari cabang kiriman-film ke TikTok dan Facebook lewat Buffer, satu per satu berjarak beberapa menit.
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "Episode, pisahkan dengan spasi (contoh: p2 p3)", required: true, default: ""}
+      jarak: {description: "Jarak antar episode dalam menit", required: false, default: "12"}
+permissions: {contents: read}
+jobs:
+  kirim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: kiriman-film, path: film}
+      - run: node laga/kirim.mjs
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          EP: ${{ inputs.ep }}
+          JARAK: ${{ inputs.jarak }}

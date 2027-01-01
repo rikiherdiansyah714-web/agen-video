@@ -1,6 +1,10 @@
 name: Cerita Bara
 # Film action 3D Bara. mode render = merender episode yang sudah ada, mode buat = karyawan AI membuat episode baru dari nol.
 on:
+  # Setiap hari satu episode baru: 15.23 WIB, dan percobaan kedua 17.11 WIB bila yang pertama gagal.
+  # schedule:
+  #   - cron: '23 8 * * *'
+  #   - cron: '11 10 * * *'
   workflow_dispatch:
     inputs:
       mode: {description: "render = render episode yang sudah ada, buat = tim AI membuat episode baru, latihan = buat tanpa mengunggah", type: choice, options: [render, buat, latihan], default: latihan}
@@ -12,12 +16,13 @@ jobs:
   siapkan:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    outputs: {matriks: "${{ steps.m.outputs.matriks }}", ep: "${{ steps.m.outputs.ep }}"}
+    outputs: {matriks: "${{ steps.m.outputs.matriks }}", ep: "${{ steps.m.outputs.ep }}", lewati: "${{ steps.tim.outputs.lewati }}"}
     steps:
       - uses: actions/checkout@v4
-      - if: inputs.mode != 'render'
+      - if: (inputs.mode || 'buat') != 'render'
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-      - if: inputs.mode != 'render'
+      - id: tim
+        if: (inputs.mode || 'buat') != 'render'
         run: npm install --no-save --no-package-lock --no-audit --no-fund $ALAT && node laga/tim.mjs
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -34,6 +39,7 @@ jobs:
         with: {name: bahan, path: laga/, retention-days: 7}
   render:
     needs: siapkan
+    if: needs.siapkan.outputs.lewati != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: {fail-fast: false, matrix: "${{ fromJSON(needs.siapkan.outputs.matriks) }}"}
@@ -72,12 +78,12 @@ jobs:
         run: |
           cp laga/baru/info.json hasil/ 2>/dev/null || true
           cd hasil && git init -q -b kiriman-film && git config user.name tim-agen && git config user.email tim-agen@users.noreply.github.com && git add . && git commit -qm "Film Cerita Bara" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" kiriman-film
-      - if: inputs.mode == 'buat'
+      - if: (inputs.mode || 'buat') == 'buat'
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: node laga/tayang.mjs && node unggah.mjs
-      - if: inputs.mode == 'buat'
+        run: node laga/tayang.mjs && node unggah.mjs && node laga/tayang.mjs catat
+      - if: (inputs.mode || 'buat') == 'buat'
         run: |
           git config user.name tim-agen
           git config user.email tim-agen@users.noreply.github.com
@@ -85,3 +91,11 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Catat episode baru Cerita Bara"
           git pull --rebase && git push
+  gagal:
+    needs: [siapkan, render, gabung]
+    if: failure() && (inputs.mode || 'buat') == 'buat'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env: {GITHUB_TOKEN: "${{ github.token }}"}
+        run: mkdir -p hasil && echo "Tim Cerita Bara berhenti di tengah jalan. Lihat langkah yang merah di catatan kerjanya." > hasil/gagal.txt && node unggah.mjs

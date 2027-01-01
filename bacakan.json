@@ -1,33 +1,51 @@
 {
  "bagian": [
   {
-   "nama": "B8",
+   "nama": "B9",
    "suara": "Fenrir",
-   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang, dan kalimat terakhir diucapkan pelan, kaget, hampir berbisik. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Itu bohlam ibuku! Balikin!",
-    "Yah! Tanganku nempel!",
-    "Kulkas segede ini, colokannya mana?",
-    "Jurus Cabut Colokan!",
-    "Ibu?"
+    "Pak Jaya! Jelasin sekarang!",
+    "Rambutku emang begini, Bu!",
+    "Lho, kok Bapak nolongin aku?",
+    "Setrika panas, lawannya air!",
+    "Jurus Siram Air!",
+    "Selesai sudah."
    ]
   },
   {
-   "nama": "J8",
+   "nama": "B10",
+   "suara": "Fenrir",
+   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Berani-beraninya pakai suara Ibu!",
+    "Jagat! Kamu kiri, aku kanan!",
+    "Jurus Matikan Mik!",
+    "Hah? Dia kakakku?",
+    "Selesai sudah."
+   ]
+  },
+  {
+   "nama": "J9",
    "suara": "Rasalgethi",
-   "gaya": "guru silat tua Indonesia, berat dan berwibawa, bicara pelan, dingin, dan mengancam. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "gaya": "guru silat tua Indonesia, berat dan berwibawa, tegas saat memberi perintah, lalu tenang dan hangat di baris yang panjang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Bohlam itu harusnya sudah pecah.",
-    "Sejak ibumu pergi."
+    "Serahkan bohlam itu!",
+    "Bara, awas!",
+    "Bara. Itu bukan suara ibumu.",
+    "Kalian kompak. Pantas, kakak beradik.",
+    "Selesai sudah."
    ]
   },
   {
-   "nama": "Y8",
+   "nama": "Y10",
    "suara": "Alnilam",
    "gaya": "pendekar muda Indonesia yang dingin, tenang, percaya diri, suara dalam dan halus, hemat kata. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Ceroboh.",
-    "Dasar ceroboh."
+    "Kupingku sakit.",
+    "Jangan ngatur aku.",
+    "Aku juga kaget.",
+    "Selesai sudah."
    ]
   }
  ]

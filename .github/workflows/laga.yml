@@ -1,0 +1,87 @@
+name: Cerita Bara
+# Film action 3D Bara. mode render = merender episode yang sudah ada, mode buat = karyawan AI membuat episode baru dari nol.
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: "render = render episode yang sudah ada, buat = tim AI membuat episode baru, latihan = buat tanpa mengunggah", type: choice, options: [render, buat, latihan], default: latihan}
+      ep: {description: "Episode untuk mode render, pisahkan dengan spasi (contoh: p2 p3)", required: false, default: ""}
+permissions: {contents: write, issues: write}
+concurrency: {group: cerita-bara, cancel-in-progress: false}
+env: {ALAT: "puppeteer-core@24 three@0.160.1 @fontsource/bowlby-one@6.0.0 @fontsource/lilita-one@6.0.0 @fontsource/figtree@6.0.1"}
+jobs:
+  siapkan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs: {matriks: "${{ steps.m.outputs.matriks }}", ep: "${{ steps.m.outputs.ep }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - if: inputs.mode != 'render'
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - if: inputs.mode != 'render'
+        run: npm install --no-save --no-package-lock --no-audit --no-fund $ALAT && node laga/tim.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      - id: m
+        env: {EP: "${{ inputs.mode == 'render' && inputs.ep || 'baru' }}"}
+        run: |
+          node -e '
+          const ep=process.env.EP.split(/\s+/).filter(x=>/^[a-z0-9-]+$/.test(x)).slice(0,4),n=ep.length>1?5:12,m=[];for(const e of ep)for(let i=0;i<n;i++)m.push({ep:e,i,n});
+          require("fs").appendFileSync(process.env.GITHUB_OUTPUT,"matriks="+JSON.stringify({include:m})+"\nep="+ep.join(" ")+"\n")'
+      - uses: actions/upload-artifact@v4
+        with: {name: bahan, path: laga/, retention-days: 7}
+  render:
+    needs: siapkan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: "${{ fromJSON(needs.siapkan.outputs.matriks) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: bahan, path: laga/}
+      - run: npm install --no-save --no-package-lock --no-audit --no-fund $ALAT && (command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+      - run: JALUR=2 node laga/rekam.mjs ${{ matrix.ep }} ${{ matrix.i }} ${{ matrix.n }} fr
+      - run: |
+          cd fr && a=$(ls | head -1) && ffmpeg -v error -framerate 30 -start_number $((10#${a%.jpg})) -i %05d.jpg -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -g 30 "../${{ matrix.ep }}-$(printf %02d ${{ matrix.i }}).mp4"
+      - uses: actions/upload-artifact@v4
+        with: {name: "potong-${{ matrix.ep }}-${{ matrix.i }}", path: "${{ matrix.ep }}-*.mp4", retention-days: 3}
+  gabung:
+    needs: [siapkan, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: bahan, path: laga/}
+      - uses: actions/download-artifact@v4
+        with: {pattern: potong-*, path: potong, merge-multiple: true}
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: |
+          mkdir -p hasil
+          for p in ${{ needs.siapkan.outputs.ep }}; do
+            ls potong/$p-*.mp4 | sed "s#^#file '$PWD/#;s#\$#'#" > daftar.txt
+            ffmpeg -y -v error -f concat -safe 0 -i daftar.txt -i laga/$p/campur.m4a -c:v libx264 -preset slow -crf 20 -maxrate 4200k -bufsize 8M -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart hasil/$p.mp4
+          done
+          ls -la hasil
+      - uses: actions/upload-artifact@v4
+        with: {name: film, path: hasil/, retention-days: 14}
+      - if: inputs.mode == 'render' || inputs.mode == 'latihan'
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cp laga/baru/info.json hasil/ 2>/dev/null || true
+          cd hasil && git init -q -b kiriman-film && git config user.name tim-agen && git config user.email tim-agen@users.noreply.github.com && git add . && git commit -qm "Film Cerita Bara" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" kiriman-film
+      - if: inputs.mode == 'buat'
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node laga/tayang.mjs && node unggah.mjs
+      - if: inputs.mode == 'buat'
+        run: |
+          git config user.name tim-agen
+          git config user.email tim-agen@users.noreply.github.com
+          git add riwayat.json laga/buku.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Catat episode baru Cerita Bara"
+          git pull --rebase && git push

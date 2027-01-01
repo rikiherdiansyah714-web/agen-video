@@ -1,0 +1,12 @@
+{
+ "musim": null,
+ "nomor_musim": 1,
+ "tamat": ["Penjaga Bohlam: Bara menyelamatkan Bapaknya dari Juragan Padam dan semua kenangannya kembali"],
+ "musuh": [
+  {"nama":"Kaum Padam","konsep":"pasukan bayangan pemakan cahaya","kelemahan":"petir"},
+  {"nama":"Raja Genset","konsep":"raksasa besi pemakan setrum","kelemahan":"colokan di punggungnya dicabut"},
+  {"nama":"Dalang Benang","konsep":"dalang yang mengendalikan orang lewat bayangan","kelemahan":"gelap total"},
+  {"nama":"Ratu Laron","konsep":"serangga raksasa yang mengejar cahaya","kelemahan":"dipancing ke api"},
+  {"nama":"Juragan Padam","konsep":"pembeli kenangan bermantel ungu","kelemahan":"cahaya yang diberikan dengan ikhlas"}
+ ]
+}

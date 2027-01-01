@@ -1,0 +1,11 @@
+// Mencari letak tiap kalimat di rekaman tanpa bantuan orang: potongan ucapan dicocokkan dengan frasa naskah lewat panjang dan jedanya.
+import {execFileSync} from 'node:child_process';
+export function belah(f,K){const SR=24000,b=execFileSync('ffmpeg',['-v','error','-i',f,'-ac','1','-ar',String(SR),'-f','f32le','-'],{maxBuffer:1e9}),a=new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),h=240,E=[];for(let i=0;i<a.length;i+=h){let z=0;for(let j=i;j<i+h&&j<a.length;j++)z+=a[j]*a[j];E.push(Math.sqrt(z/h))}
+ const mx=[...E].sort((x,y)=>y-x)[E.length*.02|0];let R=[];for(const am of [.05,.09,.14]){const bt=mx*am;R=[];let i=0;while(i<E.length){if(E[i]>=bt){let j=i,s=0;while(j<E.length&&s<15){s=E[j]<bt?s+1:0;j++}j-=s;if(j-i>6)R.push([i,j]);i=j+1}else i++}if(R.length>=K.length)break}
+ if(R.length<K.length)throw Error('Jeda rekaman tidak cukup jelas');
+ // frasa: [nomor kalimat, jumlah huruf]
+ const F=K.flatMap((k,n)=>k.split(/(?<=[.,!?])\s+/).map(x=>[n,x.replace(/[^a-z]/gi,'').length+2])),n=F.length,m=R.length,lj=F.reduce((s,x)=>s+x[1],0)/R.reduce((s,[x,y])=>s+y-x,0),D=[...Array(n+1)].map(()=>Array(m+1).fill(1e9)),P=[...Array(n+1)].map(()=>Array(m+1).fill(null));D[0][0]=0;
+ // dua frasa boleh menyatu dalam satu potongan hanya bila sekalimat; satu frasa boleh pecah sampai lima potongan
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)for(let p=1;p<=Math.min(5,i);p++){if(p>1&&F[i-1][0]!=F[i-p][0])break;const hr=F.slice(i-p,i).reduce((s,x)=>s+x[1],0);for(let q=1;q<=Math.min(p>1?1:5,j);q++){if(D[i-p][j-q]>1e8)continue;let pj=0,jd=0;for(let z=j-q;z<j;z++){pj+=R[z][1]-R[z][0];if(z>j-q)jd+=((R[z][0]-R[z-1][1])/55)**2}const baru=i-p>0&&F[i-p][0]!=F[i-p-1][0],ant=j-q>0?R[j-q][0]-R[j-q-1][1]:99,c=D[i-p][j-q]+Math.log(pj*lj/hr)**2*5*Math.min(1,hr/10)+jd*1.6+(p-1)*.35+(baru&&ant<50?(50-ant)/25:0)+(!baru&&i-p>0&&ant>100?((ant-100)/45)**2:0);if(c<D[i][j]){D[i][j]=c;P[i][j]=[p,q]}}}
+ const O=[];let i=n,j=m;if(!P[i][j])throw Error('Rekaman tidak cocok dengan naskah');while(i>0){const [p,q]=P[i][j];for(let z=p-1;z>=0;z--)O.unshift([F[i-p+z][0],R[j-q][0]+(R[j-1][1]-R[j-q][0])*z/p,R[j-1][1]]);i-=p;j-=q}
+ const H=K.map((_,k)=>{const L=O.filter(x=>x[0]==k),a=Math.max(0,L[0][1]/100-.05),z=Math.min(E.length/100,L.at(-1)[2]/100+.07);return[+a.toFixed(2),+z.toFixed(2),L.map((x,i)=>i?+(x[1]/100-a).toFixed(2):0)]});return{H,biaya:D[n][m]/n}}

@@ -1,13 +1,10 @@
 name: Tim agen
 on:
-  schedule:
-    # DITAHAN 1 Jan 2027: serial Bau Bawang libur dulu, Penjaga Bohlam didahulukan. Hapus tanda # untuk menjalankan lagi.
-    # - cron: '23 8 * * *'
-    # - cron: '11 10 * * *'
-    # - cron: '41 11 * * *'
-    - cron: '13 22 * * *'
-    - cron: '47 4 * * *'
-    - cron: '52 13 * * *'
+  # DIMATIKAN 2 Jan 2027: karyawan AI fokus melayani pelanggan di web Kisahin. Hapus tanda # untuk menjalankan riset channel lagi.
+  # schedule:
+  #   - cron: '13 22 * * *'
+  #   - cron: '47 4 * * *'
+  #   - cron: '52 13 * * *'
   workflow_dispatch:
     inputs:
       topik:

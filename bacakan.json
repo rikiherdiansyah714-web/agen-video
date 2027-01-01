@@ -1,34 +1,33 @@
 {
  "bagian": [
   {
-   "nama": "B6",
+   "nama": "B7",
    "suara": "Fenrir",
-   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Aduh! Ini orang apa bus malam?",
-    "Keras banget. Obengku sampai bengkok!",
-    "Gila. Gerakannya kayak bayangan.",
-    "Makasih, Bro! Kamu keren juga."
+    "Pak Jaya? Kok malah nyerang aku?",
+    "Hah? Terus kenapa dia mau bohlamku?",
+    "Keras! Badannya tanah liat.",
+    "Tunggu. Celengan kan harus dipecahin!",
+    "Jurus Pecah Celengan!"
    ]
   },
   {
-   "nama": "Y6",
+   "nama": "J7",
+   "suara": "Rasalgethi",
+   "gaya": "guru silat tua Indonesia, berat dan berwibawa, sedang marah dan membentak. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Mundur, Bara! Jangan sentuh Jagat!",
+    "Dia muridku. Jauh sebelum kamu!"
+   ]
+  },
+  {
+   "nama": "Y7",
    "suara": "Alnilam",
-   "gaya": "pendekar muda Indonesia yang dingin, tenang, percaya diri, suara dalam dan halus, hemat kata; saat menyebut nama jurus suaranya lantang dan bergema. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "gaya": "pendekar muda Indonesia yang dingin, tenang, percaya diri, suara dalam dan halus, hemat kata. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Berisik.",
-    "Jurus Gunungan Emas!",
-    "Jangan salah paham.",
-    "Aku ke sini buat ngambil bohlammu."
-   ]
-  },
-  {
-   "nama": "M6",
-   "suara": "Algenib",
-   "gaya": "raja jalanan raksasa, suara sangat berat dan kasar, membentak, sombong. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
-   "baris": [
-    "Minggir! Semua jalan ini punyaku!",
-    "Satu klakson lagi, kamu gepeng!"
+    "Karena bohlamku ditelan dia.",
+    "Bara. Ini bukan punyaku. Ini punya ibumu."
    ]
   }
  ]

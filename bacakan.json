@@ -1,33 +1,25 @@
 {
  "bagian": [
   {
-   "nama": "B8",
+   "nama": "B9",
    "suara": "Fenrir",
    "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
     "Berarti gue yang keseratus satu.",
-    "Minggir. Gue cuma butuh pecahannya.",
+    "Gue tahu. Tapi cuma keris itu yang bisa balikin adek gue.",
     "Lambat!",
-    "Gue udah janji... sama adek gue!",
+    "Gue udah janji sama dia!",
     "Satu. Tinggal enam lagi.",
     "Apa?"
    ]
   },
   {
-   "nama": "N8",
-   "suara": "Alnilam",
-   "gaya": "narator film legenda Indonesia, pria tua, dalam, pelan, misterius, seperti mendongeng di malam hari. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
-   "baris": [
-    "Delapan ratus tahun lalu, sebilah keris terkutuk patah jadi tujuh.",
-    "Siapa yang menyatukannya, bisa memanggil pulang orang mati."
-   ]
-  },
-  {
-   "nama": "M8",
+   "nama": "M9",
    "suara": "Rasalgethi",
    "gaya": "penjaga candi kuno yang menyeramkan, sangat berat, serak, lambat, mengancam. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Pulang, bocah. Candi ini sudah menelan seratus orang.",
+    "Pulang, bocah. Seratus orang sudah mati di sini, demi sepotong keris.",
+    "Kau tahu kutukannya? Tujuh pecahan, tujuh nyawa.",
     "Kalau begitu, rebut!",
     "Tidak mungkin!",
     "Bara. Kau lupa, siapa yang mematahkan keris itu?"

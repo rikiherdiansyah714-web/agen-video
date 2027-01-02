@@ -1,112 +1,53 @@
 {
  "bagian": [
   {
-   "nama": "Ba",
+   "nama": "Bc",
    "suara": "Fenrir",
    "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Patah! Sekarang juga!",
-    "Dokter bilang dia cuma tidur.",
-    "Retakan itu, sama kayak punya gue.",
-    "Keris apa, Mbah?",
-    "Terus, hubungannya sama Laras apa?",
-    "Umpan buat siapa?",
-    "Kalau gue kumpulin semuanya, Laras bangun?",
-    "Biar gue yang bayar.",
-    "Berarti gue yang pertama.",
-    "Laras. Tunggu Abang, ya.",
-    "Kancil? Bisa ngomong?",
-    "Gue nyari Candi Tanpa Nama.",
-    "Lu tahu jalannya?",
-    "Lima."
+    "Tujuh malam lalu, dia masih ketawa di sawah.",
+    "Dia minta gue janji. Besok main layangan.",
+    "Terus malamnya ada cahaya merah. Dan dia nggak bangun lagi.",
+    "Cil, lu pernah masuk ke candi itu?",
+    "Terus kenapa lu bisa keluar?",
+    "Pasti.",
+    "Lu jagain apa, sebenarnya?",
+    "Gue nggak mundur. Di belakang gue ada Laras.",
+    "Kenapa badan gue panas banget?",
+    "Keris, dengerin gue. Balikin adek gue."
    ]
   },
   {
-   "nama": "Bb",
-   "suara": "Fenrir",
-   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
-   "baris": [
-    "Kok malah naik?",
-    "Jembatannya udah putus!",
-    "Pegangan!",
-    "Yang mana?",
-    "Batu bisa ngomong. Hari ini lengkap banget.",
-    "Keras banget!",
-    "Dari tadi kek, ngomongnya!",
-    "Permisi, numpang lewat!",
-    "Dia bilang makasih?",
-    "Berarti yang di dalam juga sama.",
-    "Makasih, Cil.",
-    "Semua orang hari ini sok kenal sama gue.",
-    "Itu, muka gue?",
-    "Jadi, gue yang matahin?"
-   ]
-  },
-  {
-   "nama": "Ka",
+   "nama": "Kb",
    "suara": "Alnilam",
    "gaya": "kakek tua Jawa yang bijak dan cemas, suara tua, pelan, hangat, seperti berbisik di malam hari. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Sudah tujuh malam adikmu tidak bangun, Bara.",
-    "Dokter tidak bisa melihat ini.",
-    "Ini bukan sakit. Jiwanya ditarik keris terkutuk.",
-    "Delapan ratus tahun lalu, seorang empu menempa keris dari batu langit.",
-    "Setiap kali dipakai, keris itu memakan satu nyawa.",
-    "Sampai ada orang yang berani mematahkannya, jadi tujuh.",
-    "Keris itu ingin utuh lagi. Dia mengambil jiwa, sebagai umpan.",
-    "Buat kamu.",
-    "Satukan tujuh pecahan, dan dia pulang. Tapi setiap pecahan, minta bayaran.",
-    "Yang pertama ada di Candi Tanpa Nama. Tidak ada yang pernah keluar dari sana.",
-    "Laras? Kamu sudah bangun, Nduk?"
+    "Ceritakan lagi. Apa yang kau lihat malam itu?",
+    "Cahaya itu sudah menunggu ratusan tahun, untuk memilih.",
+    "Syalmu dan syal Laras dari kain yang sama. Selama syalmu hangat, dia masih hidup.",
+    "Jangan pernah memegang pecahan itu dengan hati yang marah."
    ]
   },
   {
-   "nama": "Ca",
+   "nama": "Cb",
    "suara": "Puck",
    "gaya": "kancil kecil yang licik, cerewet, lucu, suara tinggi dan lincah, seperti pedagang pasar yang pintar menawar. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Woi, manusia. Itu jalan ke kuburan.",
-    "Matamu menyala begitu, aku yang dibilang aneh?",
-    "Semua yang mencari candi itu, pulangnya tinggal sepatu.",
-    "Tahu. Bayarannya sepuluh timun.",
-    "Dua belas.",
-    "Itu namanya dagang. Ayo, sebelum jembatannya putus.",
-    "Makanya tadi aku bilang ayo!",
-    "Jangan sentuh arca yang itu.",
-    "Yang barusan kamu pegang.",
-    "Retakannya! Pukul retakannya!",
-    "Mereka dikutuk menjaga. Bukan memilih menjaga.",
-    "Aku cuma sampai sini. Di dalam, timun tidak laku.",
-    "Dua belas timun! Jangan lupa!"
+    "Pernah. Dulu sekali, waktu timun masih gratis.",
+    "Karena penjaganya tidak melihat aku. Aku kecil, kau besar. Itu masalahmu.",
+    "Dengar baik-baik. Penjaganya pakai topeng. Jangan lihat matanya.",
+    "Kalau topengnya bicara, jangan dijawab.",
+    "Kau pasti jawab, ya?"
    ]
   },
   {
-   "nama": "Aa",
-   "suara": "Rasalgethi",
-   "gaya": "arca batu raksasa yang baru bangun dari tidur ribuan tahun, sangat berat, lambat, menggeram. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
-   "baris": [
-    "Siapa yang membangunkan kami?",
-    "Tidak ada yang boleh lewat!",
-    "Akhirnya. Kami bisa tidur."
-   ]
-  },
-  {
-   "nama": "Mb",
+   "nama": "Mc",
    "suara": "Rasalgethi",
    "gaya": "penjaga candi kuno yang menyeramkan, sangat berat, serak, lambat, mengancam. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Mata itu. Aku kenal mata itu.",
-    "Lemah. Dulu kau tidak selemah ini.",
-    "Kau datang terlambat. Delapan ratus tahun."
-   ]
-  },
-  {
-   "nama": "La",
-   "suara": "Leda",
-   "gaya": "gadis kecil, tenang, dingin, misterius, hampir berbisik. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
-   "baris": [
-    "Satu sudah bangun.",
-    "Tinggal enam lagi, Bang."
+    "Aku menjaga janji. Janji yang kau buat sendiri.",
+    "Setiap pencuri datang membawa alasan. Semua alasan mati di sini.",
+    "Pukulan itu. Ya. Sekarang aku ingat."
    ]
   }
  ]

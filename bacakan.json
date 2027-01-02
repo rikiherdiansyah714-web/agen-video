@@ -1,51 +1,36 @@
 {
  "bagian": [
   {
-   "nama": "B9",
+   "nama": "B8",
    "suara": "Fenrir",
    "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Pak Jaya! Jelasin sekarang!",
-    "Rambutku emang begini, Bu!",
-    "Lho, kok Bapak nolongin aku?",
-    "Setrika panas, lawannya air!",
-    "Jurus Siram Air!",
-    "Selesai sudah."
+    "Berarti gue yang keseratus satu.",
+    "Minggir. Gue cuma butuh pecahannya.",
+    "Lambat!",
+    "Gue udah janji... sama adek gue!",
+    "Satu. Tinggal enam lagi.",
+    "Apa?"
    ]
   },
   {
-   "nama": "B10",
-   "suara": "Fenrir",
-   "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
-   "baris": [
-    "Berani-beraninya pakai suara Ibu!",
-    "Jagat! Kamu kiri, aku kanan!",
-    "Jurus Matikan Mik!",
-    "Hah? Dia kakakku?",
-    "Selesai sudah."
-   ]
-  },
-  {
-   "nama": "J9",
-   "suara": "Rasalgethi",
-   "gaya": "guru silat tua Indonesia, berat dan berwibawa, tegas saat memberi perintah, lalu tenang dan hangat di baris yang panjang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
-   "baris": [
-    "Serahkan bohlam itu!",
-    "Bara, awas!",
-    "Bara. Itu bukan suara ibumu.",
-    "Kalian kompak. Pantas, kakak beradik.",
-    "Selesai sudah."
-   ]
-  },
-  {
-   "nama": "Y10",
+   "nama": "N8",
    "suara": "Alnilam",
-   "gaya": "pendekar muda Indonesia yang dingin, tenang, percaya diri, suara dalam dan halus, hemat kata. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "gaya": "narator film legenda Indonesia, pria tua, dalam, pelan, misterius, seperti mendongeng di malam hari. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Kupingku sakit.",
-    "Jangan ngatur aku.",
-    "Aku juga kaget.",
-    "Selesai sudah."
+    "Delapan ratus tahun lalu, sebilah keris terkutuk patah jadi tujuh.",
+    "Siapa yang menyatukannya, bisa memanggil pulang orang mati."
+   ]
+  },
+  {
+   "nama": "M8",
+   "suara": "Rasalgethi",
+   "gaya": "penjaga candi kuno yang menyeramkan, sangat berat, serak, lambat, mengancam. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Pulang, bocah. Candi ini sudah menelan seratus orang.",
+    "Kalau begitu, rebut!",
+    "Tidak mungkin!",
+    "Bara. Kau lupa, siapa yang mematahkan keris itu?"
    ]
   }
  ]

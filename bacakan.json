@@ -1,28 +1,47 @@
 {
  "bagian": [
   {
-   "nama": "B9",
+   "nama": "B10",
    "suara": "Fenrir",
    "gaya": "pahlawan film action Indonesia, cowok muda, suara berat dan serak, tegas, penuh tenaga, sedikit jenaka, saat meneriakkan jurus suaranya lantang. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Berarti gue yang keseratus satu.",
-    "Gue tahu. Tapi cuma keris itu yang bisa balikin adek gue.",
-    "Lambat!",
-    "Gue udah janji sama dia!",
-    "Satu. Tinggal enam lagi.",
-    "Apa?"
+    "Di mana pecahan pertama, Mbah?",
+    "Biar gue yang bayar.",
+    "Laras, tunggu Abang.",
+    "Candinya pasti di balik hutan ini.",
+    "Batu bisa ngomong? Mantap.",
+    "Permisi ya, numpang lewat!",
+    "Itu, muka gue?",
+    "Jadi, gue yang matahin?"
    ]
   },
   {
-   "nama": "M9",
-   "suara": "Rasalgethi",
-   "gaya": "penjaga candi kuno yang menyeramkan, sangat berat, serak, lambat, mengancam. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "nama": "K10",
+   "suara": "Alnilam",
+   "gaya": "kakek tua Jawa yang bijak dan cemas, suara tua, pelan, hangat, seperti berbisik di malam hari. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
    "baris": [
-    "Pulang, bocah. Seratus orang sudah mati di sini, demi sepotong keris.",
-    "Kau tahu kutukannya? Tujuh pecahan, tujuh nyawa.",
-    "Kalau begitu, rebut!",
-    "Tidak mungkin!",
-    "Bara. Kau lupa, siapa yang mematahkan keris itu?"
+    "Sudah tujuh malam adikmu tidak bangun, Bara.",
+    "Ini bukan sakit. Jiwanya ditarik keris terkutuk.",
+    "Keris itu patah jadi tujuh. Satukan, dan dia pulang.",
+    "Tapi ingat. Setiap pecahan, minta bayaran."
+   ]
+  },
+  {
+   "nama": "A10",
+   "suara": "Rasalgethi",
+   "gaya": "arca batu raksasa yang baru bangun dari tidur ribuan tahun, sangat berat, lambat, menggeram. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Siapa yang membangunkan kami?",
+    "Tidak ada yang boleh lewat!"
+   ]
+  },
+  {
+   "nama": "L10",
+   "suara": "Leda",
+   "gaya": "gadis kecil, tenang, dingin, misterius, hampir berbisik. Beri jeda hening dua detik penuh setelah setiap baris, dan jangan menambah kata.",
+   "baris": [
+    "Satu sudah bangun.",
+    "Tinggal enam lagi, Bang."
    ]
   }
  ]
